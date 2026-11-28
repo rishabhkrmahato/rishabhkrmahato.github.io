@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI · Dr. Rishabh Kumar Mahato</title>
+  <meta name="description" content="Personal UPI payment details for Dr. Rishabh Kumar Mahato (dr.rishabhkrm@axisbank)." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F8F7F4" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <!-- Zero-Flash Theme Initialization (synced with index.html) -->
+  <script src="./js/theme-init.js"></script>
+
+  <!-- Editorial Clinical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Repo Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+
+  <!-- Page-Specific UPI Card Styles -->
+  <style>
+    .upi-main {
+      min-height: calc(100vh - var(--header-height) - 96px);
+      display: grid;
+      place-items: center;
+      padding-block: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .upi-card {
+      width: min(100%, 428px);
+      padding: clamp(1.65rem, 4vw, 2.1rem);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    /* Avatar with RKM Crest Fallback (matches index.html) */
+    .upi-avatar-frame {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--portrait-bg);
+      border: 2px solid var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upi-avatar-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      z-index: 2;
+    }
+
+    .upi-avatar-frame.has-photo .upi-avatar-img {
+      opacity: 1;
+    }
+
+    .upi-avatar-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--portrait-ink);
+      background:
+        radial-gradient(circle at 80% 18%, rgba(52, 211, 153, 0.2), transparent 52%),
+        var(--portrait-bg);
+    }
+
+    .upi-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .upi-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4.5vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--text-primary);
+      margin-top: 0.25rem;
+    }
+
+    .upi-subtitle {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+    }
+
+    .request-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      margin: 0.9rem auto 0;
+      padding: 0.34rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .request-pill.is-active {
+      display: inline-flex;
+    }
+
+    /* Clean High-Contrast QR Stage */
+    .qr-frame {
+      position: relative;
+      width: min(100%, 244px);
+      aspect-ratio: 1;
+      margin: 1.25rem auto 1rem;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      transition: opacity var(--transition-fast);
+    }
+
+    .qr-frame.is-loading .qr-img {
+      opacity: 0.35;
+    }
+
+    .qr-offline-msg {
+      display: none;
+      font-size: 0.82rem;
+      color: #43546A;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+
+    .qr-frame.is-error .qr-img {
+      display: none;
+    }
+
+    .qr-frame.is-error .qr-offline-msg {
+      display: block;
+    }
+
+    /* Tap-to-Copy UPI ID Pill */
+    .upi-id-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      max-width: 100%;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .upi-id-btn:hover {
+      background: var(--bg-pill-hover);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .upi-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Optional Amount / Note Drawer */
+    .customize-wrap {
+      margin-top: 0.9rem;
+    }
+
+    .customize-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .customize-toggle:hover {
+      color: var(--text-primary);
+      background: var(--bg-pill);
+    }
+
+    .customize-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--transition-base), margin-top var(--transition-base);
+      margin-top: 0;
+    }
+
+    .customize-drawer.is-open {
+      grid-template-rows: 1fr;
+      margin-top: 0.75rem;
+    }
+
+    .customize-inner {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 0.6rem;
+    }
+
+    .field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-prefix {
+      position: absolute;
+      left: 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .upi-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.84rem;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .upi-field--amount {
+      padding-left: 1.65rem;
+    }
+
+    .upi-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .upi-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+
+    /* Action Buttons */
+    .upi-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .upi-actions .btn {
+      padding: 0.72rem 1rem;
+      font-size: 0.86rem;
+      width: 100%;
+    }
+
+    .btn-pay {
+      grid-column: 1 / -1;
+    }
+
+    body.is-desktop .btn-pay {
+      display: none;
+    }
+
+    body.is-desktop .btn-copy {
+      background: var(--navy-solid);
+      color: var(--navy-solid-text);
+      border-color: transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.is-desktop .btn-copy:hover {
+      background: var(--navy-solid-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Supported Apps Strip */
+    .upi-apps {
+      margin-top: 1.35rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .upi-app-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.24rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    /* Subtle Toast Notification */
+    .upi-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background: var(--navy-solid);
+      color: var(--navy-solid-text);
+      box-shadow: var(--shadow-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .upi-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .upi-toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-pill);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .back-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-pill);
+    }
+
+    @media (max-width: 460px) {
+      .customize-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .back-link-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to payment details</a>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="Dr. Rishabh Kumar Mahato — Home">
+        <span class="brand-monogram" aria-hidden="true">RM</span>
+        <span class="brand-text">
+          <span class="brand-name">Dr. Rishabh Kumar Mahato</span>
+          <span class="brand-sub">MBBS · Personal UPI</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="./" class="back-link" aria-label="Back to main profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="back-link-text">Profile</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN UPI CARD ==================== -->
+  <main class="container upi-main" id="main-content">
+    <section class="upi-card" aria-label="UPI Payment Details">
+      <!-- Avatar (automatically uses ./assets/img/current-me.jpg when uploaded, else RKM crest) -->
+      <div class="upi-avatar-frame" id="avatar-frame">
+        <img
+          id="avatar-img"
+          class="upi-avatar-img"
+          src="./assets/img/current-me.jpg"
+          alt="Dr. Rishabh Kumar Mahato"
+          width="84"
+          height="84"
+        />
+        <div class="upi-avatar-fallback" aria-hidden="true">RKM</div>
+      </div>
+
+      <p class="upi-eyebrow">UPI · Axis Bank</p>
+      <h1 class="upi-title">Dr. Rishabh Kumar Mahato</h1>
+      <p class="upi-subtitle" id="upi-subtitle">Scan QR with any UPI app on your phone</p>
+
+      <!-- Active Amount / Note Pill -->
+      <div id="request-pill" class="request-pill" aria-live="polite"></div>
+
+      <!-- QR Code Stage -->
+      <div class="qr-frame" id="qr-frame">
+        <img
+          id="qr-img"
+          class="qr-img"
+          crossorigin="anonymous"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=6&data=upi%3A%2F%2Fpay%3Fpa%3Ddr.rishabhkrm%40axisbank%26pn%3DDr.%2520Rishabh%2520Kumar%2520Mahato%26cu%3DINR%26tn%3DTHANK%2520YOU"
+          alt="UPI QR code for dr.rishabhkrm@axisbank"
+          width="244"
+          height="244"
+        />
+        <p class="qr-offline-msg">
+          QR image couldn't load. Use the UPI ID button below to copy and pay directly.
+        </p>
+      </div>
+
+      <!-- Tap-to-Copy UPI ID -->
+      <button type="button" class="upi-id-btn" id="upi-pill-btn" aria-label="Copy UPI ID dr.rishabhkrm@axisbank">
+        <span class="upi-dot" aria-hidden="true"></span>
+        <span>dr.rishabhkrm@axisbank</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+
+      <!-- Optional Amount / Note Customizer -->
+      <div class="customize-wrap">
+        <button type="button" class="customize-toggle" id="custom-toggle-btn" aria-expanded="false" aria-controls="custom-drawer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span id="custom-toggle-label">Add amount or note (optional)</span>
+        </button>
+
+        <div class="customize-drawer" id="custom-drawer">
+          <div class="customize-inner">
+            <div class="field-wrap">
+              <span class="field-prefix" aria-hidden="true">₹</span>
+              <input
+                type="number"
+                id="amount-input"
+                class="upi-field upi-field--amount"
+                placeholder="Amount"
+                min="1"
+                max="100000"
+                step="any"
+                inputmode="decimal"
+                aria-label="Amount in INR"
+              />
+            </div>
+            <div class="field-wrap">
+              <input
+                type="text"
+                id="note-input"
+                class="upi-field"
+                placeholder="Note (optional)"
+                maxlength="32"
+                aria-label="Payment note"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Device-Aware Actions -->
+      <div class="upi-actions">
+        <a
+          id="pay-btn"
+          class="btn btn-primary btn-pay"
+          href="upi://pay?pa=dr.rishabhkrm@axisbank&pn=Dr.%20Rishabh%20Kumar%20Mahato&cu=INR&tn=THANK%20YOU"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+          <span id="pay-btn-text">Pay with UPI App</span>
+        </a>
+
+        <button type="button" id="copy-btn" class="btn btn-secondary btn-copy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-btn-text">Copy UPI ID</span>
+        </button>
+
+        <button type="button" id="save-btn" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Save QR</span>
+        </button>
+      </div>
+
+      <!-- Supported UPI Apps -->
+      <div class="upi-apps" aria-label="Supported UPI Apps">
+        <span class="upi-app-tag">GPay</span>
+        <span class="upi-app-tag">PhonePe</span>
+        <span class="upi-app-tag">Paytm</span>
+        <span class="upi-app-tag">BHIM</span>
+        <span class="upi-app-tag">All UPI Apps</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <p class="footer-copy">
+          &copy; <span id="upi-year">2026</span> <strong>Dr. Rishabh Kumar Mahato</strong>
+        </p>
+        <a class="footer-link" href="./">Return to main site</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast -->
+  <div id="upi-toast" class="upi-toast" role="status" aria-live="polite">
+    <span class="upi-toast-dot" aria-hidden="true"></span>
+    <span id="upi-toast-msg">UPI ID copied</span>
+  </div>
+
+  <!-- Shared Theme Controller -->
+  <script defer src="./js/theme.js"></script>
+  <script defer src="./js/main.js"></script>
+
+  <!-- Page-Specific UPI Logic -->
+  <script>
+    (function () {
+      var UPI_ID = 'dr.rishabhkrm@axisbank';
+      var PAYEE_NAME = 'Dr. Rishabh Kumar Mahato';
+      var DEFAULT_NOTE = 'THANK YOU';
+
+      var avatarFrame = document.getElementById('avatar-frame');
+      var avatarImg = document.getElementById('avatar-img');
+      var qrFrame = document.getElementById('qr-frame');
+      var qrImg = document.getElementById('qr-img');
+      var subtitleEl = document.getElementById('upi-subtitle');
+      var requestPill = document.getElementById('request-pill');
+      var upiPillBtn = document.getElementById('upi-pill-btn');
+      var customToggleBtn = document.getElementById('custom-toggle-btn');
+      var customToggleLabel = document.getElementById('custom-toggle-label');
+      var customDrawer = document.getElementById('custom-drawer');
+      var amountInput = document.getElementById('amount-input');
+      var noteInput = document.getElementById('note-input');
+      var payBtn = document.getElementById('pay-btn');
+      var payBtnText = document.getElementById('pay-btn-text');
+      var copyBtn = document.getElementById('copy-btn');
+      var copyBtnText = document.getElementById('copy-btn-text');
+      var saveBtn = document.getElementById('save-btn');
+      var toastEl = document.getElementById('upi-toast');
+      var toastMsg = document.getElementById('upi-toast-msg');
+      var yearEl = document.getElementById('upi-year');
+
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      /* 1. Graceful Avatar Detection (shows ./assets/img/current-me.jpg once uploaded) */
+      function checkAvatar() {
+        if (avatarImg && avatarImg.naturalWidth > 0) {
+          avatarFrame.classList.add('has-photo');
+        }
+      }
+      if (avatarImg) {
+        if (avatarImg.complete) {
+          checkAvatar();
+        } else {
+          avatarImg.addEventListener('load', checkAvatar);
+        }
+      }
+
+      /* 2. Device Detection (hide dead upi:// button on Desktop) */
+      var isMobile = /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints > 2 && /MacIntel/.test(navigator.platform));
+      if (!isMobile) {
+        document.body.classList.add('is-desktop');
+        subtitleEl.textContent = 'Scan QR with any UPI app on your phone';
+      } else {
+        subtitleEl.textContent = 'Scan QR or tap below to pay via UPI';
+      }
+
+      /* 3. Toast Helper */
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      /* 4. Copy UPI ID with Fallback */
+      var copyResetTimer = null;
+      function copyUPI() {
+        function onSuccess() {
+          copyBtnText.textContent = 'Copied';
+          showToast('UPI ID copied to clipboard');
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyBtnText.textContent = 'Copy UPI ID';
+          }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(UPI_ID).then(onSuccess).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = UPI_ID;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            onSuccess();
+          } catch (e) {
+            showToast('UPI ID: ' + UPI_ID);
+          }
+          document.body.removeChild(ta);
+        }
+      }
+
+      upiPillBtn.addEventListener('click', copyUPI);
+      copyBtn.addEventListener('click', copyUPI);
+
+      /* 5. Optional Amount / Note Drawer */
+      customToggleBtn.addEventListener('click', function () {
+        var open = customDrawer.classList.toggle('is-open');
+        customToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        customToggleLabel.textContent = open ? 'Hide amount / note' : 'Add amount or note (optional)';
+        if (open) {
+          setTimeout(function () { amountInput.focus(); }, 180);
+        }
+      });
+
+      /* 6. Sanitize & Build Live UPI URI + QR */
+      function getSanitizedDetails() {
+        var parsed = parseFloat(amountInput.value);
+        var validAmount = '';
+        if (!isNaN(parsed) && parsed > 0) {
+          var clamped = Math.min(parsed, 100000);
+          validAmount = clamped.toFixed(2).replace(/\.00$/, '');
+        }
+        var rawNote = noteInput.value.trim().slice(0, 32);
+        return { amount: validAmount, note: rawNote };
+      }
+
+      var qrDebounce = null;
+      function updatePaymentDetails() {
+        var details = getSanitizedDetails();
+        var finalNote = details.note || DEFAULT_NOTE;
+
+        var params = new URLSearchParams();
+        params.set('pa', UPI_ID);
+        params.set('pn', PAYEE_NAME);
+        if (details.amount) params.set('am', details.amount);
+        params.set('cu', 'INR');
+        params.set('tn', finalNote);
+
+        var upiURI = 'upi://pay?' + params.toString().replace(/\+/g, '%20');
+        payBtn.href = upiURI;
+
+        if (details.amount || details.note) {
+          var parts = [];
+          if (details.amount) parts.push('₹' + Number(details.amount).toLocaleString('en-IN'));
+          if (details.note) parts.push(details.note);
+          requestPill.textContent = 'Pay ' + parts.join(' · ');
+          requestPill.classList.add('is-active');
+          payBtnText.textContent = details.amount
+            ? 'Pay ₹' + Number(details.amount).toLocaleString('en-IN') + ' via UPI'
+            : 'Pay with UPI App';
+        } else {
+          requestPill.classList.remove('is-active');
+          payBtnText.textContent = 'Pay with UPI App';
+        }
+
+        clearTimeout(qrDebounce);
+        qrDebounce = setTimeout(function () {
+          var nextSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=6&data=' + encodeURIComponent(upiURI);
+          if (qrImg.src !== nextSrc) {
+            qrFrame.classList.remove('is-error');
+            qrFrame.classList.add('is-loading');
+            qrImg.src = nextSrc;
+          }
+        }, 380);
+      }
+
+      qrImg.addEventListener('load', function () {
+        qrFrame.classList.remove('is-loading', 'is-error');
+      });
+      qrImg.addEventListener('error', function () {
+        qrFrame.classList.remove('is-loading');
+        qrFrame.classList.add('is-error');
+      });
+
+      amountInput.addEventListener('input', updatePaymentDetails);
+      noteInput.addEventListener('input', updatePaymentDetails);
+
+      /* 7. Theme-Aware High-Res PNG Card Export */
+      function loadImage(url, useCors) {
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          if (useCors) img.crossOrigin = 'anonymous';
+          img.onload = function () { resolve(img); };
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      async function downloadQRCard() {
+        showToast('Preparing QR card...');
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+          var qrBitmap = await loadImage(qrImg.src, true);
+
+          /* Only draw local avatar on HTTP(S) to avoid file:// canvas taint */
+          var avatarBitmap = null;
+          if (isHttp && avatarFrame.classList.contains('has-photo')) {
+            avatarBitmap = await loadImage(avatarImg.src, false).catch(function () { return null; });
+          }
+
+          var details = getSanitizedDetails();
+          var hasRequest = Boolean(details.amount || details.note);
+
+          var palette = isDark
+            ? {
+                pageBg: '#06080B',
+                cardBg: '#0E131B',
+                border: 'rgba(148, 163, 184, 0.22)',
+                textPrimary: '#F1F5F9',
+                textSecondary: '#A9B7C9',
+                textMuted: '#76869B',
+                accent: '#34D399',
+                accentSoft: 'rgba(52, 211, 153, 0.12)',
+                accentBorder: 'rgba(52, 211, 153, 0.32)',
+                pillBg: '#141C27',
+                crestTop: '#0E1726',
+                crestBot: '#070B12',
+                crestText: '#F1F5F9'
+              }
+            : {
+                pageBg: '#F8F7F4',
+                cardBg: '#FFFFFF',
+                border: 'rgba(15, 30, 54, 0.14)',
+                textPrimary: '#0F1E36',
+                textSecondary: '#43546A',
+                textMuted: '#6C7C90',
+                accent: '#0F766E',
+                accentSoft: 'rgba(15, 118, 110, 0.08)',
+                accentBorder: 'rgba(15, 118, 110, 0.28)',
+                pillBg: '#F3F5F7',
+                crestTop: '#132642',
+                crestBot: '#0B1628',
+                crestText: '#F8F7F4'
+              };
+
+          var W = 900;
+          var H = hasRequest ? 1240 : 1180;
+          var canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          var ctx = canvas.getContext('2d');
+
+          /* Outer Canvas Background */
+          ctx.fillStyle = palette.pageBg;
+          ctx.fillRect(0, 0, W, H);
+
+          /* Card Container */
+          var pad = 54;
+          ctx.fillStyle = palette.cardBg;
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 36);
+          ctx.fill();
+          ctx.stroke();
+
+          /* Avatar or RKM Monogram Crest */
+          var cx = W / 2;
+          var cy = pad + 126;
+          var r = 68;
+
+          if (avatarBitmap) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.clip();
+            var scale = Math.max((r * 2) / avatarBitmap.width, (r * 2) / avatarBitmap.height);
+            var dw = avatarBitmap.width * scale;
+            var dh = avatarBitmap.height * scale;
+            ctx.drawImage(avatarBitmap, cx - dw / 2, cy - r, dw, dh);
+            ctx.restore();
+          } else {
+            var crestGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+            crestGrad.addColorStop(0, palette.crestTop);
+            crestGrad.addColorStop(1, palette.crestBot);
+            ctx.fillStyle = crestGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = palette.crestText;
+            ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('RKM', cx, cy + 2);
+          }
+
+          ctx.strokeStyle = palette.accentBorder;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          /* Header Text */
+          var y = cy + r + 42;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+
+          ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = palette.accent;
+          ctx.fillText('UPI · AXIS BANK', cx, y);
+
+          y += 50;
+          ctx.font = '600 48px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = palette.textPrimary;
+          ctx.fillText(PAYEE_NAME, cx, y);
+
+          y += 34;
+          ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = palette.textSecondary;
+          ctx.fillText('Scan with any UPI app to pay', cx, y);
+
+          /* Optional Request Pill */
+          if (hasRequest) {
+            y += 28;
+            var reqParts = [];
+            if (details.amount) reqParts.push('₹' + Number(details.amount).toLocaleString('en-IN'));
+            if (details.note) reqParts.push(details.note);
+            var reqText = 'Pay ' + reqParts.join(' · ');
+
+            ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+            var reqW = Math.min(ctx.measureText(reqText).width + 44, W - 180);
+            var reqH = 44;
+
+            ctx.fillStyle = palette.accentSoft;
+            ctx.strokeStyle = palette.accentBorder;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(cx - reqW / 2, y, reqW, reqH, 999);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = palette.accent;
+            ctx.fillText(reqText, cx, y + 29);
+            y += reqH;
+          }
+
+          /* White QR Box */
+          var qrSize = 460;
+          var qrX = cx - qrSize / 2;
+          var qrY = y + 34;
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(qrX, qrY, qrSize, qrSize, 26);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.drawImage(qrBitmap, qrX + 28, qrY + 28, qrSize - 56, qrSize - 56);
+
+          /* Monospace UPI ID Pill */
+          var pillY = qrY + qrSize + 36;
+          ctx.font = '500 24px "JetBrains Mono", monospace';
+          var idW = ctx.measureText(UPI_ID).width + 82;
+          var pillH = 58;
+          var pillX = cx - idW / 2;
+
+          ctx.fillStyle = palette.pillBg;
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, idW, pillH, 999);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = palette.accent;
+          ctx.beginPath();
+          ctx.arc(pillX + 30, pillY + pillH / 2, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = palette.textPrimary;
+          ctx.fillText(UPI_ID, pillX + 48, pillY + 37);
+
+          /* Footer */
+          ctx.textAlign = 'center';
+          ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = palette.textMuted;
+          ctx.fillText('GPay  ·  PhonePe  ·  Paytm  ·  BHIM  ·  All UPI Apps', cx, pillY + pillH + 46);
+
+          ctx.font = '400 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('© ' + new Date().getFullYear() + ' ' + PAYEE_NAME + ' · rishabhkrmahato.github.io', cx, pillY + pillH + 82);
+
+          var blob = await new Promise(function (resolve) {
+            canvas.toBlob(resolve, 'image/png');
+          });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'Dr-Rishabh-UPI-QR' + (details.amount ? '-Rs' + details.amount : '') + '.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          showToast('QR card saved as PNG');
+        } catch (err) {
+          window.open(qrImg.src, '_blank', 'noopener');
+        }
+      }
+
+      saveBtn.addEventListener('click', downloadQRCard);
+
+      /* 8. URL Parameter Support (?am=500&tn=Split) */
+      (function initFromQuery() {
+        var qs = new URLSearchParams(window.location.search);
+        var am = qs.get('am') || qs.get('amount');
+        var tn = qs.get('tn') || qs.get('note');
+        if (am || tn) {
+          if (am && !isNaN(parseFloat(am)) && parseFloat(am) > 0) {
+            amountInput.value = Math.min(parseFloat(am), 100000);
+          }
+          if (tn) {
+            noteInput.value = tn.slice(0, 32);
+          }
+          updatePaymentDetails();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Light / Dark theme toggle controller & dynamic mobile theme-color sync */
+window.RKM = window.RKM || {};
+
+window.RKM.initTheme = function () {
+  var STORAGE_KEY = 'rkm-theme';
+  var root = document.documentElement;
+  var toggleBtn = document.getElementById('theme-toggle');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  function syncMetaAndButton(theme) {
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#06080B' : '#F8F7F4');
+    }
+    if (toggleBtn) {
+      var nextLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      toggleBtn.setAttribute('aria-label', nextLabel);
+      toggleBtn.setAttribute('title', nextLabel);
+      toggleBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    root.setAttribute('data-theme', theme);
+    syncMetaAndButton(theme);
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch (e) {
+        /* Storage unavailable (private mode); safely ignored */
+      }
+    }
+  }
+
+  var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  syncMetaAndButton(current);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      var active = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(active === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+};
