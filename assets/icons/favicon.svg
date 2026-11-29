@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dr. Rishabh Kumar Mahato Monogram">
-  <rect width="64" height="64" rx="14" fill="#0F1E36"/>
-  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.5"/>
-  <text x="32" y="34" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="1" fill="#F8F7F4">RM</text>
-  <circle cx="50" cy="14" r="3.2" fill="#10B981"/>
-</svg>
