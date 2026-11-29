@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COMPONENTS — HERO, PORTRAIT, TIMELINE, CARDS, CREDENTIALS & CONNECT (v1.2)
+   COMPONENTS — HERO, PORTRAIT, TIMELINE, CARDS, CREDENTIALS & CONNECT (v1.3)
    ========================================================================== */
 
 /* ---------- Hero Section ---------- */
@@ -9,27 +9,35 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.75fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.72fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 4.2vw, 3.15rem);
+  font-size: clamp(2.25rem, 3.85vw, 3.35rem);
   font-weight: 600;
-  line-height: 1.07;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.hero-divider {
+  width: 48px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-border) 100%);
+  margin-top: 1.05rem;
 }
 
 .hero-intro {
-  font-size: clamp(1.02rem, 1.4vw, 1.14rem);
-  line-height: 1.72;
+  font-size: clamp(0.97rem, 1.15vw, 1.04rem);
+  line-height: 1.68;
   color: var(--text-secondary);
-  max-width: 56ch;
-  margin-top: 1.25rem;
+  max-width: 54ch;
+  margin-top: 1rem;
 }
 
 .hero-meta {
