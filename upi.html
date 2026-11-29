@@ -8,9 +8,10 @@
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#F8F7F4" />
 
-  <!-- Favicon -->
+  <!-- Favicon & App Manifest -->
   <link rel="icon" type="image/png" href="./assets/icons/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/icons/favicon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
 
   <!-- Zero-Flash Theme Initialization (synced with index.html) -->
   <script src="./js/theme-init.js"></script>
@@ -135,46 +136,27 @@
       display: inline-flex;
     }
 
-    /* Clean High-Contrast QR Stage */
+    /* Modern Clinical QR Stage (100% self-hosted canvas) */
     .qr-frame {
       position: relative;
-      width: min(100%, 244px);
+      width: min(100%, 256px);
       aspect-ratio: 1;
       margin: 1.25rem auto 1rem;
-      padding: 14px;
-      border-radius: var(--radius-md);
+      padding: 12px;
+      border-radius: 18px;
       background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: var(--shadow-sm), 0 0 0 4px var(--accent-soft);
       display: grid;
       place-items: center;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
-    .qr-img {
+    .qr-canvas {
+      display: block;
       width: 100%;
       height: 100%;
-      border-radius: 6px;
-      transition: opacity var(--transition-fast);
-    }
-
-    .qr-frame.is-loading .qr-img {
-      opacity: 0.35;
-    }
-
-    .qr-offline-msg {
-      display: none;
-      font-size: 0.82rem;
-      color: #43546A;
-      padding: 1rem;
-      line-height: 1.5;
-    }
-
-    .qr-frame.is-error .qr-img {
-      display: none;
-    }
-
-    .qr-frame.is-error .qr-offline-msg {
-      display: block;
+      border-radius: 10px;
     }
 
     /* Tap-to-Copy UPI ID Pill */
@@ -473,20 +455,16 @@
       <!-- Active Amount / Note Pill -->
       <div id="request-pill" class="request-pill" aria-live="polite"></div>
 
-      <!-- QR Code Stage -->
+      <!-- Self-Hosted Modern QR Code Stage -->
       <div class="qr-frame" id="qr-frame">
-        <img
-          id="qr-img"
-          class="qr-img"
-          crossorigin="anonymous"
-          src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=6&data=upi%3A%2F%2Fpay%3Fpa%3Ddr.rishabhkrm%40axisbank%26pn%3DDr.%2520Rishabh%2520Kumar%2520Mahato%26cu%3DINR%26tn%3DTHANK%2520YOU"
-          alt="UPI QR code for dr.rishabhkrm@axisbank"
-          width="244"
-          height="244"
-        />
-        <p class="qr-offline-msg">
-          QR image couldn't load. Use the UPI ID button below to copy and pay directly.
-        </p>
+        <canvas
+          id="qr-canvas"
+          class="qr-canvas"
+          width="640"
+          height="640"
+          role="img"
+          aria-label="UPI QR code for dr.rishabhkrm@axisbank"
+        ></canvas>
       </div>
 
       <!-- Tap-to-Copy UPI ID -->
@@ -599,21 +577,21 @@
     <span id="upi-toast-msg">UPI ID copied</span>
   </div>
 
-  <!-- Shared Theme Controller -->
+  <!-- Shared Theme Controller & Self-Hosted QR Engine -->
   <script defer src="./js/theme.js"></script>
   <script defer src="./js/main.js"></script>
+  <script defer src="./js/qr.js"></script>
 
   <!-- Page-Specific UPI Logic -->
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       var UPI_ID = 'dr.rishabhkrm@axisbank';
       var PAYEE_NAME = 'Dr. Rishabh Kumar Mahato';
       var DEFAULT_NOTE = 'THANK YOU';
 
       var avatarFrame = document.getElementById('avatar-frame');
       var avatarImg = document.getElementById('avatar-img');
-      var qrFrame = document.getElementById('qr-frame');
-      var qrImg = document.getElementById('qr-img');
+      var qrCanvas = document.getElementById('qr-canvas');
       var subtitleEl = document.getElementById('upi-subtitle');
       var requestPill = document.getElementById('request-pill');
       var upiPillBtn = document.getElementById('upi-pill-btn');
@@ -630,6 +608,8 @@
       var toastEl = document.getElementById('upi-toast');
       var toastMsg = document.getElementById('upi-toast-msg');
       var yearEl = document.getElementById('upi-year');
+
+      var currentUpiURI = payBtn.href;
 
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
@@ -719,7 +699,7 @@
         }
       });
 
-      /* 6. Sanitize & Build Live UPI URI + QR */
+      /* 6. Sanitize & Render Self-Hosted Modern RKM QR Live */
       function getSanitizedDetails() {
         var parsed = parseFloat(amountInput.value);
         var validAmount = '';
@@ -731,7 +711,17 @@
         return { amount: validAmount, note: rawNote };
       }
 
-      var qrDebounce = null;
+      function renderQR(uri) {
+        if (!qrCanvas || !window.RKM || !window.RKM.QR) return;
+        window.RKM.QR.renderToCanvas(qrCanvas, uri, {
+          size: 640,
+          darkColor: '#0F1E36',
+          accentColor: '#0F766E',
+          lightColor: '#FFFFFF',
+          badge: 'RKM'
+        });
+      }
+
       function updatePaymentDetails() {
         var details = getSanitizedDetails();
         var finalNote = details.note || DEFAULT_NOTE;
@@ -743,8 +733,8 @@
         params.set('cu', 'INR');
         params.set('tn', finalNote);
 
-        var upiURI = 'upi://pay?' + params.toString().replace(/\+/g, '%20');
-        payBtn.href = upiURI;
+        currentUpiURI = 'upi://pay?' + params.toString().replace(/\+/g, '%20');
+        payBtn.href = currentUpiURI;
 
         if (details.amount || details.note) {
           var parts = [];
@@ -760,33 +750,35 @@
           payBtnText.textContent = 'Pay with UPI App';
         }
 
-        clearTimeout(qrDebounce);
-        qrDebounce = setTimeout(function () {
-          var nextSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=6&data=' + encodeURIComponent(upiURI);
-          if (qrImg.src !== nextSrc) {
-            qrFrame.classList.remove('is-error');
-            qrFrame.classList.add('is-loading');
-            qrImg.src = nextSrc;
-          }
-        }, 380);
+        renderQR(currentUpiURI);
       }
-
-      qrImg.addEventListener('load', function () {
-        qrFrame.classList.remove('is-loading', 'is-error');
-      });
-      qrImg.addEventListener('error', function () {
-        qrFrame.classList.remove('is-loading');
-        qrFrame.classList.add('is-error');
-      });
 
       amountInput.addEventListener('input', updatePaymentDetails);
       noteInput.addEventListener('input', updatePaymentDetails);
 
-      /* 7. Theme-Aware High-Res PNG Card Export */
-      function loadImage(url, useCors) {
+      /* Re-render once custom webfont loads so centered RKM uses Cormorant Garamond */
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          renderQR(currentUpiURI);
+        });
+      }
+
+      /* 7. Theme-Aware High-Res PNG Card Export (100% local, zero CORS dependency) */
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        if (window.RKM && window.RKM.QR && window.RKM.QR.roundedRectPath) {
+          window.RKM.QR.roundedRectPath(ctx, x, y, w, h, r);
+        } else if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, r);
+        } else {
+          ctx.beginPath();
+          ctx.rect(x, y, w, h);
+        }
+      }
+
+      function loadImage(url) {
         return new Promise(function (resolve, reject) {
           var img = new Image();
-          if (useCors) img.crossOrigin = 'anonymous';
           img.onload = function () { resolve(img); };
           img.onerror = reject;
           img.src = url;
@@ -800,15 +792,15 @@
           if (document.fonts && document.fonts.ready) {
             await document.fonts.ready;
           }
+          renderQR(currentUpiURI);
 
           var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
           var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-          var qrBitmap = await loadImage(qrImg.src, true);
 
           /* Only draw local avatar on HTTP(S) to avoid file:// canvas taint */
           var avatarBitmap = null;
           if (isHttp && avatarFrame.classList.contains('has-photo')) {
-            avatarBitmap = await loadImage(avatarImg.src, false).catch(function () { return null; });
+            avatarBitmap = await loadImage(avatarImg.src).catch(function () { return null; });
           }
 
           var details = getSanitizedDetails();
@@ -862,8 +854,7 @@
           ctx.fillStyle = palette.cardBg;
           ctx.strokeStyle = palette.border;
           ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 36);
+          drawRoundedRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 36);
           ctx.fill();
           ctx.stroke();
 
@@ -938,8 +929,7 @@
             ctx.fillStyle = palette.accentSoft;
             ctx.strokeStyle = palette.accentBorder;
             ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(cx - reqW / 2, y, reqW, reqH, 999);
+            drawRoundedRect(ctx, cx - reqW / 2, y, reqW, reqH, 999);
             ctx.fill();
             ctx.stroke();
 
@@ -948,20 +938,19 @@
             y += reqH;
           }
 
-          /* White QR Box */
-          var qrSize = 460;
+          /* White QR Box with Modern Self-Hosted RKM QR */
+          var qrSize = 468;
           var qrX = cx - qrSize / 2;
-          var qrY = y + 34;
+          var qrY = y + 32;
 
           ctx.fillStyle = '#FFFFFF';
-          ctx.strokeStyle = palette.border;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.roundRect(qrX, qrY, qrSize, qrSize, 26);
+          ctx.strokeStyle = palette.accentBorder;
+          ctx.lineWidth = 2.5;
+          drawRoundedRect(ctx, qrX, qrY, qrSize, qrSize, 28);
           ctx.fill();
           ctx.stroke();
 
-          ctx.drawImage(qrBitmap, qrX + 28, qrY + 28, qrSize - 56, qrSize - 56);
+          ctx.drawImage(qrCanvas, qrX + 14, qrY + 14, qrSize - 28, qrSize - 28);
 
           /* Monospace UPI ID Pill */
           var pillY = qrY + qrSize + 36;
@@ -973,8 +962,7 @@
           ctx.fillStyle = palette.pillBg;
           ctx.strokeStyle = palette.border;
           ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.roundRect(pillX, pillY, idW, pillH, 999);
+          drawRoundedRect(ctx, pillX, pillY, idW, pillH, 999);
           ctx.fill();
           ctx.stroke();
 
@@ -1010,28 +998,31 @@
 
           showToast('QR card saved as PNG');
         } catch (err) {
-          window.open(qrImg.src, '_blank', 'noopener');
+          /* Fallback: export the raw QR canvas directly */
+          var dataUrl = qrCanvas.toDataURL('image/png');
+          var fallbackLink = document.createElement('a');
+          fallbackLink.href = dataUrl;
+          fallbackLink.download = 'Dr-Rishabh-UPI-QR.png';
+          fallbackLink.click();
         }
       }
 
       saveBtn.addEventListener('click', downloadQRCard);
 
-      /* 8. URL Parameter Support (?am=500&tn=Split) */
+      /* 8. Initial Render & URL Parameter Support (?am=500&tn=Split) */
       (function initFromQuery() {
         var qs = new URLSearchParams(window.location.search);
         var am = qs.get('am') || qs.get('amount');
         var tn = qs.get('tn') || qs.get('note');
-        if (am || tn) {
-          if (am && !isNaN(parseFloat(am)) && parseFloat(am) > 0) {
-            amountInput.value = Math.min(parseFloat(am), 100000);
-          }
-          if (tn) {
-            noteInput.value = tn.slice(0, 32);
-          }
-          updatePaymentDetails();
+        if (am && !isNaN(parseFloat(am)) && parseFloat(am) > 0) {
+          amountInput.value = Math.min(parseFloat(am), 100000);
         }
+        if (tn) {
+          noteInput.value = tn.slice(0, 32);
+        }
+        updatePaymentDetails();
       })();
-    })();
+    });
   </script>
 </body>
 </html>
