@@ -1,8 +1,8 @@
 # rishabhkrmahato.github.io
 
-Personal and professional medical website of **Dr. Rishabh Kumar Mahato (MBBS · GMC Reg. G-107873)**, built with zero-build-step vanilla HTML, CSS, and JavaScript and deployed to GitHub Pages via GitHub Actions.
+Personal and professional medical website of **Dr. Rishabh Kumar Mahato (MBBS · GMC Reg. G-107873)**, built with zero-build-step vanilla HTML, CSS, and JavaScript and deployed to GitHub Pages via GitHub Actions (Node.js 24).
 
-## Repository Skeleton (v1.5)
+## Repository Skeleton (v1.5.2)
 
 ```text
 rishabhkrmahato.github.io/
@@ -13,15 +13,15 @@ rishabhkrmahato.github.io/
 ├── README.md                         # Architecture & maintenance notes
 ├── .github/
 │   ├── workflows/
-│   │   └── deploy.yml                # Builds og-preview.jpg automatically & deploys _site to GitHub Pages
+│   │   └── deploy.yml                # Builds dual OG previews automatically & deploys _site (Node 24 native)
 │   └── scripts/
-│       └── generate-og.mjs           # Composites 1200x630 social preview card from assets/img/current-me.jpg
+│       └── generate-og.mjs           # Generates 800x800 square (og-preview.jpg) + 1200x630 banner (og-banner.jpg)
 ├── assets/
 │   ├── fonts/                        # Custom web fonts (e.g. rishabhkrm.woff2)
 │   ├── icons/
 │   │   └── favicon.png               # Site favicon, header avatar & maskable PWA icon (256x256 PNG)
 │   ├── img/
-│   │   ├── current-me.jpg            # Portrait photo (4:5 ratio) — single source for Hero, UPI & OG preview
+│   │   ├── current-me.jpg            # Portrait photo (4:5 ratio) — single source for Hero, UPI & social previews
 │   │   └── gallery/                  # (Future) Internship & clinical journey photos
 │   └── docs/                         # (Future) CV PDF, certificates, publications
 ├── css/
@@ -42,7 +42,9 @@ rishabhkrmahato.github.io/
 
 ## Quick Maintenance Guide
 
-- **Two-file media workflow:** Only `assets/img/current-me.jpg` (4:5 portrait) and `assets/icons/favicon.png` (256×256 PNG) need manual updating. Whenever you push a new portrait, GitHub Actions automatically generates a fresh `1200×630` `og-preview.jpg` during deployment—no extra preview file to maintain or pull.
+- **Two-file media workflow:** Only `assets/img/current-me.jpg` (4:5 portrait) and `assets/icons/favicon.png` (256×256 PNG) need manual updating. On every push to `main`, GitHub Actions automatically generates two fast baseline-JPEG social cards from `current-me.jpg` without committing back to `main`:
+  - `assets/img/og-preview.jpg` (`800×800` minimal square) — used by `og:image` for WhatsApp Mobile/PC, Telegram, and LinkedIn.
+  - `assets/img/og-banner.jpg` (`1200×630` minimal banner) — used by `twitter:image` for X / Twitter large cards.
 - **Change colors or Dark/Light theme:** Edit `css/tokens.css` only.
 - **Edit wording, timeline, or credentials:** Edit `index.html` only.
 - **Add new features later:** Add a matching CSS file in `css/`, JS module in `js/`, data file in `data/`, or standalone page in `pages/` without bloating `index.html`.

@@ -2,96 +2,175 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const WIDTH = 1200;
-const HEIGHT = 630;
 const PORTRAIT_SRC = path.resolve('assets/img/current-me.jpg');
-const OUTPUT_PATH = path.resolve('_site/assets/img/og-preview.jpg');
+const OUT_DIR = path.resolve('_site/assets/img');
+const SQUARE_OUT = path.join(OUT_DIR, 'og-preview.jpg'); // 800x800 — WhatsApp, Telegram, LinkedIn
+const BANNER_OUT = path.join(OUT_DIR, 'og-banner.jpg');  // 1200x630 — X / Twitter large card
 
-const PORTRAIT_W = 368;
-const PORTRAIT_H = 460;
-const PORTRAIT_X = 768;
-const PORTRAIT_Y = 85;
-const PORTRAIT_R = 26;
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const hasPortrait = fs.existsSync(PORTRAIT_SRC);
 
-const baseSvg = `
-<svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A1220"/>
-      <stop offset="55%" stop-color="#0F1E36"/>
-      <stop offset="100%" stop-color="#070D17"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="78%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accentRule" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#34D399" stop-opacity="0.25"/>
-    </linearGradient>
-  </defs>
+/* =========================================================================
+   1. 800x800 MINIMAL EDITORIAL SQUARE (og-preview.jpg)
+      Clean full-bleed portrait + subtle bottom vignette + quiet RKM · MBBS
+      badge. Zero redundant text spam; crops cleanly on WhatsApp PC & Mobile.
+   ========================================================================= */
+async function buildSquarePreview() {
+  const S = 800;
 
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bg)"/>
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#glow)"/>
-  <rect x="24" y="24" width="${WIDTH - 48}" height="${HEIGHT - 48}" rx="24" fill="none" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.5"/>
+  const squareOverlaySvg = Buffer.from(`
+    <svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="scrim" x1="0%" y1="74%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#08111F" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#08111F" stop-opacity="0.72"/>
+        </linearGradient>
+      </defs>
 
-  <!-- Eyebrow -->
-  <circle cx="84" cy="128" r="5" fill="#34D399"/>
-  <text x="102" y="134" fill="#34D399" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="2.4">MBBS · REGISTERED MEDICAL PRACTITIONER</text>
+      <!-- Subtle bottom vignette (keeps face & upper 74% completely untouched) -->
+      <rect width="${S}" height="${S}" fill="url(#scrim)"/>
 
-  <!-- Main Display Name -->
-  <text x="78" y="224" fill="#F8FAFC" font-family="DejaVu Serif, Liberation Serif, Georgia, serif" font-size="58" font-weight="700">Dr. Rishabh</text>
-  <text x="78" y="290" fill="#F8FAFC" font-family="DejaVu Serif, Liberation Serif, Georgia, serif" font-size="58" font-weight="700">Kumar Mahato</text>
+      <!-- Hairline editorial inset frame -->
+      <rect x="20" y="20" width="${S - 40}" height="${S - 40}" rx="22"
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
 
-  <!-- Emerald Divider -->
-  <rect x="78" y="322" width="68" height="3.5" rx="2" fill="url(#accentRule)"/>
+      <!-- Understated bottom-right signature pill -->
+      <rect x="596" y="720" width="164" height="40" rx="20"
+            fill="#0A1424" fill-opacity="0.78"
+            stroke="#34D399" stroke-opacity="0.52" stroke-width="1.5"/>
+      <circle cx="620" cy="740" r="4" fill="#34D399"/>
+      <text x="688" y="746" text-anchor="middle" fill="#F1F5F9"
+            font-family="DejaVu Sans, Liberation Sans, sans-serif"
+            font-size="16" font-weight="700" letter-spacing="1.6">RKM · MBBS</text>
+    </svg>
+  `);
 
-  <!-- Concise Subtitle -->
-  <text x="78" y="376" fill="#CBD5E1" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="22">MBBS Graduate · PDUGMC, Rajkot</text>
-  <text x="78" y="410" fill="#94A3B8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20">Postgraduate Medical Entrance Aspirant (OB-GYN)</text>
+  const fallbackSquareSvg = Buffer.from(`
+    <svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#132642"/>
+          <stop offset="100%" stop-color="#070D17"/>
+        </linearGradient>
+      </defs>
+      <rect width="${S}" height="${S}" fill="url(#fbg)"/>
+      <circle cx="400" cy="400" r="145" fill="#FFFFFF" fill-opacity="0.03"
+              stroke="#34D399" stroke-opacity="0.4" stroke-width="2"/>
+      <text x="400" y="422" text-anchor="middle" fill="#F8FAFC"
+            font-family="DejaVu Serif, Georgia, serif" font-size="88" font-weight="700" letter-spacing="4">RKM</text>
+    </svg>
+  `);
 
-  <!-- Verified Credential Pill -->
-  <rect x="78" y="456" width="276" height="44" rx="22" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="216" y="484" text-anchor="middle" fill="#D1FAE5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="17" font-weight="700">GMC Reg. G-107873</text>
+  const base = hasPortrait
+    ? sharp(PORTRAIT_SRC)
+        .rotate()
+        .resize(S, S, { fit: 'cover', position: 'north' })
+    : sharp(fallbackSquareSvg);
 
-  <!-- Footer URL -->
-  <text x="78" y="556" fill="#64748B" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="17">rishabhkrmahato.github.io</text>
+  await base
+    .composite([{ input: squareOverlaySvg, left: 0, top: 0 }])
+    .jpeg({ quality: 86, progressive: false, mozjpeg: true })
+    .toFile(SQUARE_OUT);
 
-  <!-- Portrait Frame Border -->
-  <rect x="${PORTRAIT_X - 2}" y="${PORTRAIT_Y - 2}" width="${PORTRAIT_W + 4}" height="${PORTRAIT_H + 4}" rx="${PORTRAIT_R + 2}" fill="#0E1726" stroke="#34D399" stroke-opacity="0.38" stroke-width="2"/>
-</svg>
-`;
-
-const maskSvg = Buffer.from(
-  `<svg width="${PORTRAIT_W}" height="${PORTRAIT_H}" xmlns="http://www.w3.org/2000/svg">
-    <rect width="${PORTRAIT_W}" height="${PORTRAIT_H}" rx="${PORTRAIT_R}" ry="${PORTRAIT_R}" fill="#FFFFFF"/>
-  </svg>`
-);
-
-const fallbackCrestSvg = Buffer.from(
-  `<svg width="${PORTRAIT_W}" height="${PORTRAIT_H}" xmlns="http://www.w3.org/2000/svg">
-    <rect width="${PORTRAIT_W}" height="${PORTRAIT_H}" rx="${PORTRAIT_R}" fill="#0E1726"/>
-    <circle cx="${PORTRAIT_W / 2}" cy="${PORTRAIT_H / 2}" r="76" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
-    <text x="${PORTRAIT_W / 2}" y="${PORTRAIT_H / 2 + 16}" text-anchor="middle" fill="#F8FAFC" font-family="DejaVu Serif, Georgia, serif" font-size="48" font-weight="700">RKM</text>
-  </svg>`
-);
-
-fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
-
-let portraitLayer = fallbackCrestSvg;
-if (fs.existsSync(PORTRAIT_SRC)) {
-  portraitLayer = await sharp(PORTRAIT_SRC)
-    .rotate()
-    .resize(PORTRAIT_W, PORTRAIT_H, { fit: 'cover', position: 'north' })
-    .composite([{ input: maskSvg, blend: 'dest-in' }])
-    .png()
-    .toBuffer();
+  const stat = fs.statSync(SQUARE_OUT);
+  console.log(`Generated ${SQUARE_OUT} (${(stat.size / 1024).toFixed(1)} KB, baseline JPEG)`);
 }
 
-await sharp(Buffer.from(baseSvg))
-  .composite([{ input: portraitLayer, left: PORTRAIT_X, top: PORTRAIT_Y }])
-  .jpeg({ quality: 88, progressive: true, mozjpeg: true })
-  .toFile(OUTPUT_PATH);
+/* =========================================================================
+   2. 1200x630 MINIMAL EDITORIAL BANNER (og-banner.jpg)
+      Tailored for X / Twitter large cards — generous whitespace, zero
+      redundant description paragraphs, crisp 4:5 portrait on the right.
+   ========================================================================= */
+async function buildWideBanner() {
+  const W = 1200;
+  const H = 630;
+  const PW = 384;
+  const PH = 480;
+  const PX = 752;
+  const PY = 75;
+  const PR = 26;
 
-const stat = fs.statSync(OUTPUT_PATH);
-console.log(`Generated ${OUTPUT_PATH} (${(stat.size / 1024).toFixed(1)} KB)`);
+  const bannerSvg = Buffer.from(`
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#09111E"/>
+          <stop offset="55%" stop-color="#0F1E36"/>
+          <stop offset="100%" stop-color="#060B14"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="80%" cy="20%" r="55%">
+          <stop offset="0%" stop-color="#10B981" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#34D399"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0.2"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="${W}" height="${H}" fill="url(#bg)"/>
+      <rect width="${W}" height="${H}" fill="url(#glow)"/>
+      <rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="24"
+            fill="none" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1.5"/>
+
+      <!-- Minimal Left Editorial Column -->
+      <circle cx="88" cy="186" r="5" fill="#34D399"/>
+      <text x="106" y="192" fill="#34D399"
+            font-family="DejaVu Sans, Liberation Sans, sans-serif"
+            font-size="16" font-weight="700" letter-spacing="3">MBBS</text>
+
+      <text x="82" y="282" fill="#F8FAFC"
+            font-family="DejaVu Serif, Liberation Serif, Georgia, serif"
+            font-size="62" font-weight="700">Dr. Rishabh</text>
+      <text x="82" y="352" fill="#F8FAFC"
+            font-family="DejaVu Serif, Liberation Serif, Georgia, serif"
+            font-size="62" font-weight="700">Kumar Mahato</text>
+
+      <rect x="82" y="390" width="60" height="3.5" rx="2" fill="url(#rule)"/>
+
+      <text x="82" y="454" fill="#94A3B8"
+            font-family="DejaVu Sans Mono, Liberation Mono, monospace"
+            font-size="18">rishabhkrmahato.github.io</text>
+
+      <!-- Portrait Frame Border -->
+      <rect x="${PX - 2}" y="${PY - 2}" width="${PW + 4}" height="${PH + 4}" rx="${PR + 2}"
+            fill="#0E1726" stroke="#34D399" stroke-opacity="0.34" stroke-width="2"/>
+    </svg>
+  `);
+
+  const maskSvg = Buffer.from(`
+    <svg width="${PW}" height="${PH}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${PW}" height="${PH}" rx="${PR}" ry="${PR}" fill="#FFFFFF"/>
+    </svg>
+  `);
+
+  const fallbackPortraitSvg = Buffer.from(`
+    <svg width="${PW}" height="${PH}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${PW}" height="${PH}" rx="${PR}" fill="#0E1726"/>
+      <circle cx="${PW / 2}" cy="${PH / 2}" r="76" fill="none"
+              stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+      <text x="${PW / 2}" y="${PH / 2 + 16}" text-anchor="middle" fill="#F8FAFC"
+            font-family="DejaVu Serif, Georgia, serif" font-size="48" font-weight="700">RKM</text>
+    </svg>
+  `);
+
+  let portraitLayer = fallbackPortraitSvg;
+  if (hasPortrait) {
+    portraitLayer = await sharp(PORTRAIT_SRC)
+      .rotate()
+      .resize(PW, PH, { fit: 'cover', position: 'north' })
+      .composite([{ input: maskSvg, blend: 'dest-in' }])
+      .png()
+      .toBuffer();
+  }
+
+  await sharp(bannerSvg)
+    .composite([{ input: portraitLayer, left: PX, top: PY }])
+    .jpeg({ quality: 86, progressive: false, mozjpeg: true })
+    .toFile(BANNER_OUT);
+
+  const stat = fs.statSync(BANNER_OUT);
+  console.log(`Generated ${BANNER_OUT} (${(stat.size / 1024).toFixed(1)} KB, baseline JPEG)`);
+}
+
+await Promise.all([buildSquarePreview(), buildWideBanner()]);

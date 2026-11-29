@@ -1,4 +1,4 @@
-name: Build OG Preview & Deploy to GitHub Pages
+name: Build OG Previews & Deploy to GitHub Pages
 
 on:
   push:
@@ -23,12 +23,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
+          package-manager-cache: false
 
       - name: Install Sharp (image compositor)
         run: npm install --no-save sharp
@@ -40,19 +41,19 @@ jobs:
           cp -r css js assets _site/
           [ -d data ] && cp -r data _site/ || true
           [ -d pages ] && cp -r pages _site/ || true
-          find _site \( -name ".gitkeep" -o -name ".gitignore" \) -delete
+          find _site -name ".gitkeep" -o -name ".gitignore" -delete
 
-      - name: Generate high-quality og-preview.jpg (1200x630)
+      - name: Generate minimal OG previews (800x800 square + 1200x630 banner)
         run: node .github/scripts/generate-og.mjs
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
