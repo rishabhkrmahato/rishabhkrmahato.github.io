@@ -1,0 +1,5 @@
+# Keep Git hooks and workflow files on LF so Git Bash never hits CRLF errors
+.githooks/* text eol=lf
+*.sh text eol=lf
+*.awk text eol=lf
+.github/workflows/*.yml text eol=lf

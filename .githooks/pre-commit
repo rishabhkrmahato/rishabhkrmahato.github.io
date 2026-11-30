@@ -1,0 +1,71 @@
+#!/bin/sh
+# Automatically refreshes the repository tree inside README.md between
+# <!-- TREE:START --> and <!-- TREE:END --> whenever tracked files change.
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+GIT_DIR="$(git rev-parse --git-dir 2>/dev/null)" || exit 0
+README="$ROOT/README.md"
+AWK_SCRIPT="$ROOT/.githooks/update-tree.awk"
+
+[ -f "$README" ] || exit 0
+[ -f "$AWK_SCRIPT" ] || exit 0
+
+# Only run if both markers exist in README.md
+grep -q "<!-- TREE:START -->" "$README" || exit 0
+grep -q "<!-- TREE:END -->" "$README" || exit 0
+
+TMP_TREE="$GIT_DIR/.readme-tree.tmp"
+TMP_OUT="$GIT_DIR/.readme-out.tmp"
+trap 'rm -f "$TMP_TREE" "$TMP_OUT"' EXIT
+
+# Generate tree strictly from Git's index (respects .gitignore & staged adds/deletes)
+git ls-files | awk \
+  -v repo_name="rishabhkrmahato.github.io" \
+  -v max_files=10 \
+  -v max_depth=4 \
+  -v collapse_lines=45 \
+  -f "$AWK_SCRIPT" > "$TMP_TREE" || exit 0
+
+# Preserve CRLF if README.md currently uses Windows line endings
+HAS_CRLF=0
+if awk ' /\r$/ { found=1; exit } END { exit !found } ' "$README"; then
+  HAS_CRLF=1
+fi
+
+# Splice new tree between TREE:START and TREE:END markers
+awk -v tree_file="$TMP_TREE" -v crlf="$HAS_CRLF" '
+  BEGIN {
+    in_block = 0
+    eol = (crlf == 1 ? "\r" : "")
+  }
+  {
+    sub(/\r$/, "")
+    if ($0 == "<!-- TREE:START -->") {
+      print $0 eol
+      while ((getline tline < tree_file) > 0) {
+        sub(/\r$/, "", tline)
+        print tline eol
+      }
+      close(tree_file)
+      in_block = 1
+      next
+    }
+    if ($0 == "<!-- TREE:END -->") {
+      in_block = 0
+      print $0 eol
+      next
+    }
+    if (!in_block) {
+      print $0 eol
+    }
+  }
+' "$README" > "$TMP_OUT" || exit 0
+
+# Only rewrite & re-stage README.md if the tree actually changed
+if [ -s "$TMP_OUT" ] && ! cmp -s "$README" "$TMP_OUT"; then
+  mv "$TMP_OUT" "$README"
+  git add "$README"
+  echo "[pre-commit] Updated README.md repository tree."
+fi
+
+exit 0

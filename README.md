@@ -2,49 +2,60 @@
 
 Personal and professional medical website of **Dr. Rishabh Kumar Mahato (MBBS · GMC Reg. G-107873)**, built with zero-build-step vanilla HTML, CSS, and JavaScript and deployed to GitHub Pages via GitHub Actions (Node.js 24).
 
-## Repository Skeleton (v1.5.3)
+## Repository Skeleton [![Version](https://img.shields.io/github/v/tag/rishabhkrmahato/rishabhkrmahato.github.io?label=&color=0F766E&style=flat-square)](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io/tags)
+
+<!-- TREE:START -->
+<details open>
+<summary><strong>Repository Tree</strong> · 22 tracked files (auto-updated on commit)</summary>
 
 ```text
 rishabhkrmahato.github.io/
-├── index.html                        # Main semantic HTML page
-├── upi.html                          # Standalone UPI card with self-hosted RKM QR & PNG export (/upi, noindex)
-├── 404.html                          # Branded fallback page (auto-served by GitHub Pages)
-├── site.webmanifest                  # Web App Manifest (maskable icon & "Dr. RKM" short name)
-├── README.md                         # Architecture & maintenance notes
+├── 404.html
+├── index.html
+├── README.md
+├── site.webmanifest
+├── upi.html
+├── .githooks/
+│   ├── pre-commit
+│   └── update-tree.awk
 ├── .github/
-│   ├── workflows/
-│   │   └── deploy.yml                # Builds dual OG previews automatically & deploys _site (Node 24 native)
-│   └── scripts/
-│       └── generate-og.mjs           # Generates 800x800 square (og-preview.jpg) + 1200x630 banner (og-banner.jpg)
+│   ├── scripts/
+│   │   └── generate-og.mjs
+│   └── workflows/
+│       └── deploy.yml
 ├── assets/
-│   ├── fonts/                        # Custom web fonts (e.g. rishabhkrm.woff2)
+│   ├── docs/  (placeholder)
+│   ├── fonts/
+│   │   └── rishabhkrm.woff2
 │   ├── icons/
-│   │   └── favicon.png               # Site favicon, header avatar & maskable PWA icon (256x256 PNG)
-│   ├── img/
-│   │   ├── current-me.jpg            # Portrait photo (4:5 ratio) — single source for Hero, UPI & social previews
-│   │   └── gallery/                  # (Future) Internship & clinical journey photos
-│   └── docs/                         # (Future) CV PDF, certificates, publications
+│   │   └── favicon.png
+│   └── img/
+│       ├── gallery/  (placeholder)
+│       └── current-me.jpg
 ├── css/
-│   ├── tokens.css                    # Light & Dark mode color variables, typography, radii
-│   ├── base.css                      # Reset, typography utilities (balance/pretty), scroll-reveal animation
-│   ├── layout.css                    # Sticky header, circular avatar, mobile menu drawer, section rhythm & footer
-│   └── components.css                # Hero, portrait frame, timeline, focus, credentials & connect cards
+│   ├── base.css
+│   ├── components.css
+│   ├── layout.css
+│   └── tokens.css
+├── data/  (placeholder)
 ├── js/
-│   ├── theme-init.js                 # Zero-flash theme initialization (loaded in <head>)
-│   ├── theme.js                      # Theme toggle button & mobile theme-color sync
-│   ├── nav.js                        # Scroll-spy active links, header elevation & mobile menu
-│   ├── interactions.js               # Copy email, portrait detection, scroll reveals & copyright year
-│   ├── qr.js                         # Self-hosted ISO/IEC 18004 EC-H QR encoder & modern RKM canvas renderer
-│   └── main.js                       # Module initializer
-├── data/                             # (Future) JSON feeds (gallery.json, publications.json, etc.)
-└── pages/                            # (Future) Dedicated subpages (gallery.html, cv.html, notes.html)
+│   ├── interactions.js
+│   ├── main.js
+│   ├── nav.js
+│   ├── qr.js
+│   ├── theme-init.js
+│   └── theme.js
+└── pages/  (placeholder)
 ```
+</details>
+<!-- TREE:END -->
 
 ## Quick Maintenance Guide
 
 - **Two-file media workflow:** Only `assets/img/current-me.jpg` (4:5 portrait) and `assets/icons/favicon.png` (256×256 PNG) need manual updating. On every push to `main`, GitHub Actions automatically generates two fast baseline-JPEG social cards from `current-me.jpg` without committing back to `main`:
   - `assets/img/og-preview.jpg` (`800×800` minimal square) — used by `og:image` for WhatsApp Mobile/PC, Telegram, and LinkedIn.
   - `assets/img/og-banner.jpg` (`1200×630` minimal banner) — used by `twitter:image` for X / Twitter large cards.
+- **Auto-updating tree & version badge:** A local pre-commit hook (`.githooks/pre-commit`) refreshes the `Repository Tree` above automatically on commit whenever tracked files are added, renamed, or deleted (enable once per clone with `git config core.hooksPath .githooks`). Tag any commit (`v1.5.4`, `v1.6`, etc.) and push tags to update the live version badge automatically.
 - **Change colors or Dark/Light theme:** Edit `css/tokens.css` only.
 - **Edit wording, timeline, or credentials:** Edit `index.html` only.
 - **Add new features later:** Add a matching CSS file in `css/`, JS module in `js/`, data file in `data/`, or standalone page in `pages/` without bloating `index.html`.
