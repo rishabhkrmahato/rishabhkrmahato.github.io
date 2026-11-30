@@ -213,6 +213,17 @@
       background: var(--bg-pill);
     }
 
+    .customize-toggle svg line:first-child {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .customize-toggle[aria-expanded="true"] svg line:first-child {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+
     .customize-drawer {
       display: grid;
       grid-template-rows: 0fr;

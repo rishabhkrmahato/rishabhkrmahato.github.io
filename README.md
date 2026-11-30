@@ -2,7 +2,7 @@
 
 Personal and professional medical website of **Dr. Rishabh Kumar Mahato (MBBS · GMC Reg. G-107873)**, built with zero-build-step vanilla HTML, CSS, and JavaScript and deployed to GitHub Pages via GitHub Actions (Node.js 24).
 
-## Repository Skeleton (v1.5.2)
+## Repository Skeleton (v1.5.3)
 
 ```text
 rishabhkrmahato.github.io/
@@ -50,3 +50,22 @@ rishabhkrmahato.github.io/
 - **Add new features later:** Add a matching CSS file in `css/`, JS module in `js/`, data file in `data/`, or standalone page in `pages/` without bloating `index.html`.
 - **Local preview:** Double-click `index.html` or `upi.html` directly in Chrome or Edge — all scripts (including the self-hosted `js/qr.js` renderer) use standard `defer` tags so both pages work completely offline (`file://`) and live on GitHub Pages without a build step (`404.html` uses root-relative `/...` paths for live GitHub Pages).
 - **Edit UPI details:** Update `UPI_ID`, `PAYEE_NAME`, or `DEFAULT_NOTE` in `upi.html` (supports `?am=&tn=` URL parameters, e.g., `/upi?am=500&tn=Note`).
+
+## Long-Term Update Checkpoints
+
+Use this checklist as my career evolves from postgraduate preparation to residency and independent clinical practice:
+
+### 1. Photos & Branding *(Anytime)*
+- **`assets/img/current-me.jpg` (`4:5` portrait):** Updates the Hero portrait (`index.html`), UPI avatar (`upi.html`), and auto-rebuilds both social cards (`og-preview.jpg` and `og-banner.jpg`) on push.
+- **`assets/icons/favicon.png` (`256×256` PNG):** Updates the browser tab icon, Apple touch icon, PWA icon (`site.webmanifest`), and sticky header avatar across `index.html`, `upi.html`, and `404.html`.
+
+### 2. New Degree, Residency, or City Change
+- **`index.html`:** Update `<title>`, `<meta name="description">`, `og:*` / `twitter:*` tags, sticky header subtitle, Hero eyebrow/intro/location chip, `#about` prose & vertical timeline, and `#credentials` ledger (`Postgraduate Residency`, certifications, publications).
+- **`404.html` & `upi.html`:** Update header subtitles / `<title>` / `description` if your medical title or registration details change.
+- **`site.webmanifest` & `.github/scripts/generate-og.mjs`:** Update `name` / `description` in `site.webmanifest` and the `RKM · MBBS` / `MBBS` labels in `generate-og.mjs` (plus the footer and `og:image:alt` in `index.html`) when adding postgraduate credentials (e.g., `M.S.` / `MD`).
+- **Sibling repos:** Sync `Main quest` in `rishabhkrmahato/README.md` and add any new shortcuts (e.g., `/cv`, `/li`) in `my-links/_redirects`.
+
+### 3. Clinical Practice, Publications & Contact Changes
+- **`#connect` in `index.html`:** Update the clinical consultation notice, location/hospital details, or uncomment the LinkedIn / ORCID templates (and add clinic/appointment links once practicing).
+- **`assets/docs/` & `assets/img/gallery/`:** Store CV PDFs, certificates, or clinical journey photos in their folders (linking any new subpages from `pages/` and `data/`).
+- **`upi.html`:** Update `UPI_ID`, `PAYEE_NAME`, or `DEFAULT_NOTE` if your payment handle changes.

@@ -1,2 +1,4 @@
 # Local notes
 ideas.txt
+# git diff -U05 > changes.diff
+changes.diff

@@ -41,7 +41,7 @@ jobs:
           cp -r css js assets _site/
           [ -d data ] && cp -r data _site/ || true
           [ -d pages ] && cp -r pages _site/ || true
-          find _site -name ".gitkeep" -o -name ".gitignore" -delete
+          find _site \( -name ".gitkeep" -o -name ".gitignore" \) -delete
 
       - name: Generate minimal OG previews (800x800 square + 1200x630 banner)
         run: node .github/scripts/generate-og.mjs
