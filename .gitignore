@@ -1,4 +1,5 @@
 # Local notes
 ideas.txt
-# git diff -U05 > changes.diff
+# export diff
 changes.diff
+export-diff.bat
