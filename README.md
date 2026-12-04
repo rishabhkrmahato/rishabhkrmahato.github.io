@@ -17,11 +17,12 @@ and deployed to <kbd>GitHub Pages</kbd> via <kbd>GitHub Actions</kbd> (<kbd>Node
 
 <!-- TREE:START -->
 <details open>
-<summary><strong>Repository Tree</strong> · 22 tracked files (auto-updated on commit)</summary>
+<summary><strong>Repository Tree</strong> · 23 tracked files (auto-updated on commit)</summary>
 
 ```text
 rishabhkrmahato.github.io/
 ├── 404.html
+├── AI_CONTEXT.md
 ├── index.html
 ├── README.md
 ├── site.webmanifest
