@@ -4,7 +4,7 @@
   "description": "Medical profile of Dr. Rishabh Kumar Mahato (MBBS · GMC Reg. G-107873).",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#06080B",
   "theme_color": "#0F1E36",
   "icons": [

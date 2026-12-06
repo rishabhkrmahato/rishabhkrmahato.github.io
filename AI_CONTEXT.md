@@ -23,6 +23,7 @@ None (uses GitHub Actions `permissions: contents: read, pages: write, id-token: 
 - **Deploy Trigger:** Every push to `main` (or `workflow_dispatch`) runs `deploy.yml`; generated OG images and PWA icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) live only in `_site/` (never committed back to `main`).
 - **Cross-Repo Dependency:** Keep `assets/icons/favicon.png` at its exact path and `.png` extension — both `my-links` (`/_assets/favicon`) and `drrkm-app` CI pull it directly (`assets/icons/*.favicon.svg` is gitignored).
 - **Offline vs Live Paths:** `index.html` and `upi.html` use `./` relative `defer` scripts & inline `<symbol id="india-map-outline">` so they work offline (`file://`), whereas `404.html` uses root-relative `/...` paths for live GitHub Pages.
+- **Manifest Display Mode:** `site.webmanifest` intentionally uses `"display": "browser"` so the root site does not register a `/` WebAPK that hijacks subpath PWAs like `/de-reddit/`.
 - **Git Hook Setup:** Pre-commit `README.md` tree sync requires `git config core.hooksPath .githooks` once per clone; `ideas.txt`, diff/audit `.txt` exports, `*_changes_ai.md`, and `*.diff` are gitignored.
 
 ## Next Up (Queue)
