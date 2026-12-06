@@ -258,6 +258,12 @@
 }
 
 /* Responsive Header */
+@media (min-width: 821px) {
+  .mobile-nav.is-open {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .site-nav {
     display: none;

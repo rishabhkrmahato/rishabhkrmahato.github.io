@@ -153,3 +153,53 @@ button {
     transition: none;
   }
 }
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg-page: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-surface-alt: #F8FAFC;
+    --bg-pill: #F1F5F9;
+    --text-primary: #0F1E36;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border-subtle: rgba(15, 30, 54, 0.14);
+    --border-strong: rgba(15, 30, 54, 0.24);
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: none;
+    color-scheme: light;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F1E36 !important;
+  }
+
+  .site-header,
+  .mobile-nav,
+  .skip-link,
+  .hero-actions,
+  .customize-wrap,
+  .upi-actions,
+  .upi-toast,
+  .journey-modal {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .timeline-item,
+  .focus-card,
+  .verified-card,
+  .ledger-item,
+  .connect-card,
+  .about-principles {
+    break-inside: avoid;
+  }
+}

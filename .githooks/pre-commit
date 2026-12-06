@@ -10,6 +10,12 @@ AWK_SCRIPT="$ROOT/.githooks/update-tree.awk"
 [ -f "$README" ] || exit 0
 [ -f "$AWK_SCRIPT" ] || exit 0
 
+# Skip auto-staging README.md if it has unstaged manual edits
+if [ -n "$(git -C "$ROOT" diff --name-only -- README.md 2>/dev/null)" ]; then
+  echo "[pre-commit] Skipping README.md tree auto-update (README.md has unstaged manual edits)."
+  exit 0
+fi
+
 # Only run if both markers exist in README.md
 grep -q "<!-- TREE:START -->" "$README" || exit 0
 grep -q "<!-- TREE:END -->" "$README" || exit 0

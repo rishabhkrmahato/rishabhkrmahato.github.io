@@ -2,20 +2,17 @@
 window.RKM = window.RKM || {};
 
 window.RKM.initInteractions = function () {
-  /* 1. Portrait image detection (shows photo smoothly once uploaded; falls back cleanly otherwise) */
+  /* 1. Default-visible portrait with clean fallback if missing or broken */
   var portraitCard = document.getElementById('portrait-card');
   var portraitImg = document.getElementById('portrait-img');
 
   if (portraitCard && portraitImg) {
-    function revealPhoto() {
-      if (portraitImg.naturalWidth > 0) {
-        portraitCard.classList.add('has-photo');
-      }
+    function hideBrokenPhoto() {
+      portraitCard.classList.add('no-photo');
     }
-    if (portraitImg.complete) {
-      revealPhoto();
-    } else {
-      portraitImg.addEventListener('load', revealPhoto);
+    portraitImg.addEventListener('error', hideBrokenPhoto);
+    if (portraitImg.complete && portraitImg.naturalWidth === 0) {
+      hideBrokenPhoto();
     }
   }
 
@@ -93,5 +90,58 @@ window.RKM.initInteractions = function () {
   var yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  /* 5. Interactive India Journey Map Modal */
+  var journeyModal = document.getElementById('journey-modal');
+  var journeyCloseBtn = document.getElementById('journey-modal-close');
+  var openTriggers = document.querySelectorAll('[data-open-journey-map]');
+  var closeTriggers = document.querySelectorAll('[data-close-journey-map]');
+
+  if (journeyModal && openTriggers.length) {
+    var lastTrigger = null;
+
+    function openJourneyModal(trigger) {
+      lastTrigger = trigger || document.activeElement;
+      journeyModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      window.requestAnimationFrame(function () {
+        journeyModal.classList.add('is-open');
+      });
+      if (journeyCloseBtn) {
+        journeyCloseBtn.focus();
+      }
+    }
+
+    function closeJourneyModal() {
+      if (journeyModal.hidden) return;
+      journeyModal.classList.remove('is-open');
+      journeyModal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    openTriggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openJourneyModal(btn);
+      });
+    });
+
+    closeTriggers.forEach(function (el) {
+      el.addEventListener('click', closeJourneyModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (journeyModal.hidden) return;
+      if (e.key === 'Escape') {
+        closeJourneyModal();
+      } else if (e.key === 'Tab' && journeyCloseBtn) {
+        e.preventDefault();
+        journeyCloseBtn.focus();
+      }
+    });
   }
 };

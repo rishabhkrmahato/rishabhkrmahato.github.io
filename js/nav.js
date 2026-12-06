@@ -18,6 +18,15 @@ window.RKM.initNav = function () {
 
   /* 2. Mobile drawer toggle */
   if (menuBtn && mobileNav) {
+    function closeMobileNav(restoreFocus) {
+      if (!mobileNav.classList.contains('is-open')) return;
+      mobileNav.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) {
+        menuBtn.focus();
+      }
+    }
+
     menuBtn.addEventListener('click', function () {
       var isOpen = mobileNav.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
@@ -25,24 +34,75 @@ window.RKM.initNav = function () {
 
     mobileNav.addEventListener('click', function (e) {
       if (e.target.closest('a')) {
-        mobileNav.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
+        closeMobileNav(false);
       }
     });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        closeMobileNav(mobileNav.contains(document.activeElement));
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (
+        mobileNav.classList.contains('is-open') &&
+        !mobileNav.contains(e.target) &&
+        !menuBtn.contains(e.target)
+      ) {
+        closeMobileNav(false);
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      function () {
+        if (window.innerWidth > 820) {
+          closeMobileNav(false);
+        }
+      },
+      { passive: true }
+    );
   }
 
   /* 3. Scroll-spy active nav indicator */
   if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
 
+  var lastSectionId = sections[sections.length - 1].getAttribute('id');
+  var wasAtBottom = false;
+
+  function setActiveSection(id) {
+    navLinks.forEach(function (link) {
+      var matches = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', matches);
+    });
+  }
+
+  function isAtBottom() {
+    return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+  }
+
+  function syncActiveByViewport() {
+    var probeY = window.innerHeight * 0.38;
+    var activeId = sections[0].getAttribute('id');
+    for (var i = 0; i < sections.length; i++) {
+      var rect = sections[i].getBoundingClientRect();
+      if (rect.top <= probeY) {
+        activeId = sections[i].getAttribute('id');
+      }
+    }
+    setActiveSection(activeId);
+  }
+
   var observer = new IntersectionObserver(
     function (entries) {
+      if (isAtBottom()) {
+        setActiveSection(lastSectionId);
+        return;
+      }
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var id = entry.target.getAttribute('id');
-        navLinks.forEach(function (link) {
-          var matches = link.getAttribute('href') === '#' + id;
-          link.classList.toggle('is-active', matches);
-        });
+        setActiveSection(entry.target.getAttribute('id'));
       });
     },
     { rootMargin: '-32% 0px -58% 0px', threshold: 0 }
@@ -51,4 +111,18 @@ window.RKM.initNav = function () {
   sections.forEach(function (sec) {
     observer.observe(sec);
   });
+
+  function handleBottomScrollSpy() {
+    var atBottom = isAtBottom();
+    if (atBottom) {
+      wasAtBottom = true;
+      setActiveSection(lastSectionId);
+    } else if (wasAtBottom) {
+      wasAtBottom = false;
+      syncActiveByViewport();
+    }
+  }
+
+  window.addEventListener('scroll', handleBottomScrollSpy, { passive: true });
+  handleBottomScrollSpy();
 };

@@ -1,2 +1,3 @@
 # some other favicons
 *.favicon.svg
+# Keep favicon.png tracked with the same extension because it is a cross-repository dependency.

@@ -1,5 +1,9 @@
 # Local notes
 ideas.txt
-# export diff
-changes.diff
-export-diff.bat
+
+# Local diff & audit exports
+*-audit-bundle.txt
+*diff*.txt
+exportdiff*.txt
+*_changes_ai.md
+*.diff

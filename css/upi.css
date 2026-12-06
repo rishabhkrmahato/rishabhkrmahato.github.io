@@ -1,0 +1,435 @@
+/* ==========================================================================
+   UPI PAYMENT CARD PAGE STYLES
+   ========================================================================== */
+
+.upi-main {
+  min-height: calc(100vh - var(--header-height) - 96px);
+  display: grid;
+  place-items: center;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.upi-card {
+  width: min(100%, 428px);
+  padding: clamp(1.65rem, 4vw, 2.1rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+/* Avatar with RKM Crest Fallback (matches index.html) */
+.upi-avatar-frame {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--portrait-bg);
+  border: 2px solid var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.upi-avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity var(--transition-base);
+  z-index: 2;
+}
+
+.upi-avatar-frame.no-photo .upi-avatar-img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upi-avatar-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--portrait-ink);
+  background:
+    radial-gradient(circle at 80% 18%, rgba(52, 211, 153, 0.2), transparent 52%),
+    var(--portrait-bg);
+}
+
+.upi-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.upi-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4.5vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--text-primary);
+  margin-top: 0.25rem;
+}
+
+.upi-subtitle {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.request-pill {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0.9rem auto 0;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.request-pill.is-active {
+  display: inline-flex;
+}
+
+/* Modern Clinical QR Stage (100% self-hosted canvas) */
+.qr-frame {
+  position: relative;
+  width: min(100%, 256px);
+  aspect-ratio: 1;
+  margin: 1.25rem auto 1rem;
+  padding: 12px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--accent-border);
+  box-shadow: var(--shadow-sm), 0 0 0 4px var(--accent-soft);
+  display: grid;
+  place-items: center;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.qr-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* Tap-to-Copy UPI ID Pill */
+.upi-id-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.upi-id-btn:hover {
+  background: var(--bg-pill-hover);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.upi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Optional Amount / Note Drawer */
+.customize-wrap {
+  margin-top: 0.9rem;
+}
+
+.customize-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.customize-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-pill);
+}
+
+.customize-toggle svg line:first-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.customize-toggle[aria-expanded="true"] svg line:first-child {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.customize-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-base), margin-top var(--transition-base);
+  margin-top: 0;
+}
+
+.customize-drawer.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 0.75rem;
+}
+
+.customize-inner {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 0.6rem;
+}
+
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-prefix {
+  position: absolute;
+  left: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.upi-field {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.84rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.upi-field--amount {
+  padding-left: 1.65rem;
+}
+
+.upi-field::placeholder {
+  color: var(--text-muted);
+}
+
+.upi-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-surface);
+}
+
+/* Action Buttons */
+.upi-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.upi-actions .btn {
+  padding: 0.72rem 1rem;
+  font-size: 0.86rem;
+  width: 100%;
+}
+
+.btn-pay {
+  grid-column: 1 / -1;
+}
+
+body.is-desktop .btn-pay {
+  display: none;
+}
+
+body.is-desktop .btn-copy {
+  background: var(--navy-solid);
+  color: var(--navy-solid-text);
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+body.is-desktop .btn-copy:hover {
+  background: var(--navy-solid-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Supported Apps Strip */
+.upi-apps {
+  margin-top: 1.35rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.upi-app-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.upi-app-tag--tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.upi-app-tag--tip:hover,
+.upi-app-tag--tip[aria-expanded="true"] {
+  border-color: var(--accent-border);
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.upi-tip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.65;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.upi-app-tag--tip:hover .upi-tip-dot,
+.upi-app-tag--tip[aria-expanded="true"] .upi-tip-dot {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.bhim-tip-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows var(--transition-base), margin-top var(--transition-base), opacity var(--transition-fast);
+}
+
+.bhim-tip-note.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 0.7rem;
+  opacity: 1;
+}
+
+.bhim-tip-inner {
+  overflow: hidden;
+  padding: 0 0.35rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bhim-tip-note {
+    transition: none;
+  }
+}
+
+/* Subtle Toast Notification */
+.upi-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--navy-solid);
+  color: var(--navy-solid-text);
+  box-shadow: var(--shadow-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  z-index: 200;
+  white-space: nowrap;
+}
+
+.upi-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.upi-toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-pill);
+}
+
+@media (max-width: 460px) {
+  .customize-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .back-link-text {
+    display: none;
+  }
+}

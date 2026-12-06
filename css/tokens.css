@@ -3,6 +3,14 @@
    Edit colors, typography, spacing, and shadows here without touching HTML.
    ========================================================================== */
 
+@font-face {
+  font-family: 'RKMHand';
+  src: url('../assets/fonts/rishabhkrm.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Fonts */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -19,7 +27,7 @@
 
   --text-primary: #0F1E36;
   --text-secondary: #43546A;
-  --text-muted: #6C7C90;
+  --text-muted: #54657A;
 
   --accent: #0F766E;
   --accent-strong: #0B5E57;

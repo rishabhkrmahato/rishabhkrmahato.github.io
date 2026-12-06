@@ -32,7 +32,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install Sharp (image compositor)
-        run: npm install --no-save sharp
+        run: npm install --no-save sharp@0.34
 
       - name: Assemble clean _site directory
         run: |
@@ -43,7 +43,7 @@ jobs:
           [ -d pages ] && cp -r pages _site/ || true
           find _site \( -name ".gitkeep" -o -name ".gitignore" \) -delete
 
-      - name: Generate minimal OG previews (800x800 square + 1200x630 banner)
+      - name: Generate minimal OG previews & PWA icons
         run: node .github/scripts/generate-og.mjs
 
       - name: Configure GitHub Pages

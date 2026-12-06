@@ -1,4 +1,4 @@
-/* Light / Dark theme toggle controller & dynamic mobile theme-color sync */
+/* Light / Dark theme toggle controller, OS match & dynamic mobile theme-color sync */
 window.RKM = window.RKM || {};
 
 window.RKM.initTheme = function () {
@@ -6,6 +6,15 @@ window.RKM.initTheme = function () {
   var root = document.documentElement;
   var toggleBtn = document.getElementById('theme-toggle');
   var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  function getStoredTheme() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      return saved === 'dark' || saved === 'light' ? saved : null;
+    } catch (e) {
+      return null;
+    }
+  }
 
   function syncMetaAndButton(theme) {
     if (metaTheme) {
@@ -33,6 +42,20 @@ window.RKM.initTheme = function () {
 
   var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   syncMetaAndButton(current);
+
+  if (window.matchMedia) {
+    var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    function handleSystemChange(e) {
+      if (!getStoredTheme()) {
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      }
+    }
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', handleSystemChange);
+    } else if (mediaQuery.addListener) {
+      mediaQuery.addListener(handleSystemChange);
+    }
+  }
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', function () {

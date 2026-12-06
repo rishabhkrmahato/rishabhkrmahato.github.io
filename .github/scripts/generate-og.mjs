@@ -3,12 +3,16 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const PORTRAIT_SRC = path.resolve('assets/img/current-me.jpg');
+const FAVICON_SRC = path.resolve('assets/icons/favicon.png');
 const OUT_DIR = path.resolve('_site/assets/img');
+const ICONS_OUT_DIR = path.resolve('_site/assets/icons');
 const SQUARE_OUT = path.join(OUT_DIR, 'og-preview.jpg'); // 800x800 — WhatsApp, Telegram, LinkedIn
 const BANNER_OUT = path.join(OUT_DIR, 'og-banner.jpg');  // 1200x630 — X / Twitter large card
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.mkdirSync(ICONS_OUT_DIR, { recursive: true });
 const hasPortrait = fs.existsSync(PORTRAIT_SRC);
+const hasFavicon = fs.existsSync(FAVICON_SRC);
 
 /* =========================================================================
    1. 800x800 MINIMAL EDITORIAL SQUARE (og-preview.jpg)
@@ -173,4 +177,49 @@ async function buildWideBanner() {
   console.log(`Generated ${BANNER_OUT} (${(stat.size / 1024).toFixed(1)} KB, baseline JPEG)`);
 }
 
-await Promise.all([buildSquarePreview(), buildWideBanner()]);
+/* =========================================================================
+   3. PWA ICONS (icon-192.png, icon-512.png, icon-maskable-512.png)
+      Derived from assets/icons/favicon.png into _site/assets/icons/.
+   ========================================================================= */
+async function buildPwaIcons() {
+  if (!hasFavicon) {
+    console.warn(`Skipping PWA icon generation: ${FAVICON_SRC} not found`);
+    return;
+  }
+
+  const icon192Path = path.join(ICONS_OUT_DIR, 'icon-192.png');
+  const icon512Path = path.join(ICONS_OUT_DIR, 'icon-512.png');
+  const maskable512Path = path.join(ICONS_OUT_DIR, 'icon-maskable-512.png');
+
+  await sharp(FAVICON_SRC)
+    .resize(192, 192, { fit: 'cover' })
+    .png()
+    .toFile(icon192Path);
+
+  await sharp(FAVICON_SRC)
+    .resize(512, 512, { fit: 'cover' })
+    .png()
+    .toFile(icon512Path);
+
+  const maskInnerSize = Math.round(512 * 0.7); // ~15% safe-zone padding on every edge
+  const maskInnerBuf = await sharp(FAVICON_SRC)
+    .resize(maskInnerSize, maskInnerSize, { fit: 'cover' })
+    .png()
+    .toBuffer();
+
+  await sharp({
+    create: {
+      width: 512,
+      height: 512,
+      channels: 4,
+      background: { r: 15, g: 30, b: 54, alpha: 1 } // #0F1E36
+    }
+  })
+    .composite([{ input: maskInnerBuf, gravity: 'center' }])
+    .png()
+    .toFile(maskable512Path);
+
+  console.log(`Generated PWA icons in ${ICONS_OUT_DIR} (192, 512, maskable-512)`);
+}
+
+await Promise.all([buildSquarePreview(), buildWideBanner(), buildPwaIcons()]);

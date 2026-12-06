@@ -417,13 +417,13 @@ window.RKM.QR = (function () {
 
     var cx = pxSize / 2;
     var cy = pxSize / 2;
-    var bw = badgeText ? pxSize * 0.215 : 0;
-    var bh = badgeText ? pxSize * 0.13 : 0;
+    var bw = badgeText ? pxSize * 0.19 : 0;
+    var bh = badgeText ? pxSize * 0.115 : 0;
     var bx0 = cx - bw / 2;
     var by0 = cy - bh / 2;
     var bx1 = cx + bw / 2;
     var by1 = cy + bh / 2;
-    var halo = cell * 0.38;
+    var halo = cell * 0.25;
 
     /* 1. Rounded deep-navy data & alignment modules */
     ctx.fillStyle = navy;
