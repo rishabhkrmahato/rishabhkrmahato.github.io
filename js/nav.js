@@ -125,4 +125,26 @@ window.RKM.initNav = function () {
 
   window.addEventListener('scroll', handleBottomScrollSpy, { passive: true });
   handleBottomScrollSpy();
+
+  /* 4. Mobile Back-to-Top floating button */
+  var backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    function syncBackToTop() {
+      var visible = window.scrollY > 300;
+      backToTopBtn.classList.toggle('is-visible', visible);
+      backToTopBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      backToTopBtn.setAttribute('tabindex', visible ? '0' : '-1');
+    }
+
+    syncBackToTop();
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
+    backToTopBtn.addEventListener('click', function () {
+      var reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
+    });
+  }
 };

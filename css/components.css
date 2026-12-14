@@ -750,13 +750,23 @@
 }
 
 .journey-arc--mini {
-  stroke-width: 3;
-  stroke-dasharray: 7 6;
-  opacity: 0.68;
+  stroke-width: 2.4;
+  opacity: 0.72;
 }
 
 .journey-arc--return {
-  opacity: 0.85;
+  stroke-width: 1.8;
+  stroke-dasharray: 4 6;
+  opacity: 0.42;
+}
+
+.map-stealth-dot {
+  fill: #D99B26;
+  opacity: 0.75;
+}
+
+[data-theme="dark"] .map-stealth-dot {
+  fill: #F0B94D;
 }
 
 .map-glow {
@@ -776,7 +786,7 @@
 
 .map-dot--kota { opacity: 0.82; }
 
-/* ---------- India Journey Map Modal ---------- */
+/* ---------- Life Journey Map Modal ---------- */
 .journey-modal {
   position: fixed;
   inset: 0;
@@ -784,24 +794,26 @@
   display: grid;
   place-items: center;
   padding: clamp(1rem, 3vw, 2rem);
-  opacity: 0;
-  transition: opacity var(--transition-base);
+  opacity: 1;
 }
 
 .journey-modal[hidden] {
   display: none;
 }
 
-.journey-modal.is-open {
-  opacity: 1;
-}
-
 .journey-modal-backdrop {
   position: absolute;
   inset: 0;
   background: rgba(6, 10, 18, 0.68);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.journey-modal.is-open .journey-modal-backdrop {
+  opacity: 1;
 }
 
 .journey-modal-dialog {
@@ -815,11 +827,25 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-md);
-  transform: translateY(10px) scale(0.985);
-  transition: transform var(--transition-base);
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 220ms var(--ease-out), transform 320ms cubic-bezier(0.22, 1.24, 0.36, 1);
+}
+
+.journey-modal-dialog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-border), var(--accent), var(--accent-border), transparent);
+  opacity: 0.75;
+  pointer-events: none;
 }
 
 .journey-modal.is-open .journey-modal-dialog {
+  opacity: 1;
   transform: translateY(0) scale(1);
 }
 
@@ -853,29 +879,146 @@
   aspect-ratio: 400 / 451;
   padding: 0.75rem;
   border-radius: var(--radius-md);
-  background: var(--bg-page);
+  background:
+    radial-gradient(circle at 84% 18%, var(--accent-soft), transparent 52%),
+    radial-gradient(circle, var(--border-subtle) 1px, transparent 1px),
+    var(--bg-page);
+  background-size: 100% 100%, 14px 14px, 100% 100%;
   border: 1px solid var(--border-subtle);
 }
 
-.journey-arc--modal {
-  stroke-width: 2.6;
-  stroke-dasharray: 6 5;
-  opacity: 0.85;
-  animation: journeyArcFlow 16s linear infinite;
+/* Modal route choreography */
+.journey-arc--1,
+.journey-arc--2 {
+  stroke-width: 2.5;
+  opacity: 0.92;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 4px var(--accent-soft));
+  transition: opacity 180ms var(--ease-out), stroke-width 180ms var(--ease-out);
 }
 
-.journey-arc--2 { animation-delay: -5s; }
-.journey-arc--3 { animation-delay: -10s; }
-
-@keyframes journeyArcFlow {
-  to { stroke-dashoffset: -110; }
+.journey-modal.is-open .journey-arc--1 {
+  animation: journeyDraw 420ms var(--ease-out) 180ms forwards;
 }
 
+.journey-modal.is-open .journey-arc--2 {
+  animation: journeyDraw 360ms var(--ease-out) 600ms forwards;
+}
+
+.journey-arc--3 {
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out), stroke-width 180ms var(--ease-out);
+}
+
+.journey-modal.is-open .journey-arc--3 {
+  opacity: 0.42;
+  animation: journeyTempIn 320ms var(--ease-out) 920ms backwards;
+}
+
+@keyframes journeyTempIn {
+  from { opacity: 0; }
+  to { opacity: 0.42; }
+}
+
+@keyframes journeyDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Guwahati radar beacon */
 .map-pin-ring {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.8;
-  opacity: 0.55;
+  opacity: 0.65;
+}
+
+.map-pin-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.journey-modal.is-open .map-pin-pulse {
+  animation: mapRadarPulse 2.8s var(--ease-out) 600ms infinite;
+}
+
+@keyframes mapRadarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%, 100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+/* Stealth unnamed coordinate markers */
+.map-stealth {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 280ms var(--ease-out);
+  pointer-events: none;
+}
+
+.journey-modal.is-open .map-stealth--home {
+  opacity: 1;
+  transition-delay: 1020ms;
+}
+
+.journey-modal.is-open .map-stealth--pin-1 {
+  opacity: 1;
+  transition-delay: 1080ms;
+}
+
+.journey-modal.is-open .map-stealth--pin-2 {
+  opacity: 1;
+  transition-delay: 1140ms;
+}
+
+.map-stealth-halo {
+  fill: #D99B26;
+  opacity: 0.16;
+}
+
+.map-stealth-house {
+  fill: #D99B26;
+  stroke: var(--bg-page);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .map-stealth-halo {
+  fill: #F0B94D;
+  opacity: 0.2;
+}
+
+[data-theme="dark"] .map-stealth-house {
+  fill: #F0B94D;
+}
+
+.map-stealth-diamond {
+  fill: var(--bg-page);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0.78;
+}
+
+.map-pin-group {
+  transition: opacity 180ms var(--ease-out);
+}
+
+.map-pin-group .map-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
 }
 
 .map-city-label {
@@ -909,11 +1052,80 @@
   border-radius: var(--radius-sm);
   background: var(--bg-page);
   border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.journey-modal.is-open .journey-stop {
+  animation: journeyStopIn 280ms var(--ease-out) both;
+}
+
+.journey-modal.is-open .journey-stop:nth-child(1) { animation-delay: 80ms; }
+.journey-modal.is-open .journey-stop:nth-child(2) { animation-delay: 140ms; }
+.journey-modal.is-open .journey-stop:nth-child(3) { animation-delay: 200ms; }
+.journey-modal.is-open .journey-stop:nth-child(4) { animation-delay: 260ms; }
+
+@keyframes journeyStopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.journey-stop:hover {
+  border-color: var(--accent-border);
 }
 
 .journey-stop--current {
   background: var(--accent-soft);
   border-color: var(--accent-border);
+}
+
+/* Interactive Legend <-> Map Sync */
+.journey-modal.is-open .journey-modal-body[data-active-stop] .journey-arc--modal {
+  transition: opacity 180ms var(--ease-out) 0ms, stroke-width 180ms var(--ease-out);
+  opacity: 0.28;
+}
+
+.journey-modal.is-open .journey-modal-body[data-active-stop] .map-pin-group {
+  opacity: 0.45;
+}
+
+.journey-modal.is-open .journey-modal-body[data-active-stop="1"] [data-pin="ghy"],
+.journey-modal.is-open .journey-modal-body[data-active-stop="2"] [data-pin="kota"],
+.journey-modal.is-open .journey-modal-body[data-active-stop="3"] [data-pin="rajkot"],
+.journey-modal.is-open .journey-modal-body[data-active-stop="4"] [data-pin="ghy"] {
+  opacity: 1;
+}
+
+.journey-modal.is-open .journey-modal-body[data-active-stop="1"] [data-pin="ghy"] .map-dot,
+.journey-modal.is-open .journey-modal-body[data-active-stop="2"] [data-pin="kota"] .map-dot,
+.journey-modal.is-open .journey-modal-body[data-active-stop="3"] [data-pin="rajkot"] .map-dot,
+.journey-modal.is-open .journey-modal-body[data-active-stop="4"] [data-pin="ghy"] .map-dot {
+  transform: scale(1.25);
+}
+
+.journey-modal.is-open .journey-modal-body[data-active-stop="2"] [data-leg="1"],
+.journey-modal.is-open .journey-modal-body[data-active-stop="3"] [data-leg="2"] {
+  opacity: 1;
+  stroke-width: 3;
+}
+
+.journey-modal.is-open .journey-modal-body[data-active-stop="4"] [data-leg="3"] {
+  opacity: 0.78;
+  stroke-width: 2;
+}
+
+.journey-modal-body[data-active-stop="1"] .journey-stop[data-stop="1"],
+.journey-modal-body[data-active-stop="2"] .journey-stop[data-stop="2"],
+.journey-modal-body[data-active-stop="3"] .journey-stop[data-stop="3"],
+.journey-modal-body[data-active-stop="4"] .journey-stop[data-stop="4"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .journey-stop-num {
@@ -957,12 +1169,34 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .journey-modal,
-  .journey-modal-dialog {
+  .journey-modal-backdrop,
+  .journey-modal-dialog,
+  .journey-arc--modal,
+  .map-stealth,
+  .journey-stop {
     transition: none;
   }
 
-  .journey-arc--modal {
+  .journey-modal.is-open .journey-arc--1,
+  .journey-modal.is-open .journey-arc--2 {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .journey-modal.is-open .journey-arc--3 {
+    opacity: 0.42;
+    animation: none;
+  }
+
+  .journey-modal.is-open .map-pin-pulse {
+    animation: none;
+  }
+
+  .journey-modal.is-open .map-stealth {
+    opacity: 1;
+  }
+
+  .journey-modal.is-open .journey-stop {
     animation: none;
   }
 }

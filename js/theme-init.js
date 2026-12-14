@@ -3,13 +3,18 @@
   var STORAGE_KEY = 'rkm-theme';
   var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   var fallback = systemDark ? 'dark' : 'light';
+  var resolved = fallback;
   try {
     var saved = localStorage.getItem(STORAGE_KEY);
-    document.documentElement.setAttribute(
-      'data-theme',
-      saved === 'dark' || saved === 'light' ? saved : fallback
-    );
+    if (saved === 'dark' || saved === 'light') {
+      resolved = saved;
+    }
   } catch (e) {
-    document.documentElement.setAttribute('data-theme', fallback);
+    /* Storage unavailable; use system fallback */
+  }
+  document.documentElement.setAttribute('data-theme', resolved);
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', resolved === 'dark' ? '#06080B' : '#F8F7F4');
   }
 })();

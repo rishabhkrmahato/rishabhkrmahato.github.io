@@ -102,23 +102,25 @@
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
-            <!-- Sun Icon (shown in Dark Mode) -->
-            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-            <!-- Moon Icon (shown in Light Mode) -->
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
+          <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-switch-thumb" aria-hidden="true">
+              <!-- Sun Icon (shown in Light Mode) -->
+              <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <!-- Moon Icon (shown in Dark Mode) -->
+              <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </span>
           </button>
 
           <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -179,7 +181,7 @@
               <span class="meta-chip-ext" aria-hidden="true">&#8599;</span>
             </a>
 
-            <button type="button" class="meta-chip meta-chip--link" data-open-journey-map aria-label="Guwahati, Assam — View journey map">
+            <button type="button" class="meta-chip meta-chip--link" data-open-journey-map aria-label="Guwahati, Assam — View Life Journey Map">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
@@ -544,7 +546,7 @@
             </div>
           </div>
 
-          <!-- Card 3: Location + India Journey Mini-Map Stamp -->
+          <!-- Card 3: Location + Life Journey Mini-Map Stamp -->
           <div class="connect-card connect-card--location">
             <div class="location-card-main">
               <span class="connect-label">Location</span>
@@ -560,12 +562,13 @@
               </div>
             </div>
 
-            <button type="button" class="location-map-trigger" data-open-journey-map aria-label="View India journey map">
+            <button type="button" class="location-map-trigger" data-open-journey-map aria-label="View Life Journey Map">
               <svg class="india-mini-svg" viewBox="0 0 400 451" aria-hidden="true">
                 <use href="#india-map-outline" class="india-map-shape"></use>
                 <path class="journey-arc journey-arc--mini" d="M313.7,177.8 Q212,154 111.7,191.0" />
                 <path class="journey-arc journey-arc--mini" d="M111.7,191.0 Q68,196 47.3,231.5" />
                 <path class="journey-arc journey-arc--mini journey-arc--return" d="M47.3,231.5 Q188,248 313.7,177.8" />
+                <circle class="map-stealth-dot" cx="232.8" cy="178.2" r="3.2" />
                 <circle class="map-glow map-glow--kota" cx="111.7" cy="191.0" r="14" />
                 <circle class="map-dot map-dot--kota" cx="111.7" cy="191.0" r="4.5" />
                 <circle class="map-glow map-glow--rajkot" cx="47.3" cy="231.5" r="20" />
@@ -622,9 +625,16 @@
         </span>
       </div>
     </div>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
   </footer>
 
-  <!-- Interactive India Journey Map Modal -->
+  <!-- Interactive Life Journey Map Modal -->
   <div class="journey-modal" id="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title" hidden>
     <div class="journey-modal-backdrop" data-close-journey-map></div>
     <div class="journey-modal-dialog" role="document">
@@ -634,7 +644,7 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Academic &amp; Clinical Footprint
           </span>
-          <h2 class="journey-modal-title" id="journey-modal-title">India Journey Map</h2>
+          <h2 class="journey-modal-title" id="journey-modal-title">Life Journey Map</h2>
         </div>
         <button type="button" class="icon-btn journey-modal-close" id="journey-modal-close" data-close-journey-map aria-label="Close journey map">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -646,7 +656,7 @@
 
       <div class="journey-modal-body">
         <div class="journey-map-stage">
-          <svg class="india-modal-svg" viewBox="0 0 400 451" role="img" aria-label="Map of India showing route from Guwahati to Kota, Rajkot, and back to Guwahati">
+          <svg class="india-modal-svg" viewBox="0 0 400 451" role="img" aria-label="Life Journey Map of India showing route from Guwahati to Kota, Rajkot, and back to Guwahati">
             <defs>
               <radialGradient id="ghy-heat" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.48" />
@@ -662,45 +672,62 @@
               </radialGradient>
             </defs>
             <use href="#india-map-outline" class="india-map-shape"></use>
-            <path class="journey-arc journey-arc--modal journey-arc--1" d="M313.7,177.8 Q212,154 111.7,191.0" />
-            <path class="journey-arc journey-arc--modal journey-arc--2" d="M111.7,191.0 Q68,196 47.3,231.5" />
-            <path class="journey-arc journey-arc--modal journey-arc--3" d="M47.3,231.5 Q188,248 313.7,177.8" />
-            <circle cx="111.7" cy="191.0" r="22" fill="url(#kota-heat)" />
-            <circle cx="47.3" cy="231.5" r="32" fill="url(#rajkot-heat)" />
-            <circle cx="313.7" cy="177.8" r="44" fill="url(#ghy-heat)" />
-            <circle class="map-dot map-dot--kota" cx="111.7" cy="191.0" r="4.5" />
-            <text class="map-city-label" x="111.7" y="210" text-anchor="middle">Kota</text>
-            <circle class="map-dot map-dot--rajkot" cx="47.3" cy="231.5" r="6" />
-            <text class="map-city-label" x="48" y="253" text-anchor="middle">Rajkot</text>
-            <circle class="map-pin-ring" cx="313.7" cy="177.8" r="11" />
-            <circle class="map-dot map-dot--ghy" cx="313.7" cy="177.8" r="7.5" />
-            <text class="map-city-label map-city-label--primary" x="313.7" y="160" text-anchor="middle">Guwahati</text>
+            <path class="journey-arc journey-arc--modal journey-arc--1" data-leg="1" pathLength="100" d="M313.7,177.8 Q212,154 111.7,191.0" />
+            <path class="journey-arc journey-arc--modal journey-arc--2" data-leg="2" pathLength="100" d="M111.7,191.0 Q68,196 47.3,231.5" />
+            <path class="journey-arc journey-arc--modal journey-arc--3" data-leg="3" d="M47.3,231.5 Q188,248 313.7,177.8" />
+            <g class="map-stealth map-stealth--home" transform="translate(232.8 178.2)" aria-hidden="true">
+              <circle class="map-stealth-halo" cx="0" cy="0" r="10" />
+              <path class="map-stealth-house" d="M0,-5 L5,-0.5 L3.6,-0.5 L3.6,4.5 L-3.6,4.5 L-3.6,-0.5 L-5,-0.5 Z" />
+            </g>
+            <g class="map-stealth map-stealth--pin map-stealth--pin-1" transform="translate(285.6 172.9)" aria-hidden="true">
+              <polygon class="map-stealth-diamond" points="0,-3.25 3.25,0 0,3.25 -3.25,0" />
+            </g>
+            <g class="map-stealth map-stealth--pin map-stealth--pin-2" transform="translate(332.0 183.4)" aria-hidden="true">
+              <polygon class="map-stealth-diamond" points="0,-3.25 3.25,0 0,3.25 -3.25,0" />
+            </g>
+            <g class="map-pin-group" data-pin="kota">
+              <circle cx="111.7" cy="191.0" r="22" fill="url(#kota-heat)" />
+              <circle class="map-dot map-dot--kota" cx="111.7" cy="191.0" r="4.5" />
+              <text class="map-city-label" x="111.7" y="210" text-anchor="middle">Kota</text>
+            </g>
+            <g class="map-pin-group" data-pin="rajkot">
+              <circle cx="47.3" cy="231.5" r="32" fill="url(#rajkot-heat)" />
+              <circle class="map-dot map-dot--rajkot" cx="47.3" cy="231.5" r="6" />
+              <text class="map-city-label" x="48" y="253" text-anchor="middle">Rajkot</text>
+            </g>
+            <g class="map-pin-group" data-pin="ghy">
+              <circle cx="313.7" cy="177.8" r="44" fill="url(#ghy-heat)" />
+              <circle class="map-pin-pulse" cx="313.7" cy="177.8" r="9.5" />
+              <circle class="map-pin-ring" cx="313.7" cy="177.8" r="9.5" />
+              <circle class="map-dot map-dot--ghy" cx="313.7" cy="177.8" r="7.5" />
+              <text class="map-city-label map-city-label--primary" x="313.7" y="160" text-anchor="middle">Guwahati</text>
+            </g>
           </svg>
         </div>
 
         <ol class="journey-legend">
-          <li class="journey-stop">
+          <li class="journey-stop" data-stop="1">
             <span class="journey-stop-num">1</span>
             <div>
               <div class="journey-stop-city">Guwahati, Assam</div>
               <div class="journey-stop-meta">Born &amp; raised (Schooling, K.V. Maligaon)</div>
             </div>
           </li>
-          <li class="journey-stop">
+          <li class="journey-stop" data-stop="2">
             <span class="journey-stop-num">2</span>
             <div>
               <div class="journey-stop-city">Kota, Rajasthan</div>
               <div class="journey-stop-meta">NEET Preparation (1 yr)</div>
             </div>
           </li>
-          <li class="journey-stop">
+          <li class="journey-stop" data-stop="3">
             <span class="journey-stop-num">3</span>
             <div>
               <div class="journey-stop-city">Rajkot, Gujarat</div>
               <div class="journey-stop-meta">MBBS &amp; CRMI (PDUGMC)</div>
             </div>
           </li>
-          <li class="journey-stop journey-stop--current">
+          <li class="journey-stop journey-stop--current" data-stop="4">
             <span class="journey-stop-num">4</span>
             <div>
               <div class="journey-stop-city">Guwahati, Assam</div>

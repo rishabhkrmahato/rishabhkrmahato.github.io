@@ -92,37 +92,98 @@ window.RKM.initInteractions = function () {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  /* 5. Interactive India Journey Map Modal */
+  /* 5. Interactive Life Journey Map Modal */
   var journeyModal = document.getElementById('journey-modal');
   var journeyCloseBtn = document.getElementById('journey-modal-close');
+  var journeyBody = journeyModal ? journeyModal.querySelector('.journey-modal-body') : null;
+  var journeyStops = journeyModal
+    ? Array.prototype.slice.call(journeyModal.querySelectorAll('.journey-stop'))
+    : [];
   var openTriggers = document.querySelectorAll('[data-open-journey-map]');
   var closeTriggers = document.querySelectorAll('[data-close-journey-map]');
 
   if (journeyModal && openTriggers.length) {
     var lastTrigger = null;
+    var closeTimer = 0;
+    var lockedStop = null;
+
+    function setActiveStop(stopId) {
+      if (!journeyBody) return;
+      if (stopId) {
+        journeyBody.setAttribute('data-active-stop', stopId);
+      } else {
+        journeyBody.removeAttribute('data-active-stop');
+      }
+    }
+
+    function clearActiveStop() {
+      lockedStop = null;
+      setActiveStop(null);
+    }
 
     function openJourneyModal(trigger) {
+      clearTimeout(closeTimer);
+      clearActiveStop();
       lastTrigger = trigger || document.activeElement;
       journeyModal.hidden = false;
+      document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
-      window.requestAnimationFrame(function () {
-        journeyModal.classList.add('is-open');
-      });
+      void journeyModal.offsetWidth;
+      journeyModal.classList.add('is-open');
       if (journeyCloseBtn) {
         journeyCloseBtn.focus();
       }
     }
 
     function closeJourneyModal() {
-      if (journeyModal.hidden) return;
+      if (journeyModal.hidden || !journeyModal.classList.contains('is-open')) return;
+      clearTimeout(closeTimer);
+      clearActiveStop();
       journeyModal.classList.remove('is-open');
-      journeyModal.hidden = true;
+      document.body.classList.remove('modal-open');
       document.body.style.overflow = '';
+
+      var reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        journeyModal.hidden = true;
+      } else {
+        closeTimer = setTimeout(function () {
+          journeyModal.hidden = true;
+        }, 240);
+      }
+
       if (lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
       lastTrigger = null;
     }
+
+    journeyStops.forEach(function (stopEl) {
+      var stopId = stopEl.getAttribute('data-stop');
+      if (!stopId) return;
+
+      stopEl.addEventListener('mouseenter', function () {
+        if (!lockedStop) {
+          setActiveStop(stopId);
+        }
+      });
+
+      stopEl.addEventListener('mouseleave', function () {
+        if (!lockedStop) {
+          setActiveStop(null);
+        }
+      });
+
+      stopEl.addEventListener('click', function () {
+        if (lockedStop === stopId) {
+          clearActiveStop();
+        } else {
+          lockedStop = stopId;
+          setActiveStop(stopId);
+        }
+      });
+    });
 
     openTriggers.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -135,7 +196,7 @@ window.RKM.initInteractions = function () {
     });
 
     document.addEventListener('keydown', function (e) {
-      if (journeyModal.hidden) return;
+      if (journeyModal.hidden || !journeyModal.classList.contains('is-open')) return;
       if (e.key === 'Escape') {
         closeJourneyModal();
       } else if (e.key === 'Tab' && journeyCloseBtn) {

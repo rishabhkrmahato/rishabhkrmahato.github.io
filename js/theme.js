@@ -7,6 +7,12 @@ window.RKM.initTheme = function () {
   var toggleBtn = document.getElementById('theme-toggle');
   var metaTheme = document.querySelector('meta[name="theme-color"]');
 
+  function getSystemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
   function getStoredTheme() {
     try {
       var saved = localStorage.getItem(STORAGE_KEY);
@@ -24,7 +30,7 @@ window.RKM.initTheme = function () {
       var nextLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
       toggleBtn.setAttribute('aria-label', nextLabel);
       toggleBtn.setAttribute('title', nextLabel);
-      toggleBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
     }
   }
 
@@ -33,7 +39,11 @@ window.RKM.initTheme = function () {
     syncMetaAndButton(theme);
     if (persist) {
       try {
-        localStorage.setItem(STORAGE_KEY, theme);
+        if (theme === getSystemTheme()) {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, theme);
+        }
       } catch (e) {
         /* Storage unavailable (private mode); safely ignored */
       }

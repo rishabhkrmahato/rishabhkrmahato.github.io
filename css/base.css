@@ -184,7 +184,8 @@ button {
   .customize-wrap,
   .upi-actions,
   .upi-toast,
-  .journey-modal {
+  .journey-modal,
+  .back-to-top {
     display: none !important;
   }
 

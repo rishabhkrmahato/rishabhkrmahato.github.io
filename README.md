@@ -109,7 +109,7 @@ rishabhkrmahato.github.io/
 ### 2. New Degree, Residency, or City Change
 
 - [ ] **`index.html`:**<br>
-  Update `<title>`, `<meta name="description">`, `og:*` / `twitter:*` tags, `JSON-LD` (`alumniOf` / `address`), sticky header subtitle, Hero eyebrow/intro/location chip, `#about` prose & vertical timeline, `#credentials` ledger (`Postgraduate Residency`, certifications, publications), and India journey map (`#journey-modal` + mini-map city pin and trajectory arc).
+  Update `<title>`, `<meta name="description">`, `og:*` / `twitter:*` tags, `JSON-LD` (`alumniOf` / `address`), sticky header subtitle, Hero eyebrow/intro/location chip, `#about` prose & vertical timeline, `#credentials` ledger (`Postgraduate Residency`, certifications, publications), and Life Journey Map (`#journey-modal` + mini-map city pin and trajectory arc).
 
 - [ ] **`404.html` & `upi.html`:**<br>
   Update header subtitles / `<title>` / `description` if your medical title or registration details change.
