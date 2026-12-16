@@ -244,15 +244,15 @@
 }
 
 .js-reveal .hero-intro {
-  animation: heroFadeUp 440ms var(--ease-out) 150ms both;
+  animation: heroFadeUp 440ms var(--ease-out) 120ms both;
 }
 
 .js-reveal .reg-strip {
-  animation: heroFadeUp 440ms var(--ease-out) 210ms both;
+  animation: heroFadeUp 440ms var(--ease-out) 150ms both;
 }
 
 .js-reveal .hero-actions {
-  animation: heroFadeUp 440ms var(--ease-out) 270ms both;
+  animation: heroFadeUp 440ms var(--ease-out) 160ms both;
 }
 
 .js-reveal .portrait-plate {
@@ -260,7 +260,7 @@
 }
 
 .js-reveal .portrait-frame::after {
-  animation: portraitKeylineIn 440ms var(--ease-out) 260ms backwards;
+  animation: portraitKeylineIn 440ms var(--ease-out) 220ms backwards;
 }
 
 .portrait-card {
@@ -899,6 +899,17 @@
   transform: scale(1.18);
 }
 
+.atlas-grid[data-active-stop="1"] [data-pin="ghy"] .map-pin-ring {
+  opacity: 1;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 4px var(--accent-border));
+}
+
+.atlas-grid[data-active-stop="1"] [data-leg="1"] {
+  opacity: 0.6;
+  stroke-width: 2.5;
+}
+
 .atlas-grid[data-active-stop="2"] [data-leg="1"],
 .atlas-grid[data-active-stop="3"] [data-leg="2"] {
   opacity: 1;
@@ -1375,18 +1386,48 @@
 
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 960px) {
-  .hero-grid,
+  .hero {
+    padding-top: clamp(1.75rem, 4.5vw, 2.5rem);
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .hero-content,
+  .hero-portrait-col {
+    display: contents;
+  }
+
+  .hero .eyebrow { order: 1; }
+  .hero-title { order: 2; }
+  .hero-divider { order: 3; }
+
+  .portrait-plate {
+    order: 4;
+    max-width: 224px;
+    margin: 1.35rem auto 0.25rem;
+  }
+
+  .hero-intro {
+    order: 5;
+    margin-top: 1.15rem;
+  }
+
+  .reg-strip {
+    order: 6;
+    margin-top: 1.4rem;
+  }
+
+  .hero-actions {
+    order: 7;
+    margin-top: 1.5rem;
+  }
+
   .about-grid,
   .credentials-layout {
     grid-template-columns: 1fr;
-  }
-
-  .hero-portrait-col {
-    order: -1;
-  }
-
-  .portrait-plate {
-    max-width: 264px;
   }
 
   .portrait-caption {
@@ -1415,6 +1456,7 @@
   }
 
   .reg-cell {
+    padding-block: 0.65rem;
     padding-right: 0;
   }
 

@@ -70,9 +70,10 @@ window.RKM.initInteractions = function () {
 
   /* 3. Subtle Scroll Reveal */
   var revealEls = document.querySelectorAll('.reveal');
+  var revealObs = null;
   if (revealEls.length) {
     if ('IntersectionObserver' in window) {
-      var revealObs = new IntersectionObserver(
+      revealObs = new IntersectionObserver(
         function (entries, obs) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -81,7 +82,7 @@ window.RKM.initInteractions = function () {
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
       );
       revealEls.forEach(function (el) {
         revealObs.observe(el);
@@ -94,17 +95,19 @@ window.RKM.initInteractions = function () {
   }
 
   /* 4. Inline Life Journey Atlas Plate */
+  var atlasSection = document.getElementById('atlas');
+  var atlasPlate = atlasSection ? atlasSection.querySelector('.atlas-plate') : null;
+  var plateObs = null;
+
   function initAtlasPlate() {
-    var atlasSection = document.getElementById('atlas');
     if (!atlasSection) return;
 
     var atlasGrid = atlasSection.querySelector('.atlas-grid');
-    var atlasPlate = atlasSection.querySelector('.atlas-plate');
     var atlasStops = Array.prototype.slice.call(atlasSection.querySelectorAll('.atlas-stop'));
 
     if (atlasPlate) {
       if ('IntersectionObserver' in window) {
-        var plateObs = new IntersectionObserver(
+        plateObs = new IntersectionObserver(
           function (entries, obs) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
@@ -198,6 +201,87 @@ window.RKM.initInteractions = function () {
   }
 
   initAtlasPlate();
+
+  /* 4b. Smooth-scroll & deep-link reveal fallback */
+  var pendingReveals = Array.prototype.slice.call(revealEls);
+  var scrollSweepTimer = 0;
+  var clickSweepTimers = [];
+
+  function hasPendingReveals() {
+    return (
+      pendingReveals.length > 0 ||
+      Boolean(atlasPlate && !atlasPlate.classList.contains('is-drawn'))
+    );
+  }
+
+  function clearSweepTimers() {
+    clearTimeout(scrollSweepTimer);
+    scrollSweepTimer = 0;
+    while (clickSweepTimers.length) {
+      clearTimeout(clickSweepTimers.pop());
+    }
+  }
+
+  function revealInOrAboveViewport() {
+    var cut = window.innerHeight - 10;
+    pendingReveals = pendingReveals.filter(function (el) {
+      if (el.classList.contains('is-visible')) return false;
+      if (el.getBoundingClientRect().top <= cut) {
+        el.classList.add('is-visible');
+        if (revealObs) revealObs.unobserve(el);
+        return false;
+      }
+      return true;
+    });
+
+    if (
+      atlasPlate &&
+      !atlasPlate.classList.contains('is-drawn') &&
+      atlasPlate.getBoundingClientRect().top <= window.innerHeight * 0.9
+    ) {
+      atlasPlate.classList.add('is-drawn');
+      if (plateObs) plateObs.unobserve(atlasPlate);
+    }
+
+    if (!hasPendingReveals()) {
+      clearSweepTimers();
+      window.removeEventListener('scroll', scheduleSweep);
+      window.removeEventListener('hashchange', revealInOrAboveViewport);
+      window.removeEventListener('load', revealInOrAboveViewport);
+      document.removeEventListener('click', handleHashClick);
+      if ('onscrollend' in window) {
+        window.removeEventListener('scrollend', revealInOrAboveViewport);
+      }
+    }
+  }
+
+  function scheduleSweep() {
+    clearTimeout(scrollSweepTimer);
+    scrollSweepTimer = setTimeout(revealInOrAboveViewport, 140);
+  }
+
+  function handleHashClick(e) {
+    if (!e.target || !e.target.closest) return;
+    if (!e.target.closest('a[href^="#"]')) return;
+    while (clickSweepTimers.length) {
+      clearTimeout(clickSweepTimers.pop());
+    }
+    clickSweepTimers.push(setTimeout(revealInOrAboveViewport, 150));
+    clickSweepTimers.push(setTimeout(revealInOrAboveViewport, 550));
+  }
+
+  if (hasPendingReveals()) {
+    revealInOrAboveViewport();
+  }
+  if (hasPendingReveals()) {
+    window.addEventListener('scroll', scheduleSweep, { passive: true });
+    window.addEventListener('hashchange', revealInOrAboveViewport);
+    window.addEventListener('load', revealInOrAboveViewport);
+    document.addEventListener('click', handleHashClick);
+    if ('onscrollend' in window) {
+      window.addEventListener('scrollend', revealInOrAboveViewport, { passive: true });
+    }
+  }
 
   /* 5. Layered 3D portrait plate parallax (fine pointer + motion-enabled only) */
   function initPortraitParallax() {

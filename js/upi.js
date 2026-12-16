@@ -58,7 +58,8 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 2. Device Detection (hide dead upi:// button on Desktop) */
   var isMobile =
     /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-    (navigator.maxTouchPoints > 2 && /MacIntel/.test(navigator.platform));
+    (navigator.maxTouchPoints > 2 && /MacIntel/.test(navigator.platform)) ||
+    Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   if (!isMobile) {
     document.body.classList.add('is-desktop');
     subtitleEl.textContent = 'Scan QR with any UPI app on your phone';

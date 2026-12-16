@@ -6,12 +6,12 @@
   min-height: calc(100vh - var(--header-height) - 96px);
   display: grid;
   place-items: center;
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 
 .upi-card {
   width: min(100%, 428px);
-  padding: clamp(1.65rem, 4vw, 2.1rem);
+  padding: clamp(1.35rem, 3vw, 1.7rem);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -23,9 +23,9 @@
 /* Avatar with RKM Crest Fallback (matches index.html) */
 .upi-avatar-frame {
   position: relative;
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 1rem;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.75rem;
   border-radius: 50%;
   overflow: hidden;
   background: var(--portrait-bg);
@@ -113,10 +113,10 @@
 /* Modern Clinical QR Stage (100% self-hosted canvas) */
 .qr-frame {
   position: relative;
-  width: min(100%, 256px);
+  width: min(100%, 232px);
   aspect-ratio: 1;
-  margin: 1.25rem auto 1rem;
-  padding: 12px;
+  margin: 1rem auto 0.85rem;
+  padding: 10px;
   border-radius: var(--radius-md);
   background: #FFFFFF;
   border: 1px solid var(--border-strong);
@@ -268,7 +268,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.65rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .upi-actions .btn {
@@ -299,8 +299,8 @@ body.is-desktop .btn-copy:hover {
 
 /* Supported Apps Strip */
 .upi-apps {
-  margin-top: 1.35rem;
-  padding-top: 1.05rem;
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-wrap: wrap;

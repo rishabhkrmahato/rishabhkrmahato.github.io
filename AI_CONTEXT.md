@@ -19,8 +19,8 @@ None (uses GitHub Actions `permissions: contents: read, pages: write, id-token: 
 
 ## Current State & Quirks
 
-- **Latest Tag:** `v2.0.0` (rolling tag for README badge; single rolling tag policy—keep only latest `v*`, never `git push --tags`).
-- **Deploy Trigger:** Push to `main` (or `workflow_dispatch`) builds `_site/` cleanly without committing artifacts back to `main`; zero tap-highlight + 120fps motion polish and `favicon-tab.png` CI masking staged locally ahead of `v2.0.1`.
+- **Latest Tag:** `v2.0.2` (rolling tag for README badge; single rolling tag policy—keep only latest `v*`, never `git push --tags`).
+- **Deploy Trigger:** Push to `main` (or `workflow_dispatch`) builds `_site/` cleanly without committing artifacts back to `main`; `v2.0.2` is shipped on `main` (scroll-reveal fallback, mobile editorial-cover hero order, Atlas Stop `01` feedback, 2-row credentials ledger, `Link Hub & Projects` label, and `/upi.html` fold/pointer fix).
 - **Cross-Repo Dependency:** Keep `assets/icons/favicon.png` exact (`my-links` and `drrkm-app` pull it); keep `site.webmanifest` `"display": "browser"` untouched.
 - **Offline vs Live Paths:** `index.html` and `upi.html` use `./` relative `defer` scripts & inline `#india-map-outline` for offline `file://`; `404.html` uses root-relative `/...` paths.
 
