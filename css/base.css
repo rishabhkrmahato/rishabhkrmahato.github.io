@@ -58,6 +58,14 @@ button {
   cursor: pointer;
 }
 
+a,
+button,
+input,
+[role="button"],
+[role="switch"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -167,6 +175,29 @@ button {
   transform: translateY(0);
 }
 
+.js-reveal .reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 440ms var(--ease-out), transform 440ms var(--ease-out);
+}
+
+.js-reveal .reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-reveal .reveal-stagger.is-visible > *:nth-child(2) {
+  transition-delay: 55ms;
+}
+
+.js-reveal .reveal-stagger.is-visible > *:nth-child(3) {
+  transition-delay: 110ms;
+}
+
+.js-reveal .reveal-stagger.is-visible > *:nth-child(4) {
+  transition-delay: 165ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -176,10 +207,13 @@ button {
     transition: none;
   }
 
-  .js-reveal .reveal {
+  .js-reveal .reveal,
+  .js-reveal .reveal-stagger > *,
+  .js-reveal .reveal-stagger.is-visible > *:nth-child(n) {
     opacity: 1;
     transform: none;
     transition: none;
+    transition-delay: 0ms;
   }
 }
 
@@ -207,6 +241,7 @@ button {
   }
 
   .site-header,
+  .scroll-progress,
   .mobile-nav,
   .skip-link,
   .hero-actions,
@@ -217,8 +252,29 @@ button {
     display: none !important;
   }
 
-  .js-reveal .reveal {
+  .js-reveal .reveal,
+  .js-reveal .reveal-stagger > *,
+  .js-reveal .reveal-stagger.is-visible > *:nth-child(n) {
     opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js-reveal .hero .eyebrow,
+  .js-reveal .hero-title,
+  .js-reveal .hero-divider,
+  .js-reveal .hero-intro,
+  .js-reveal .reg-strip,
+  .js-reveal .hero-actions,
+  .js-reveal .portrait-plate,
+  .js-reveal .portrait-frame::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .portrait-frame {
     transform: none !important;
     transition: none !important;
   }

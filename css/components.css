@@ -77,10 +77,15 @@
 
 .reg-cell-link {
   color: var(--text-primary);
+  transition: color var(--transition-fast), background-size 220ms var(--ease-out), transform var(--transition-fast);
 }
 
 .reg-cell-link:hover {
   color: var(--accent);
+}
+
+.reg-cell-link:active {
+  transform: scale(0.97);
 }
 
 .reg-arrow {
@@ -165,10 +170,17 @@
   width: 100%;
   max-width: 340px;
   margin-inline: auto;
+  perspective: 900px;
 }
 
 .portrait-frame {
   position: relative;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 320ms var(--ease-out);
+}
+
+.portrait-frame.is-tilting {
+  transition: transform 80ms linear;
 }
 
 .portrait-frame::after {
@@ -182,6 +194,73 @@
   border-radius: var(--radius-sm);
   pointer-events: none;
   z-index: 0;
+  transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 0);
+  transition: transform 280ms var(--ease-out);
+}
+
+/* Staggered Hero Choreography (scoped strictly under .js-reveal) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroDividerIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes portraitKeylineIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.js-reveal .hero .eyebrow {
+  animation: heroFadeUp 440ms var(--ease-out) 0ms both;
+}
+
+.js-reveal .hero-title {
+  animation: heroFadeUp 440ms var(--ease-out) 60ms both;
+}
+
+.js-reveal .hero-divider {
+  transform-origin: left;
+  animation: heroDividerIn 440ms var(--ease-out) 110ms both;
+}
+
+.js-reveal .hero-intro {
+  animation: heroFadeUp 440ms var(--ease-out) 150ms both;
+}
+
+.js-reveal .reg-strip {
+  animation: heroFadeUp 440ms var(--ease-out) 210ms both;
+}
+
+.js-reveal .hero-actions {
+  animation: heroFadeUp 440ms var(--ease-out) 270ms both;
+}
+
+.js-reveal .portrait-plate {
+  animation: heroFadeUp 440ms var(--ease-out) 140ms both;
+}
+
+.js-reveal .portrait-frame::after {
+  animation: portraitKeylineIn 440ms var(--ease-out) 260ms backwards;
 }
 
 .portrait-card {
@@ -559,7 +638,7 @@
 }
 
 .js-reveal .atlas-plate.is-drawn .atlas-arc--3 {
-  animation: atlasReturnIn 340ms var(--ease-out) 900ms backwards;
+  animation: atlasReturnIn 340ms var(--ease-out) 900ms backwards, atlasFlow 2.2s linear 900ms infinite;
 }
 
 @keyframes atlasDraw {
@@ -569,6 +648,10 @@
 @keyframes atlasReturnIn {
   from { opacity: 0; }
   to { opacity: 0.45; }
+}
+
+@keyframes atlasFlow {
+  to { stroke-dashoffset: -18; }
 }
 
 /* Ringed City Pins & Quiet Guwahati Pulse */
@@ -623,6 +706,12 @@
 }
 
 .map-pin-group .map-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
+}
+
+.map-pin-group .map-pin-ring {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 180ms var(--ease-out);
@@ -728,7 +817,8 @@
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.atlas-stop:hover {
+.atlas-stop:hover,
+.atlas-stop:active {
   background: var(--bg-surface);
 }
 
@@ -802,15 +892,24 @@
   transform: scale(1.25);
 }
 
+.atlas-grid[data-active-stop="1"] [data-pin="ghy"] .map-pin-ring,
+.atlas-grid[data-active-stop="2"] [data-pin="kota"] .map-pin-ring,
+.atlas-grid[data-active-stop="3"] [data-pin="rajkot"] .map-pin-ring,
+.atlas-grid[data-active-stop="4"] [data-pin="ghy"] .map-pin-ring {
+  transform: scale(1.18);
+}
+
 .atlas-grid[data-active-stop="2"] [data-leg="1"],
 .atlas-grid[data-active-stop="3"] [data-leg="2"] {
   opacity: 1;
   stroke-width: 3;
+  filter: drop-shadow(0 0 4px var(--accent-border));
 }
 
 .atlas-grid[data-active-stop="4"] [data-leg="3"] {
   opacity: 0.85;
   stroke-width: 2;
+  filter: drop-shadow(0 0 4px var(--accent-border));
 }
 
 .atlas-grid[data-active-stop="1"] .atlas-stop[data-stop="1"],
@@ -833,9 +932,30 @@
   .map-stealth,
   .map-pin-group,
   .map-pin-group .map-dot,
+  .map-pin-group .map-pin-ring,
   .atlas-stop,
-  .reg-arrow {
+  .reg-cell-link,
+  .reg-arrow,
+  .portrait-frame,
+  .portrait-frame::after {
     transition: none;
+  }
+
+  .js-reveal .hero .eyebrow,
+  .js-reveal .hero-title,
+  .js-reveal .hero-divider,
+  .js-reveal .hero-intro,
+  .js-reveal .reg-strip,
+  .js-reveal .hero-actions,
+  .js-reveal .portrait-plate,
+  .js-reveal .portrait-frame::after {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .portrait-frame {
+    transform: none;
   }
 
   .js-reveal .atlas-plate:not(.is-drawn) .atlas-arc--1,

@@ -178,7 +178,7 @@ async function buildWideBanner() {
 }
 
 /* =========================================================================
-   3. PWA ICONS (icon-192.png, icon-512.png, icon-maskable-512.png)
+   3. PWA ICONS (icon-192.png, icon-512.png, icon-maskable-512.png, favicon-tab.png)
       Derived from assets/icons/favicon.png into _site/assets/icons/.
    ========================================================================= */
 async function buildPwaIcons() {
@@ -190,6 +190,7 @@ async function buildPwaIcons() {
   const icon192Path = path.join(ICONS_OUT_DIR, 'icon-192.png');
   const icon512Path = path.join(ICONS_OUT_DIR, 'icon-512.png');
   const maskable512Path = path.join(ICONS_OUT_DIR, 'icon-maskable-512.png');
+  const tabIconPath = path.join(ICONS_OUT_DIR, 'favicon-tab.png');
 
   await sharp(FAVICON_SRC)
     .resize(192, 192, { fit: 'cover' })
@@ -219,7 +220,29 @@ async function buildPwaIcons() {
     .png()
     .toFile(maskable512Path);
 
-  console.log(`Generated PWA icons in ${ICONS_OUT_DIR} (192, 512, maskable-512)`);
+  const tabMaskSvg = Buffer.from(`
+    <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="31" fill="#FFFFFF"/>
+    </svg>
+  `);
+  const tabRingSvg = Buffer.from(`
+    <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="31" fill="none" stroke="rgba(212,168,83,0.45)" stroke-width="1.5"/>
+    </svg>
+  `);
+  const tabMaskedBuf = await sharp(FAVICON_SRC)
+    .resize(64, 64, { fit: 'cover' })
+    .ensureAlpha()
+    .composite([{ input: tabMaskSvg, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+
+  await sharp(tabMaskedBuf)
+    .composite([{ input: tabRingSvg }])
+    .png()
+    .toFile(tabIconPath);
+
+  console.log(`Generated PWA & tab icons in ${ICONS_OUT_DIR} (192, 512, maskable-512, favicon-tab)`);
 }
 
 /* =========================================================================
@@ -288,6 +311,17 @@ function wrapImgInPicture(html, imgRegex, sources, label, filePath) {
   return html.slice(0, match.index) + wrapped + html.slice(match.index + match[0].length);
 }
 
+function rewriteTabFavicon(html, tabHref, filePath) {
+  const iconRegex = /<link\b(?=[^>]*\brel=["']icon["'])(?=[^>]*\bhref=["'][^"']*assets\/icons\/favicon\.png["'])[^>]*>/i;
+  const match = iconRegex.exec(html);
+  if (!match) {
+    console.error(`Warning: expected <link rel="icon"> target not found in ${filePath}`);
+    return html;
+  }
+  const updatedTag = match[0].replace(/\bhref=["'][^"']*["']/i, `href="${tabHref}"`);
+  return html.slice(0, match.index) + updatedTag + html.slice(match.index + match[0].length);
+}
+
 function rewriteBuiltHtml() {
   const portraitSources = [
     '<source type="image/avif" srcset="./assets/img/portrait-400.avif 400w, ./assets/img/portrait-800.avif 800w" sizes="(max-width: 960px) 240px, 340px" />',
@@ -305,6 +339,7 @@ function rewriteBuiltHtml() {
   const targets = [
     {
       file: path.resolve('_site/index.html'),
+      tabFaviconHref: './assets/icons/favicon-tab.png',
       transforms: [
         ...(hasFavicon
           ? [{
@@ -324,6 +359,7 @@ function rewriteBuiltHtml() {
     },
     {
       file: path.resolve('_site/upi.html'),
+      tabFaviconHref: './assets/icons/favicon-tab.png',
       transforms: [
         ...(hasFavicon
           ? [{
@@ -343,6 +379,7 @@ function rewriteBuiltHtml() {
     },
     {
       file: path.resolve('_site/404.html'),
+      tabFaviconHref: '/assets/icons/favicon-tab.png',
       transforms: hasFavicon
         ? [{
             label: '.brand-monogram',
@@ -353,19 +390,22 @@ function rewriteBuiltHtml() {
     }
   ];
 
-  for (const { file, transforms } of targets) {
+  for (const { file, tabFaviconHref, transforms } of targets) {
     if (!fs.existsSync(file)) {
       console.error(`Warning: expected built HTML file not found: ${file}`);
       continue;
     }
     let html = fs.readFileSync(file, 'utf8');
     const before = html;
+    if (hasFavicon && tabFaviconHref) {
+      html = rewriteTabFavicon(html, tabFaviconHref, file);
+    }
     for (const { label, regex, sources } of transforms) {
       html = wrapImgInPicture(html, regex, sources, label, file);
     }
     if (html !== before) {
       fs.writeFileSync(file, html, 'utf8');
-      console.log(`Updated <picture> elements in ${file}`);
+      console.log(`Updated <picture> & tab favicon in ${file}`);
     }
   }
 }

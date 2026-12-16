@@ -148,13 +148,17 @@
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 500;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .upi-id-btn:hover {
   background: var(--bg-pill-hover);
   border-color: var(--accent-border);
   color: var(--accent);
+}
+
+.upi-id-btn:active {
+  transform: scale(0.97);
 }
 
 .upi-dot {
@@ -319,7 +323,7 @@ body.is-desktop .btn-copy:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.34rem;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .upi-app-tag--tip:hover,
@@ -327,6 +331,10 @@ body.is-desktop .btn-copy:hover {
   border-color: var(--accent-border);
   background: var(--bg-pill-hover);
   color: var(--text-primary);
+}
+
+.upi-app-tag--tip:active {
+  transform: scale(0.97);
 }
 
 .upi-tip-dot {
@@ -368,7 +376,10 @@ body.is-desktop .btn-copy:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bhim-tip-note {
+  .bhim-tip-note,
+  .upi-id-btn,
+  .upi-app-tag--tip,
+  .back-link {
     transition: none;
   }
 }
@@ -417,12 +428,16 @@ body.is-desktop .btn-copy:hover {
   color: var(--text-secondary);
   padding: 0.4rem 0.8rem;
   border-radius: var(--radius-pill);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .back-link:hover {
   color: var(--text-primary);
   background: var(--bg-pill);
+}
+
+.back-link:active {
+  transform: scale(0.97);
 }
 
 @media (max-width: 460px) {

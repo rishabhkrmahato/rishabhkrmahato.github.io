@@ -198,4 +198,71 @@ window.RKM.initInteractions = function () {
   }
 
   initAtlasPlate();
+
+  /* 5. Layered 3D portrait plate parallax (fine pointer + motion-enabled only) */
+  function initPortraitParallax() {
+    if (!window.matchMedia) return;
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover || reducedMotion) return;
+
+    var plate = document.querySelector('.portrait-plate');
+    var frame = plate ? plate.querySelector('.portrait-frame') : null;
+    if (!plate || !frame) return;
+
+    var rafId = 0;
+    var lastX = 0;
+    var lastY = 0;
+    var MAX_TILT = 2.8;
+    var MAX_SHIFT = 4;
+
+    function clamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function applyTilt() {
+      rafId = 0;
+      var rect = plate.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      var nx = clamp(((lastX - rect.left) / rect.width) * 2 - 1, -1, 1);
+      var ny = clamp(((lastY - rect.top) / rect.height) * 2 - 1, -1, 1);
+
+      var tiltX = (-ny * MAX_TILT).toFixed(2) + 'deg';
+      var tiltY = (nx * MAX_TILT).toFixed(2) + 'deg';
+      var shiftX = (-nx * MAX_SHIFT).toFixed(2) + 'px';
+      var shiftY = (-ny * MAX_SHIFT).toFixed(2) + 'px';
+
+      frame.classList.add('is-tilting');
+      frame.style.setProperty('--tilt-x', tiltX);
+      frame.style.setProperty('--tilt-y', tiltY);
+      frame.style.setProperty('--shift-x', shiftX);
+      frame.style.setProperty('--shift-y', shiftY);
+    }
+
+    function resetTilt() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      frame.classList.remove('is-tilting');
+      frame.style.setProperty('--tilt-x', '0deg');
+      frame.style.setProperty('--tilt-y', '0deg');
+      frame.style.setProperty('--shift-x', '0px');
+      frame.style.setProperty('--shift-y', '0px');
+    }
+
+    plate.addEventListener('pointermove', function (e) {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyTilt);
+      }
+    });
+
+    plate.addEventListener('pointerleave', resetTilt);
+    plate.addEventListener('pointercancel', resetTilt);
+  }
+
+  initPortraitParallax();
 };

@@ -16,6 +16,28 @@ window.RKM.initNav = function () {
   handleScrollHeader();
   window.addEventListener('scroll', handleScrollHeader, { passive: true });
 
+  /* 1b. 1.5px reading-progress thread */
+  var scrollProgress = document.getElementById('scroll-progress');
+  if (scrollProgress) {
+    var progressRaf = 0;
+
+    function updateScrollProgress() {
+      progressRaf = 0;
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgress.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
+
+    function scheduleScrollProgress() {
+      if (progressRaf) return;
+      progressRaf = window.requestAnimationFrame(updateScrollProgress);
+    }
+
+    updateScrollProgress();
+    window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+    window.addEventListener('resize', scheduleScrollProgress, { passive: true });
+  }
+
   /* 2. Mobile drawer toggle */
   if (menuBtn && mobileNav) {
     function closeMobileNav(restoreFocus) {
