@@ -13,8 +13,9 @@
     /* Storage unavailable; use system fallback */
   }
   document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.classList.add('js-reveal');
   var metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', resolved === 'dark' ? '#06080B' : '#F8F7F4');
+    metaTheme.setAttribute('content', resolved === 'dark' ? '#06080B' : '#F6F2EA');
   }
 })();

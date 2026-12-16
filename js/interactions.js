@@ -1,4 +1,4 @@
-/* Copy-to-clipboard, graceful portrait detection, reveal animations & year */
+/* Copy-to-clipboard, graceful portrait detection, reveal animations & Atlas Plate */
 window.RKM = window.RKM || {};
 
 window.RKM.initInteractions = function () {
@@ -18,6 +18,7 @@ window.RKM.initInteractions = function () {
 
   /* 2. Copy Direct Email button */
   var copyBtn = document.getElementById('copy-email-btn');
+  var copyStatus = document.getElementById('copy-status');
   if (copyBtn) {
     var defaultHTML = copyBtn.innerHTML;
     var timer = null;
@@ -29,10 +30,16 @@ window.RKM.initInteractions = function () {
         copyBtn.classList.add('is-copied');
         copyBtn.innerHTML =
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied';
+        if (copyStatus) {
+          copyStatus.textContent = 'Email copied to clipboard';
+        }
         clearTimeout(timer);
         timer = setTimeout(function () {
           copyBtn.classList.remove('is-copied');
           copyBtn.innerHTML = defaultHTML;
+          if (copyStatus) {
+            copyStatus.textContent = '';
+          }
         }, 2000);
       }
 
@@ -86,80 +93,59 @@ window.RKM.initInteractions = function () {
     }
   }
 
-  /* 4. Auto-update copyright year */
-  var yearEl = document.getElementById('current-year');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  /* 4. Inline Life Journey Atlas Plate */
+  function initAtlasPlate() {
+    var atlasSection = document.getElementById('atlas');
+    if (!atlasSection) return;
 
-  /* 5. Interactive Life Journey Map Modal */
-  var journeyModal = document.getElementById('journey-modal');
-  var journeyCloseBtn = document.getElementById('journey-modal-close');
-  var journeyBody = journeyModal ? journeyModal.querySelector('.journey-modal-body') : null;
-  var journeyStops = journeyModal
-    ? Array.prototype.slice.call(journeyModal.querySelectorAll('.journey-stop'))
-    : [];
-  var openTriggers = document.querySelectorAll('[data-open-journey-map]');
-  var closeTriggers = document.querySelectorAll('[data-close-journey-map]');
+    var atlasGrid = atlasSection.querySelector('.atlas-grid');
+    var atlasPlate = atlasSection.querySelector('.atlas-plate');
+    var atlasStops = Array.prototype.slice.call(atlasSection.querySelectorAll('.atlas-stop'));
 
-  if (journeyModal && openTriggers.length) {
-    var lastTrigger = null;
-    var closeTimer = 0;
+    if (atlasPlate) {
+      if ('IntersectionObserver' in window) {
+        var plateObs = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                atlasPlate.classList.add('is-drawn');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        plateObs.observe(atlasPlate);
+      } else {
+        atlasPlate.classList.add('is-drawn');
+      }
+    }
+
+    if (!atlasGrid || !atlasStops.length) return;
+
     var lockedStop = null;
 
     function setActiveStop(stopId) {
-      if (!journeyBody) return;
       if (stopId) {
-        journeyBody.setAttribute('data-active-stop', stopId);
+        atlasGrid.setAttribute('data-active-stop', stopId);
       } else {
-        journeyBody.removeAttribute('data-active-stop');
+        atlasGrid.removeAttribute('data-active-stop');
       }
     }
 
-    function clearActiveStop() {
+    function syncPressed(activeId) {
+      atlasStops.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-stop') === activeId ? 'true' : 'false');
+      });
+    }
+
+    function clearLock() {
       lockedStop = null;
+      syncPressed(null);
       setActiveStop(null);
     }
 
-    function openJourneyModal(trigger) {
-      clearTimeout(closeTimer);
-      clearActiveStop();
-      lastTrigger = trigger || document.activeElement;
-      journeyModal.hidden = false;
-      document.body.classList.add('modal-open');
-      document.body.style.overflow = 'hidden';
-      void journeyModal.offsetWidth;
-      journeyModal.classList.add('is-open');
-      if (journeyCloseBtn) {
-        journeyCloseBtn.focus();
-      }
-    }
-
-    function closeJourneyModal() {
-      if (journeyModal.hidden || !journeyModal.classList.contains('is-open')) return;
-      clearTimeout(closeTimer);
-      clearActiveStop();
-      journeyModal.classList.remove('is-open');
-      document.body.classList.remove('modal-open');
-      document.body.style.overflow = '';
-
-      var reducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion) {
-        journeyModal.hidden = true;
-      } else {
-        closeTimer = setTimeout(function () {
-          journeyModal.hidden = true;
-        }, 240);
-      }
-
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
-        lastTrigger.focus();
-      }
-      lastTrigger = null;
-    }
-
-    journeyStops.forEach(function (stopEl) {
+    atlasStops.forEach(function (stopEl) {
       var stopId = stopEl.getAttribute('data-stop');
       if (!stopId) return;
 
@@ -175,34 +161,41 @@ window.RKM.initInteractions = function () {
         }
       });
 
+      stopEl.addEventListener('focus', function () {
+        if (!lockedStop) {
+          setActiveStop(stopId);
+        }
+      });
+
+      stopEl.addEventListener('blur', function () {
+        if (!lockedStop) {
+          setActiveStop(null);
+        }
+      });
+
       stopEl.addEventListener('click', function () {
         if (lockedStop === stopId) {
-          clearActiveStop();
+          clearLock();
         } else {
           lockedStop = stopId;
+          syncPressed(stopId);
           setActiveStop(stopId);
         }
       });
     });
 
-    openTriggers.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        openJourneyModal(btn);
-      });
-    });
-
-    closeTriggers.forEach(function (el) {
-      el.addEventListener('click', closeJourneyModal);
+    document.addEventListener('click', function (e) {
+      if (lockedStop && !atlasGrid.contains(e.target)) {
+        clearLock();
+      }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (journeyModal.hidden || !journeyModal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') {
-        closeJourneyModal();
-      } else if (e.key === 'Tab' && journeyCloseBtn) {
-        e.preventDefault();
-        journeyCloseBtn.focus();
+      if (e.key === 'Escape' && lockedStop) {
+        clearLock();
       }
     });
   }
+
+  initAtlasPlate();
 };

@@ -392,8 +392,8 @@ window.RKM.QR = (function () {
   function renderToCanvas(canvas, text, opts) {
     var cfg = opts || {};
     var pxSize = cfg.size || 640;
-    var navy = cfg.darkColor || '#0F1E36';
-    var emerald = cfg.accentColor || '#0F766E';
+    var navy = cfg.darkColor || '#122036';
+    var emerald = cfg.accentColor || '#0B6B63';
     var bg = cfg.lightColor || '#FFFFFF';
     var badgeText = cfg.badge !== undefined ? cfg.badge : 'RKM';
     var quiet = 4;
@@ -474,7 +474,7 @@ window.RKM.QR = (function () {
       ctx.stroke();
 
       ctx.fillStyle = navy;
-      ctx.font = '700 ' + Math.round(bh * 0.54) + 'px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '700 ' + Math.round(bh * 0.54) + 'px "Newsreader", Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(badgeText, cx, cy + pxSize * 0.002);

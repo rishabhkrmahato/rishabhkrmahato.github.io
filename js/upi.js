@@ -162,8 +162,8 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       window.RKM.QR.renderToCanvas(qrCanvas, uri, {
         size: 640,
-        darkColor: '#0F1E36',
-        accentColor: '#0F766E',
+        darkColor: '#122036',
+        accentColor: '#0B6B63',
         lightColor: '#FFFFFF',
         badge: 'RKM'
       });
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
   amountInput.addEventListener('input', updatePaymentDetails);
   noteInput.addEventListener('input', updatePaymentDetails);
 
-  /* Re-render once custom webfont loads so centered RKM uses Cormorant Garamond */
+  /* Re-render once custom webfont loads so centered RKM uses Newsreader */
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
       if (currentUpiURI) renderQR(currentUpiURI);
@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
         avatarImg.complete &&
         avatarImg.naturalWidth > 0
       ) {
-        avatarBitmap = await loadImage(avatarImg.src).catch(function () {
+        avatarBitmap = await loadImage(avatarImg.currentSrc || avatarImg.src).catch(function () {
           return null;
         });
       }
@@ -308,33 +308,33 @@ document.addEventListener('DOMContentLoaded', function () {
       var palette = isDark
         ? {
             pageBg: '#06080B',
-            cardBg: '#0E131B',
-            border: 'rgba(148, 163, 184, 0.22)',
-            textPrimary: '#F1F5F9',
-            textSecondary: '#A9B7C9',
-            textMuted: '#76869B',
+            cardBg: '#0D1117',
+            border: 'rgba(239, 236, 228, 0.20)',
+            textPrimary: '#EFECE4',
+            textSecondary: '#B4B0A6',
+            textMuted: '#888780',
             accent: '#34D399',
-            accentSoft: 'rgba(52, 211, 153, 0.12)',
-            accentBorder: 'rgba(52, 211, 153, 0.32)',
-            pillBg: '#141C27',
+            accentSoft: 'rgba(52, 211, 153, 0.10)',
+            accentBorder: 'rgba(52, 211, 153, 0.28)',
+            pillBg: '#131922',
             crestTop: '#0E1726',
             crestBot: '#070B12',
-            crestText: '#F1F5F9'
+            crestText: '#EFECE4'
           }
         : {
-            pageBg: '#F8F7F4',
-            cardBg: '#FFFFFF',
-            border: 'rgba(15, 30, 54, 0.14)',
-            textPrimary: '#0F1E36',
-            textSecondary: '#43546A',
-            textMuted: '#54657A',
-            accent: '#0F766E',
-            accentSoft: 'rgba(15, 118, 110, 0.08)',
-            accentBorder: 'rgba(15, 118, 110, 0.28)',
-            pillBg: '#F3F5F7',
+            pageBg: '#F6F2EA',
+            cardBg: '#FFFDF9',
+            border: 'rgba(18, 32, 54, 0.16)',
+            textPrimary: '#122036',
+            textSecondary: '#3E4D63',
+            textMuted: '#596678',
+            accent: '#0B6B63',
+            accentSoft: 'rgba(11, 107, 99, 0.08)',
+            accentBorder: 'rgba(11, 107, 99, 0.25)',
+            pillBg: '#EFECE4',
             crestTop: '#132642',
             crestBot: '#0B1628',
-            crestText: '#F8F7F4'
+            crestText: '#F6F2EA'
           };
 
       var W = 900;
@@ -382,7 +382,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fill();
 
         ctx.fillStyle = palette.crestText;
-        ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+        ctx.font = '600 44px "Newsreader", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('RKM', cx, cy + 2);
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ctx.fillText('UPI · AXIS BANK', cx, y);
 
       y += 50;
-      ctx.font = '600 48px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '600 48px "Newsreader", Georgia, serif';
       ctx.fillStyle = palette.textPrimary;
       ctx.fillText(PAYEE_NAME, cx, y);
 

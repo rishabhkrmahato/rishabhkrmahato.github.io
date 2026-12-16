@@ -24,7 +24,7 @@ window.RKM.initTheme = function () {
 
   function syncMetaAndButton(theme) {
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#06080B' : '#F8F7F4');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#06080B' : '#F6F2EA');
     }
     if (toggleBtn) {
       var nextLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';

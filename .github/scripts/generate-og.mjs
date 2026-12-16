@@ -222,4 +222,153 @@ async function buildPwaIcons() {
   console.log(`Generated PWA icons in ${ICONS_OUT_DIR} (192, 512, maskable-512)`);
 }
 
-await Promise.all([buildSquarePreview(), buildWideBanner(), buildPwaIcons()]);
+/* =========================================================================
+   4. RESPONSIVE PORTRAIT & HEADER AVATAR VARIANTS (_site/ only)
+      Generates AVIF/WebP + baseline 800x1000 JPEG into _site/assets/.
+   ========================================================================= */
+async function buildResponsiveImages() {
+  if (hasPortrait) {
+    const portrait400 = sharp(PORTRAIT_SRC)
+      .rotate()
+      .resize(400, 500, { fit: 'cover', position: 'north' });
+    const portrait800 = sharp(PORTRAIT_SRC)
+      .rotate()
+      .resize(800, 1000, { fit: 'cover', position: 'north' });
+    const portrait168 = sharp(PORTRAIT_SRC)
+      .rotate()
+      .resize(168, 168, { fit: 'cover', position: 'north' });
+
+    await Promise.all([
+      portrait400.clone().avif({ quality: 58, effort: 5 }).toFile(path.join(OUT_DIR, 'portrait-400.avif')),
+      portrait400.clone().webp({ quality: 82 }).toFile(path.join(OUT_DIR, 'portrait-400.webp')),
+      portrait800.clone().avif({ quality: 58, effort: 5 }).toFile(path.join(OUT_DIR, 'portrait-800.avif')),
+      portrait800.clone().webp({ quality: 82 }).toFile(path.join(OUT_DIR, 'portrait-800.webp')),
+      portrait800
+        .clone()
+        .jpeg({ quality: 84, progressive: false, mozjpeg: true })
+        .toFile(path.join(OUT_DIR, 'portrait-800.jpg')),
+      portrait168.clone().avif({ quality: 60, effort: 5 }).toFile(path.join(OUT_DIR, 'portrait-168.avif')),
+      portrait168.clone().webp({ quality: 84 }).toFile(path.join(OUT_DIR, 'portrait-168.webp'))
+    ]);
+
+    console.log(`Generated responsive portrait variants in ${OUT_DIR}`);
+  } else {
+    console.warn(`Skipping responsive portrait generation: ${PORTRAIT_SRC} not found`);
+  }
+
+  if (hasFavicon) {
+    const avatar76 = sharp(FAVICON_SRC).resize(76, 76, { fit: 'cover' });
+    await Promise.all([
+      avatar76.clone().avif({ quality: 62, effort: 5 }).toFile(path.join(ICONS_OUT_DIR, 'avatar-76.avif')),
+      avatar76.clone().webp({ quality: 86 }).toFile(path.join(ICONS_OUT_DIR, 'avatar-76.webp'))
+    ]);
+    console.log(`Generated header avatar variants in ${ICONS_OUT_DIR} (avatar-76.{avif,webp})`);
+  } else {
+    console.warn(`Skipping header avatar generation: ${FAVICON_SRC} not found`);
+  }
+}
+
+/* =========================================================================
+   5. BUILT HTML <picture> POST-PROCESSOR (_site/*.html only)
+      Keeps source HTML clean for offline file:// while serving AVIF/WebP online.
+   ========================================================================= */
+function wrapImgInPicture(html, imgRegex, sources, label, filePath) {
+  const match = imgRegex.exec(html);
+  if (!match) {
+    console.error(`Warning: expected target ${label} not found in ${filePath}`);
+    return html;
+  }
+
+  const lineStart = html.lastIndexOf('\n', match.index) + 1;
+  const leading = html.slice(lineStart, match.index);
+  const indent = /^[ \t]*$/.test(leading) ? leading : '';
+  const sourceLines = sources.map((s) => `${indent}  ${s}`).join('\n');
+  const wrapped = `<picture style="display:contents">\n${sourceLines}\n${indent}  ${match[0]}\n${indent}</picture>`;
+
+  return html.slice(0, match.index) + wrapped + html.slice(match.index + match[0].length);
+}
+
+function rewriteBuiltHtml() {
+  const portraitSources = [
+    '<source type="image/avif" srcset="./assets/img/portrait-400.avif 400w, ./assets/img/portrait-800.avif 800w" sizes="(max-width: 960px) 240px, 340px" />',
+    '<source type="image/webp" srcset="./assets/img/portrait-400.webp 400w, ./assets/img/portrait-800.webp 800w" sizes="(max-width: 960px) 240px, 340px" />'
+  ];
+  const avatarSources = [
+    '<source type="image/avif" srcset="./assets/img/portrait-168.avif" />',
+    '<source type="image/webp" srcset="./assets/img/portrait-168.webp" />'
+  ];
+  const monogramSources = (prefix) => [
+    `<source type="image/avif" srcset="${prefix}assets/icons/avatar-76.avif" />`,
+    `<source type="image/webp" srcset="${prefix}assets/icons/avatar-76.webp" />`
+  ];
+
+  const targets = [
+    {
+      file: path.resolve('_site/index.html'),
+      transforms: [
+        ...(hasFavicon
+          ? [{
+              label: '.brand-monogram',
+              regex: /<img\b[^>]*\bclass=["'][^"']*\bbrand-monogram\b[^"']*["'][^>]*>/i,
+              sources: monogramSources('./')
+            }]
+          : []),
+        ...(hasPortrait
+          ? [{
+              label: '#portrait-img',
+              regex: /<img\b[^>]*\bid=["']portrait-img["'][^>]*>/i,
+              sources: portraitSources
+            }]
+          : [])
+      ]
+    },
+    {
+      file: path.resolve('_site/upi.html'),
+      transforms: [
+        ...(hasFavicon
+          ? [{
+              label: '.brand-monogram',
+              regex: /<img\b[^>]*\bclass=["'][^"']*\bbrand-monogram\b[^"']*["'][^>]*>/i,
+              sources: monogramSources('./')
+            }]
+          : []),
+        ...(hasPortrait
+          ? [{
+              label: '#avatar-img',
+              regex: /<img\b[^>]*\bid=["']avatar-img["'][^>]*>/i,
+              sources: avatarSources
+            }]
+          : [])
+      ]
+    },
+    {
+      file: path.resolve('_site/404.html'),
+      transforms: hasFavicon
+        ? [{
+            label: '.brand-monogram',
+            regex: /<img\b[^>]*\bclass=["'][^"']*\bbrand-monogram\b[^"']*["'][^>]*>/i,
+            sources: monogramSources('/')
+          }]
+        : []
+    }
+  ];
+
+  for (const { file, transforms } of targets) {
+    if (!fs.existsSync(file)) {
+      console.error(`Warning: expected built HTML file not found: ${file}`);
+      continue;
+    }
+    let html = fs.readFileSync(file, 'utf8');
+    const before = html;
+    for (const { label, regex, sources } of transforms) {
+      html = wrapImgInPicture(html, regex, sources, label, file);
+    }
+    if (html !== before) {
+      fs.writeFileSync(file, html, 'utf8');
+      console.log(`Updated <picture> elements in ${file}`);
+    }
+  }
+}
+
+await Promise.all([buildSquarePreview(), buildWideBanner(), buildPwaIcons(), buildResponsiveImages()]);
+rewriteBuiltHtml();

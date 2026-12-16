@@ -12,10 +12,11 @@
 .upi-card {
   width: min(100%, 428px);
   padding: clamp(1.65rem, 4vw, 2.1rem);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--brass);
+  box-shadow: var(--shadow-sm);
   text-align: center;
 }
 
@@ -28,8 +29,8 @@
   border-radius: 50%;
   overflow: hidden;
   background: var(--portrait-bg);
-  border: 2px solid var(--accent-border);
-  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--brass-border);
+  box-shadow: var(--shadow-xs);
 }
 
 .upi-avatar-img {
@@ -116,10 +117,10 @@
   aspect-ratio: 1;
   margin: 1.25rem auto 1rem;
   padding: 12px;
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   background: #FFFFFF;
-  border: 1.5px solid var(--accent-border);
-  box-shadow: var(--shadow-sm), 0 0 0 4px var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-xs), 0 0 0 4px var(--accent-soft);
   display: grid;
   place-items: center;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);

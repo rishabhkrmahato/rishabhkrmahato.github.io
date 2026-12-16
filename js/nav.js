@@ -126,18 +126,57 @@ window.RKM.initNav = function () {
   window.addEventListener('scroll', handleBottomScrollSpy, { passive: true });
   handleBottomScrollSpy();
 
-  /* 4. Mobile Back-to-Top floating button */
+  /* 4. Mobile Back-to-Top floating button (auto-fades after 2.2s scroll idle) */
   var backToTopBtn = document.getElementById('back-to-top');
   if (backToTopBtn) {
-    function syncBackToTop() {
-      var visible = window.scrollY > 300;
-      backToTopBtn.classList.toggle('is-visible', visible);
-      backToTopBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
-      backToTopBtn.setAttribute('tabindex', visible ? '0' : '-1');
+    var backToTopTimer = 0;
+
+    function showBackToTop() {
+      backToTopBtn.classList.add('is-visible');
+      backToTopBtn.setAttribute('aria-hidden', 'false');
+      backToTopBtn.setAttribute('tabindex', '0');
     }
 
-    syncBackToTop();
-    window.addEventListener('scroll', syncBackToTop, { passive: true });
+    function hideBackToTop() {
+      clearTimeout(backToTopTimer);
+      backToTopTimer = 0;
+      backToTopBtn.classList.remove('is-visible');
+      backToTopBtn.setAttribute('aria-hidden', 'true');
+      backToTopBtn.setAttribute('tabindex', '-1');
+    }
+
+    function scheduleBackToTopHide() {
+      clearTimeout(backToTopTimer);
+      backToTopTimer = setTimeout(hideBackToTop, 2200);
+    }
+
+    function handleBackToTopScroll() {
+      if (window.scrollY > 300) {
+        showBackToTop();
+        scheduleBackToTopHide();
+      } else {
+        hideBackToTop();
+      }
+    }
+
+    handleBackToTopScroll();
+    window.addEventListener('scroll', handleBackToTopScroll, { passive: true });
+    backToTopBtn.addEventListener('mouseenter', function () {
+      clearTimeout(backToTopTimer);
+    });
+    backToTopBtn.addEventListener('focusin', function () {
+      clearTimeout(backToTopTimer);
+    });
+    backToTopBtn.addEventListener('mouseleave', function () {
+      if (window.scrollY > 300) {
+        scheduleBackToTopHide();
+      }
+    });
+    backToTopBtn.addEventListener('focusout', function () {
+      if (window.scrollY > 300) {
+        scheduleBackToTopHide();
+      }
+    });
     backToTopBtn.addEventListener('click', function () {
       var reducedMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

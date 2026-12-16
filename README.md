@@ -16,8 +16,8 @@ and deployed to <kbd>GitHub Pages</kbd> via <kbd>GitHub Actions</kbd> (<kbd>Node
 ## Repository Skeleton [![Version](https://img.shields.io/github/v/tag/rishabhkrmahato/rishabhkrmahato.github.io?label=&color=0F766E&style=flat-square)](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io/tags)
 
 <!-- TREE:START -->
-<details open>
-<summary><strong>Repository Tree</strong> · 25 tracked files (auto-updated on commit)</summary>
+<details>
+<summary><strong>Repository Tree</strong> · 31 tracked files (auto-updated on commit)</summary>
 
 ```text
 rishabhkrmahato.github.io/
@@ -25,7 +25,9 @@ rishabhkrmahato.github.io/
 ├── AI_CONTEXT.md
 ├── index.html
 ├── README.md
+├── robots.txt
 ├── site.webmanifest
+├── sitemap.xml
 ├── upi.html
 ├── .githooks/
 │   ├── pre-commit
@@ -38,6 +40,10 @@ rishabhkrmahato.github.io/
 ├── assets/
 │   ├── docs/  (placeholder)
 │   ├── fonts/
+│   │   ├── jetbrains-mono-latin.woff2
+│   │   ├── newsreader-latin-italic.woff2
+│   │   ├── newsreader-latin.woff2
+│   │   ├── plus-jakarta-sans-latin.woff2
 │   │   └── rishabhkrm.woff2
 │   ├── icons/
 │   │   └── favicon.png
@@ -109,7 +115,7 @@ rishabhkrmahato.github.io/
 ### 2. New Degree, Residency, or City Change
 
 - [ ] **`index.html`:**<br>
-  Update `<title>`, `<meta name="description">`, `og:*` / `twitter:*` tags, `JSON-LD` (`alumniOf` / `address`), sticky header subtitle, Hero eyebrow/intro/location chip, `#about` prose & vertical timeline, `#credentials` ledger (`Postgraduate Residency`, certifications, publications), and Life Journey Map (`#journey-modal` + mini-map city pin and trajectory arc).
+  Update `<title>`, `<meta name="description">`, `og:*` / `twitter:*` tags, `JSON-LD` (`alumniOf` / `address`), sticky header subtitle, Hero eyebrow/intro/registration strip, `#about` prose & vertical timeline, `#atlas` Life Journey Atlas Plate (`01`–`04` chapters & trajectory arcs), and `#credentials` record (`Postgraduate Residency`, certifications, publications).
 
 - [ ] **`404.html` & `upi.html`:**<br>
   Update header subtitles / `<title>` / `description` if your medical title or registration details change.

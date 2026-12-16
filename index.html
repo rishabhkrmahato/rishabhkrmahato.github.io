@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Rishabh Kumar Mahato · MBBS</title>
   <meta name="description" content="Official medical profile of Dr. Rishabh Kumar Mahato (MBBS, GMC Reg. G-107873) — medical graduate from PDU Government Medical College, Rajkot, currently preparing for postgraduate residency in Obstetrics & Gynecology." />
-  <meta name="theme-color" content="#F8F7F4" />
+  <meta name="theme-color" content="#F6F2EA" />
   <link rel="canonical" href="https://rishabhkrmahato.github.io/" />
 
   <script type="application/ld+json">
@@ -13,10 +13,11 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Rishabh Kumar Mahato",
+    "alternateName": "rishabhkrm",
     "honorificPrefix": "Dr.",
     "honorificSuffix": "MBBS",
     "url": "https://rishabhkrmahato.github.io/",
-    "image": "https://rishabhkrmahato.github.io/assets/img/current-me.jpg",
+    "image": "https://rishabhkrmahato.github.io/assets/img/portrait-800.jpg",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "PDU Government Medical College, Rajkot",
@@ -36,6 +37,7 @@
   </script>
 
   <!-- Open Graph / Social Preview -->
+  <meta property="og:site_name" content="Dr. Rishabh Kumar Mahato" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Dr. Rishabh Kumar Mahato · MBBS" />
   <meta property="og:description" content="Medical graduate (MBBS, PDUGMC Rajkot) · Registered Medical Practitioner (GMC G-107873) · Postgraduate Medical Entrance Aspirant." />
@@ -58,11 +60,6 @@
 
   <!-- Zero-Flash Theme Initialization -->
   <script src="./js/theme-init.js"></script>
-
-  <!-- Editorial Clinical Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="./css/tokens.css" />
@@ -96,7 +93,8 @@
       <div class="header-controls">
         <nav class="site-nav" aria-label="Primary Navigation">
           <a class="nav-link" href="#about">Journey</a>
-          <a class="nav-link" href="#focus">Academic Focus</a>
+          <a class="nav-link" href="#atlas">Atlas</a>
+          <a class="nav-link" href="#focus">Focus</a>
           <a class="nav-link" href="#credentials">Credentials</a>
           <a class="nav-link" href="#connect">Connect</a>
         </nav>
@@ -137,9 +135,10 @@
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
       <div class="container mobile-nav-list">
-        <a class="nav-link" href="#about">Medical Journey</a>
-        <a class="nav-link" href="#focus">Academic Focus</a>
-        <a class="nav-link" href="#credentials">Credentials &amp; Milestones</a>
+        <a class="nav-link" href="#about">Journey</a>
+        <a class="nav-link" href="#atlas">Atlas</a>
+        <a class="nav-link" href="#focus">Focus</a>
+        <a class="nav-link" href="#credentials">Credentials</a>
         <a class="nav-link" href="#connect">Connect</a>
       </div>
     </nav>
@@ -151,7 +150,6 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
             MBBS · Registered Medical Practitioner
           </span>
 
@@ -163,31 +161,25 @@
             MBBS graduate (PDUGMC, Rajkot), preparing for postgraduate medical entrance examinations with the goal of pursuing M.S. Obstetrics &amp; Gynecology.
           </p>
 
-          <div class="hero-meta" aria-label="Key Credentials">
-            <span class="meta-chip meta-chip--reg">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-              <span>GMC Reg. <strong class="mono">G-107873</strong></span>
-            </span>
+          <div class="reg-strip" aria-label="Key Credentials">
+            <div class="reg-cell">
+              <span class="reg-label">Registration</span>
+              <span class="reg-value">GMC <strong class="mono">G-107873</strong></span>
+            </div>
 
-            <a class="meta-chip meta-chip--link" href="https://pdumcrajkot.org/" target="_blank" rel="noopener noreferrer" aria-label="PDU Government Medical College, Rajkot (opens external website)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-              </svg>
-              <span>PDUGMC</span>
-              <span class="meta-chip-ext" aria-hidden="true">&#8599;</span>
-            </a>
+            <div class="reg-cell">
+              <span class="reg-label">Alma Mater</span>
+              <a class="reg-value reg-cell-link editorial-link" href="https://pdumcrajkot.org/" target="_blank" rel="noopener noreferrer" aria-label="PDU Government Medical College, Rajkot (opens external website)">
+                PDUGMC, Rajkot <span class="reg-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
 
-            <button type="button" class="meta-chip meta-chip--link" data-open-journey-map aria-label="Guwahati, Assam — View Life Journey Map">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Guwahati, Assam</span>
-            </button>
+            <div class="reg-cell">
+              <span class="reg-label">Current Base</span>
+              <a class="reg-value reg-cell-link editorial-link" href="#atlas">
+                Guwahati, Assam <span class="reg-arrow" aria-hidden="true">&#8595;</span>
+              </a>
+            </div>
           </div>
 
           <div class="hero-actions">
@@ -208,42 +200,49 @@
           </div>
         </div>
 
-        <!-- Portrait Frame: Drop ./assets/img/current-me.jpg to replace fallback automatically -->
+        <!-- Portrait Plate: Drop ./assets/img/current-me.jpg to replace fallback automatically -->
         <div class="hero-portrait-col">
-          <div class="portrait-card" id="portrait-card">
-            <img
-              src="./assets/img/current-me.jpg"
-              alt="Portrait of Dr. Rishabh Kumar Mahato"
-              class="portrait-img"
-              id="portrait-img"
-              width="800"
-              height="1000"
-              loading="eager"
-              fetchpriority="high"
-            />
-            <div class="portrait-fallback" aria-hidden="true">
-              <div class="portrait-fallback-top">
-                <span>MBBS</span>
-                <span class="mono">G-107873</span>
-              </div>
-              <div class="portrait-crest">RKM</div>
-              <div class="portrait-fallback-caption">
-                <span class="portrait-fallback-name">@rishabhkrm</span>
-                <span class="portrait-fallback-meta">Guwahati · Rajkot</span>
+          <figure class="portrait-plate">
+            <div class="portrait-frame">
+              <div class="portrait-card" id="portrait-card">
+                <img
+                  src="./assets/img/current-me.jpg"
+                  alt="Portrait of Dr. Rishabh Kumar Mahato"
+                  class="portrait-img"
+                  id="portrait-img"
+                  width="800"
+                  height="1000"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <div class="portrait-fallback" aria-hidden="true">
+                  <div class="portrait-fallback-top">
+                    <span>MBBS</span>
+                    <span class="mono">G-107873</span>
+                  </div>
+                  <div class="portrait-crest">RKM</div>
+                  <div class="portrait-fallback-caption">
+                    <span class="portrait-fallback-name">@rishabhkrm</span>
+                    <span class="portrait-fallback-meta">Guwahati · Rajkot</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+            <figcaption class="portrait-caption">
+              <span class="mono">Plate 00</span>
+              <span class="mono">@rishabhkrm</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. ABOUT & MEDICAL JOURNEY ==================== -->
+    <!-- ==================== 01. ABOUT & MEDICAL JOURNEY ==================== -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Background &amp; Training
+            <span class="section-num">01</span> · Background &amp; Training
           </span>
           <h2 class="section-heading">About &amp; Medical Journey</h2>
         </div>
@@ -324,13 +323,149 @@
       </div>
     </section>
 
-    <!-- ==================== 3. ACADEMIC FOCUS AREAS ==================== -->
+    <!-- ==================== 02. LIFE JOURNEY ATLAS PLATE ==================== -->
+    <section class="section section--atlas" id="atlas">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">
+            <span class="section-num">02</span> · Academic &amp; Clinical Footprint
+          </span>
+          <h2 class="section-heading">Life Journey Atlas</h2>
+          <p class="section-lead">
+            Select a chapter to inspect each leg of training across Guwahati, Kota, and Rajkot.
+          </p>
+        </div>
+
+        <div class="atlas-grid reveal">
+          <figure class="atlas-plate">
+            <span class="atlas-tick atlas-tick--tl" aria-hidden="true"></span>
+            <span class="atlas-tick atlas-tick--tr" aria-hidden="true"></span>
+            <span class="atlas-tick atlas-tick--bl" aria-hidden="true"></span>
+            <span class="atlas-tick atlas-tick--br" aria-hidden="true"></span>
+
+            <div class="atlas-map-stage">
+              <svg class="india-atlas-svg" viewBox="0 0 400 451" role="img" aria-label="Life Journey Atlas of India showing route from Guwahati to Kota, Rajkot, and back to Guwahati">
+                <g class="atlas-graticule" aria-hidden="true">
+                  <line x1="0" y1="90" x2="400" y2="90" />
+                  <line x1="0" y1="180" x2="400" y2="180" />
+                  <line x1="0" y1="270" x2="400" y2="270" />
+                  <line x1="0" y1="360" x2="400" y2="360" />
+                  <line x1="80" y1="0" x2="80" y2="451" />
+                  <line x1="160" y1="0" x2="160" y2="451" />
+                  <line x1="240" y1="0" x2="240" y2="451" />
+                  <line x1="320" y1="0" x2="320" y2="451" />
+                </g>
+
+                <use href="#india-map-outline" class="india-map-shape"></use>
+
+                <path class="atlas-arc atlas-arc--1" data-leg="1" pathLength="100" d="M313.7,177.8 Q212,154 111.7,191.0" />
+                <path class="atlas-arc atlas-arc--2" data-leg="2" pathLength="100" d="M111.7,191.0 Q68,196 47.3,231.5" />
+                <path class="atlas-arc atlas-arc--3" data-leg="3" d="M47.3,231.5 Q188,248 313.7,177.8" />
+
+                <g class="map-stealth map-stealth--home" transform="translate(232.8 178.2)" aria-hidden="true">
+                  <circle class="map-stealth-halo" cx="0" cy="0" r="10" />
+                  <path class="map-stealth-house" d="M0,-5 L5,-0.5 L3.6,-0.5 L3.6,4.5 L-3.6,4.5 L-3.6,-0.5 L-5,-0.5 Z" />
+                </g>
+                <g class="map-stealth map-stealth--pin map-stealth--pin-1" transform="translate(285.6 172.9)" aria-hidden="true">
+                  <polygon class="map-stealth-diamond" points="0,-3.25 3.25,0 0,3.25 -3.25,0" />
+                </g>
+                <g class="map-stealth map-stealth--pin map-stealth--pin-2" transform="translate(332.0 183.4)" aria-hidden="true">
+                  <polygon class="map-stealth-diamond" points="0,-3.25 3.25,0 0,3.25 -3.25,0" />
+                </g>
+
+                <g class="map-pin-group" data-pin="kota">
+                  <circle class="map-pin-ring" cx="111.7" cy="191.0" r="7.5" />
+                  <circle class="map-dot map-dot--kota" cx="111.7" cy="191.0" r="4" />
+                  <text class="map-city-label" x="111.7" y="212" text-anchor="middle">Kota</text>
+                </g>
+
+                <g class="map-pin-group" data-pin="rajkot">
+                  <circle class="map-pin-ring" cx="47.3" cy="231.5" r="9" />
+                  <circle class="map-dot map-dot--rajkot" cx="47.3" cy="231.5" r="4.8" />
+                  <text class="map-city-label" x="48" y="254" text-anchor="middle">Rajkot</text>
+                </g>
+
+                <g class="map-pin-group" data-pin="ghy">
+                  <circle class="map-pin-pulse" cx="313.7" cy="177.8" r="9.5" />
+                  <circle class="map-pin-ring map-pin-ring--primary" cx="313.7" cy="177.8" r="9.5" />
+                  <circle class="map-dot map-dot--ghy" cx="313.7" cy="177.8" r="5.5" />
+                  <text class="map-city-label map-city-label--primary" x="313.7" y="159" text-anchor="middle">Guwahati</text>
+                </g>
+              </svg>
+            </div>
+
+            <figcaption class="atlas-plate-footer">
+              <span class="atlas-distance mono">~4,380 km loop</span>
+              <span class="atlas-attrib">Plate I · Boundary outline via DataMeet (CC BY 4.0)</span>
+            </figcaption>
+          </figure>
+
+          <div class="atlas-chapters-col">
+            <ol class="atlas-chapters">
+              <li>
+                <button type="button" class="atlas-stop" data-stop="1" aria-pressed="false">
+                  <span class="atlas-stop-num mono">01</span>
+                  <span class="atlas-stop-body">
+                    <span class="atlas-stop-head">
+                      <span class="atlas-stop-city">Guwahati, Assam</span>
+                      <span class="atlas-stop-coords mono">26.14° N, 91.74° E</span>
+                    </span>
+                    <span class="atlas-stop-meta">Born &amp; raised (Schooling, K.V. Maligaon)</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="atlas-stop" data-stop="2" aria-pressed="false">
+                  <span class="atlas-stop-num mono">02</span>
+                  <span class="atlas-stop-body">
+                    <span class="atlas-stop-head">
+                      <span class="atlas-stop-city">Kota, Rajasthan</span>
+                      <span class="atlas-stop-coords mono">25.21° N, 75.86° E</span>
+                    </span>
+                    <span class="atlas-stop-meta">NEET Preparation (1 yr)</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="atlas-stop" data-stop="3" aria-pressed="false">
+                  <span class="atlas-stop-num mono">03</span>
+                  <span class="atlas-stop-body">
+                    <span class="atlas-stop-head">
+                      <span class="atlas-stop-city">Rajkot, Gujarat</span>
+                      <span class="atlas-stop-coords mono">22.30° N, 70.80° E</span>
+                    </span>
+                    <span class="atlas-stop-meta">MBBS &amp; CRMI (PDUGMC)</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button type="button" class="atlas-stop atlas-stop--current" data-stop="4" aria-pressed="false">
+                  <span class="atlas-stop-num mono">04</span>
+                  <span class="atlas-stop-body">
+                    <span class="atlas-stop-head">
+                      <span class="atlas-stop-city">Guwahati, Assam</span>
+                      <span class="atlas-stop-coords mono">26.14° N, 91.74° E</span>
+                    </span>
+                    <span class="atlas-stop-meta">Present (PG Entrance Prep)</span>
+                  </span>
+                </button>
+              </li>
+            </ol>
+            <p class="atlas-hint">Hover or select a chapter to trace each route leg.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. ACADEMIC FOCUS AREAS ==================== -->
     <section class="section" id="focus">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Clinical &amp; Academic Interests
+            <span class="section-num">03</span> · Clinical &amp; Academic Interests
           </span>
           <h2 class="section-heading">Areas of Focus</h2>
           <p class="section-lead">
@@ -339,77 +474,60 @@
           </p>
         </div>
 
-        <div class="focus-grid">
-          <article class="focus-card focus-card--primary reveal">
-            <div class="focus-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-              </svg>
-            </div>
-            <h3 class="focus-title">Obstetrics &amp; Gynecology</h3>
-            <p class="focus-desc">
-              Primary specialty aspiration—drawn to the balance of high-acuity maternal care,
-              definitive surgical intervention, and long-term continuity across women's health.
-            </p>
-            <span class="focus-tag">Primary Residency Aspiration</span>
-          </article>
+        <article class="focus-primary reveal">
+          <div class="focus-primary-meta">
+            <span class="focus-kicker">Primary Residency Aspiration</span>
+          </div>
+          <h3 class="focus-primary-title">Obstetrics &amp; <em>Gynecology</em></h3>
+          <p class="focus-primary-desc">
+            Primary specialty aspiration—drawn to the balance of high-acuity maternal care,
+            definitive surgical intervention, and long-term continuity across women's health.
+          </p>
+        </article>
 
-          <article class="focus-card reveal">
-            <div class="focus-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path>
-                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
-                <circle cx="20" cy="10" r="2"></circle>
-              </svg>
+        <div class="focus-list reveal">
+          <article class="focus-row">
+            <div class="focus-row-head">
+              <h3 class="focus-row-title">Evidence-Based Clinical Reasoning</h3>
+              <span class="focus-tag">Core Foundation</span>
             </div>
-            <h3 class="focus-title">Evidence-Based Clinical Reasoning</h3>
-            <p class="focus-desc">
+            <p class="focus-row-desc">
               Strengthening diagnostic clarity across core medicine and allied subjects by anchoring
               clinical decisions to current guidelines and first-principles pathophysiology.
             </p>
-            <span class="focus-tag">Core Foundation</span>
           </article>
 
-          <article class="focus-card reveal">
-            <div class="focus-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-              </svg>
+          <article class="focus-row">
+            <div class="focus-row-head">
+              <h3 class="focus-row-title">Surgical &amp; Perioperative Care</h3>
+              <span class="focus-tag">Operative Interest</span>
             </div>
-            <h3 class="focus-title">Surgical &amp; Perioperative Care</h3>
-            <p class="focus-desc">
+            <p class="focus-row-desc">
               Building strong anatomical recall, structured perioperative assessment, and calm
               teamwork suited for operative and emergency hospital environments.
             </p>
-            <span class="focus-tag">Operative Interest</span>
           </article>
 
-          <article class="focus-card reveal">
-            <div class="focus-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                <path d="M8 7h8"></path>
-                <path d="M8 11h6"></path>
-              </svg>
+          <article class="focus-row">
+            <div class="focus-row-head">
+              <h3 class="focus-row-title">Academic Inquiry &amp; Future Research</h3>
+              <span class="focus-tag">Expanding in Residency</span>
             </div>
-            <h3 class="focus-title">Academic Inquiry &amp; Future Research</h3>
-            <p class="focus-desc">
+            <p class="focus-row-desc">
               Preparing to contribute to clinical case reports, institutional audits, and
               peer-reviewed literature as formal postgraduate training begins.
             </p>
-            <span class="focus-tag">Expanding in Residency</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. CREDENTIALS & MILESTONES ==================== -->
+    <!-- ==================== 04. CREDENTIALS & MILESTONES ==================== -->
     <section class="section" id="credentials">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Registration &amp; Academic Record
+            <span class="section-num">04</span> · Registration &amp; Academic Record
           </span>
           <h2 class="section-heading">Credentials &amp; Milestones</h2>
           <p class="section-lead">
@@ -421,11 +539,12 @@
         <div class="credentials-layout">
           <div class="verified-card reveal">
             <div class="verified-header">
-              <h3 class="verified-title">Verified Credentials</h3>
-              <span class="verified-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+              <div>
+                <span class="credential-label">Verified Dossier</span>
+                <div class="verified-reg-code mono">G-107873</div>
+              </div>
+              <span class="verified-status">
+                <span class="verified-status-dot" aria-hidden="true"></span>
                 Active
               </span>
             </div>
@@ -449,7 +568,7 @@
             <article class="ledger-item">
               <div class="ledger-top">
                 <h3 class="ledger-title">Postgraduate Residency</h3>
-                <span class="status-pill status-pill--active">In Preparation</span>
+                <span class="ledger-status ledger-status--active">In Preparation</span>
               </div>
               <p class="ledger-desc">
                 Targeting M.S. in Obstetrics &amp; Gynecology through INI-CET and NEET PG, alongside
@@ -460,7 +579,7 @@
             <article class="ledger-item">
               <div class="ledger-top">
                 <h3 class="ledger-title">Clinical Certifications &amp; CMEs</h3>
-                <span class="status-pill">Updating</span>
+                <span class="ledger-status">Updating</span>
               </div>
               <p class="ledger-desc">
                 Ongoing BLS/ACLS accreditations, specialty clinical workshops, and continuing medical
@@ -471,7 +590,7 @@
             <article class="ledger-item">
               <div class="ledger-top">
                 <h3 class="ledger-title">Publications &amp; Case Reports</h3>
-                <span class="status-pill">Forthcoming</span>
+                <span class="ledger-status">Forthcoming</span>
               </div>
               <p class="ledger-desc">
                 Peer-reviewed articles, conference posters, and clinical case reports planned as formal
@@ -483,13 +602,12 @@
       </div>
     </section>
 
-    <!-- ==================== 5. CONNECT (3-COLUMN ROW) ==================== -->
+    <!-- ==================== 05. CONNECT (3-COLUMN ROW) ==================== -->
     <section class="section" id="connect">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Correspondence
+            <span class="section-num">05</span> · Correspondence
           </span>
           <h2 class="section-heading">Connect</h2>
         </div>
@@ -511,7 +629,7 @@
           <!-- Card 1: Direct Email -->
           <div class="connect-card">
             <span class="connect-label">Direct Email</span>
-            <a class="connect-value connect-value-link" href="mailto:mahato.rishabhkr60@gmail.com">
+            <a class="connect-value connect-value-link editorial-link" href="mailto:mahato.rishabhkr60@gmail.com">
               mahato.rishabhkr60@gmail.com
             </a>
             <div class="card-action">
@@ -522,6 +640,7 @@
                 </svg>
                 Copy
               </button>
+              <span class="sr-only" id="copy-status" aria-live="polite"></span>
             </div>
           </div>
 
@@ -546,37 +665,19 @@
             </div>
           </div>
 
-          <!-- Card 3: Location + Life Journey Mini-Map Stamp -->
-          <div class="connect-card connect-card--location">
-            <div class="location-card-main">
-              <span class="connect-label">Location</span>
-              <span class="connect-value">Guwahati, Assam, India</span>
-              <div class="card-action">
-                <a class="action-pill" href="https://maps.google.com/?q=Guwahati,+Assam,+India" target="_blank" rel="noopener noreferrer">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  Open Maps
-                </a>
-              </div>
+          <!-- Card 3: Location -->
+          <div class="connect-card">
+            <span class="connect-label">Location</span>
+            <span class="connect-value">Guwahati, Assam, India</span>
+            <div class="card-action">
+              <a class="action-pill" href="https://maps.google.com/?q=Guwahati,+Assam,+India" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Open Maps
+              </a>
             </div>
-
-            <button type="button" class="location-map-trigger" data-open-journey-map aria-label="View Life Journey Map">
-              <svg class="india-mini-svg" viewBox="0 0 400 451" aria-hidden="true">
-                <use href="#india-map-outline" class="india-map-shape"></use>
-                <path class="journey-arc journey-arc--mini" d="M313.7,177.8 Q212,154 111.7,191.0" />
-                <path class="journey-arc journey-arc--mini" d="M111.7,191.0 Q68,196 47.3,231.5" />
-                <path class="journey-arc journey-arc--mini journey-arc--return" d="M47.3,231.5 Q188,248 313.7,177.8" />
-                <circle class="map-stealth-dot" cx="232.8" cy="178.2" r="3.2" />
-                <circle class="map-glow map-glow--kota" cx="111.7" cy="191.0" r="14" />
-                <circle class="map-dot map-dot--kota" cx="111.7" cy="191.0" r="4.5" />
-                <circle class="map-glow map-glow--rajkot" cx="47.3" cy="231.5" r="20" />
-                <circle class="map-dot map-dot--rajkot" cx="47.3" cy="231.5" r="6.5" />
-                <circle class="map-glow map-glow--ghy" cx="313.7" cy="177.8" r="28" />
-                <circle class="map-dot map-dot--ghy" cx="313.7" cy="177.8" r="8.5" />
-              </svg>
-            </button>
           </div>
 
           <!-- Future Academic Profile Templates (Uncomment whenever ready):
@@ -633,111 +734,6 @@
       </svg>
     </button>
   </footer>
-
-  <!-- Interactive Life Journey Map Modal -->
-  <div class="journey-modal" id="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title" hidden>
-    <div class="journey-modal-backdrop" data-close-journey-map></div>
-    <div class="journey-modal-dialog" role="document">
-      <div class="journey-modal-header">
-        <div>
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Academic &amp; Clinical Footprint
-          </span>
-          <h2 class="journey-modal-title" id="journey-modal-title">Life Journey Map</h2>
-        </div>
-        <button type="button" class="icon-btn journey-modal-close" id="journey-modal-close" data-close-journey-map aria-label="Close journey map">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="journey-modal-body">
-        <div class="journey-map-stage">
-          <svg class="india-modal-svg" viewBox="0 0 400 451" role="img" aria-label="Life Journey Map of India showing route from Guwahati to Kota, Rajkot, and back to Guwahati">
-            <defs>
-              <radialGradient id="ghy-heat" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.48" />
-                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="rajkot-heat" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="kota-heat" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <use href="#india-map-outline" class="india-map-shape"></use>
-            <path class="journey-arc journey-arc--modal journey-arc--1" data-leg="1" pathLength="100" d="M313.7,177.8 Q212,154 111.7,191.0" />
-            <path class="journey-arc journey-arc--modal journey-arc--2" data-leg="2" pathLength="100" d="M111.7,191.0 Q68,196 47.3,231.5" />
-            <path class="journey-arc journey-arc--modal journey-arc--3" data-leg="3" d="M47.3,231.5 Q188,248 313.7,177.8" />
-            <g class="map-stealth map-stealth--home" transform="translate(232.8 178.2)" aria-hidden="true">
-              <circle class="map-stealth-halo" cx="0" cy="0" r="10" />
-              <path class="map-stealth-house" d="M0,-5 L5,-0.5 L3.6,-0.5 L3.6,4.5 L-3.6,4.5 L-3.6,-0.5 L-5,-0.5 Z" />
-            </g>
-            <g class="map-stealth map-stealth--pin map-stealth--pin-1" transform="translate(285.6 172.9)" aria-hidden="true">
-              <polygon class="map-stealth-diamond" points="0,-3.25 3.25,0 0,3.25 -3.25,0" />
-            </g>
-            <g class="map-stealth map-stealth--pin map-stealth--pin-2" transform="translate(332.0 183.4)" aria-hidden="true">
-              <polygon class="map-stealth-diamond" points="0,-3.25 3.25,0 0,3.25 -3.25,0" />
-            </g>
-            <g class="map-pin-group" data-pin="kota">
-              <circle cx="111.7" cy="191.0" r="22" fill="url(#kota-heat)" />
-              <circle class="map-dot map-dot--kota" cx="111.7" cy="191.0" r="4.5" />
-              <text class="map-city-label" x="111.7" y="210" text-anchor="middle">Kota</text>
-            </g>
-            <g class="map-pin-group" data-pin="rajkot">
-              <circle cx="47.3" cy="231.5" r="32" fill="url(#rajkot-heat)" />
-              <circle class="map-dot map-dot--rajkot" cx="47.3" cy="231.5" r="6" />
-              <text class="map-city-label" x="48" y="253" text-anchor="middle">Rajkot</text>
-            </g>
-            <g class="map-pin-group" data-pin="ghy">
-              <circle cx="313.7" cy="177.8" r="44" fill="url(#ghy-heat)" />
-              <circle class="map-pin-pulse" cx="313.7" cy="177.8" r="9.5" />
-              <circle class="map-pin-ring" cx="313.7" cy="177.8" r="9.5" />
-              <circle class="map-dot map-dot--ghy" cx="313.7" cy="177.8" r="7.5" />
-              <text class="map-city-label map-city-label--primary" x="313.7" y="160" text-anchor="middle">Guwahati</text>
-            </g>
-          </svg>
-        </div>
-
-        <ol class="journey-legend">
-          <li class="journey-stop" data-stop="1">
-            <span class="journey-stop-num">1</span>
-            <div>
-              <div class="journey-stop-city">Guwahati, Assam</div>
-              <div class="journey-stop-meta">Born &amp; raised (Schooling, K.V. Maligaon)</div>
-            </div>
-          </li>
-          <li class="journey-stop" data-stop="2">
-            <span class="journey-stop-num">2</span>
-            <div>
-              <div class="journey-stop-city">Kota, Rajasthan</div>
-              <div class="journey-stop-meta">NEET Preparation (1 yr)</div>
-            </div>
-          </li>
-          <li class="journey-stop" data-stop="3">
-            <span class="journey-stop-num">3</span>
-            <div>
-              <div class="journey-stop-city">Rajkot, Gujarat</div>
-              <div class="journey-stop-meta">MBBS &amp; CRMI (PDUGMC)</div>
-            </div>
-          </li>
-          <li class="journey-stop journey-stop--current" data-stop="4">
-            <span class="journey-stop-num">4</span>
-            <div>
-              <div class="journey-stop-city">Guwahati, Assam</div>
-              <div class="journey-stop-meta">Present (PG Entrance Prep)</div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </div>
 
   <!-- Modular Scripts (defer works cleanly on both file:// and GitHub Pages) -->
   <script defer src="./js/theme.js"></script>
