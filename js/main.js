@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 /* Application entry point — initializes modular site scripts cleanly */
 document.addEventListener('DOMContentLoaded', function () {
   if (window.RKM) {

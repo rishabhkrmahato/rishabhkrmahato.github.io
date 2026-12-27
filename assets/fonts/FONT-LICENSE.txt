@@ -1,0 +1,16 @@
+FONT LICENSE — Personal Handwriting Font (rishabhkrm.woff2 / rishabhkrm.ttf)
+
+Copyright (c) 2026 Rishabh Kumar Mahato (@rishabhkrm)
+All Rights Reserved.
+
+The personal handwriting font files `rishabhkrm.woff2` and `rishabhkrm.ttf` in
+this directory are the personal signature assets of Rishabh Kumar Mahato.
+
+No redistribution, modification, derivative creation, or commercial or
+non-commercial reuse is permitted without prior written permission from the
+copyright holder.
+
+Sibling third-party webfonts in this directory (`jetbrains-mono-latin.woff2`,
+`newsreader-latin.woff2`, `newsreader-latin-italic.woff2`,
+`plus-jakarta-sans-latin.woff2`) remain under their own original SIL Open Font
+License terms.

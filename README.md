@@ -17,7 +17,7 @@ and deployed to <kbd>GitHub Pages</kbd> via <kbd>GitHub Actions</kbd> (<kbd>Node
 
 <!-- TREE:START -->
 <details>
-<summary><strong>Repository Tree</strong> · 31 tracked files (auto-updated on commit)</summary>
+<summary><strong>Repository Tree</strong> · 32 tracked files (auto-updated on commit)</summary>
 
 ```text
 rishabhkrmahato.github.io/
@@ -40,6 +40,7 @@ rishabhkrmahato.github.io/
 ├── assets/
 │   ├── docs/  (placeholder)
 │   ├── fonts/
+│   │   ├── FONT-LICENSE.txt
 │   │   ├── jetbrains-mono-latin.woff2
 │   │   ├── newsreader-latin-italic.woff2
 │   │   ├── newsreader-latin.woff2
@@ -136,3 +137,9 @@ rishabhkrmahato.github.io/
 
 - [ ] **`js/upi.js`:**<br>
   Update `UPI_ID`, `PAYEE_NAME`, or `DEFAULT_NOTE` if your payment handle changes.
+
+---
+
+## License
+
+Source code, personal media, and `assets/fonts/rishabhkrm.woff2` are **All Rights Reserved** (public for reference only — see [`assets/fonts/FONT-LICENSE.txt`](./assets/fonts/FONT-LICENSE.txt)). Sibling third-party webfonts in `assets/fonts/` remain under their own original licenses.

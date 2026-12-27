@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 /* UPI payment card interactions, QR rendering & high-res PNG card export */
 document.addEventListener('DOMContentLoaded', function () {
   var UPI_ID = 'dr.rishabhkrm@axisbank';

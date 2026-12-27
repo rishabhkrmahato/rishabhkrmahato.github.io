@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 /* Runs synchronously in <head> before paint to prevent theme flash (FOUC). */
 (function () {
   var STORAGE_KEY = 'rkm-theme';

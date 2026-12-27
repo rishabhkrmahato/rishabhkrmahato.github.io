@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 /* Copy-to-clipboard, graceful portrait detection, reveal animations & Atlas Plate */
 window.RKM = window.RKM || {};
 

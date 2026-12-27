@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';

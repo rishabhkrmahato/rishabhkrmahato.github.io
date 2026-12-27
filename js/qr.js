@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 /* Self-hosted ISO/IEC 18004 QR encoder (Byte Mode, EC Level H, Versions 1-14)
    and modern clinical canvas renderer with centered RKM emblem. */
 window.RKM = window.RKM || {};

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved
+// https://github.com/rishabhkrmahato/rishabhkrmahato.github.io
 /* Light / Dark theme toggle controller, OS match & dynamic mobile theme-color sync */
 window.RKM = window.RKM || {};
 
