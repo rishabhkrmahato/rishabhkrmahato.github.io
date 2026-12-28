@@ -43,8 +43,8 @@ async function buildSquarePreview() {
       <!-- Understated bottom-right signature pill -->
       <rect x="596" y="720" width="164" height="40" rx="20"
             fill="#0A1424" fill-opacity="0.78"
-            stroke="#34D399" stroke-opacity="0.52" stroke-width="1.5"/>
-      <circle cx="620" cy="740" r="4" fill="#34D399"/>
+            stroke="#D4A853" stroke-opacity="0.52" stroke-width="1.5"/>
+      <circle cx="620" cy="740" r="4" fill="#D4A853"/>
       <text x="688" y="746" text-anchor="middle" fill="#F1F5F9"
             font-family="DejaVu Sans, Liberation Sans, sans-serif"
             font-size="16" font-weight="700" letter-spacing="1.6">RKM · MBBS</text>
@@ -61,7 +61,7 @@ async function buildSquarePreview() {
       </defs>
       <rect width="${S}" height="${S}" fill="url(#fbg)"/>
       <circle cx="400" cy="400" r="145" fill="#FFFFFF" fill-opacity="0.03"
-              stroke="#34D399" stroke-opacity="0.4" stroke-width="2"/>
+              stroke="#D4A853" stroke-opacity="0.4" stroke-width="2"/>
       <text x="400" y="422" text-anchor="middle" fill="#F8FAFC"
             font-family="DejaVu Serif, Georgia, serif" font-size="88" font-weight="700" letter-spacing="4">RKM</text>
     </svg>
@@ -105,12 +105,12 @@ async function buildWideBanner() {
           <stop offset="100%" stop-color="#060B14"/>
         </linearGradient>
         <radialGradient id="glow" cx="80%" cy="20%" r="55%">
-          <stop offset="0%" stop-color="#10B981" stop-opacity="0.2"/>
-          <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#D4A853" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#D4A853" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#34D399"/>
-          <stop offset="100%" stop-color="#34D399" stop-opacity="0.2"/>
+          <stop offset="0%" stop-color="#D4A853"/>
+          <stop offset="100%" stop-color="#D4A853" stop-opacity="0.2"/>
         </linearGradient>
       </defs>
 
@@ -120,8 +120,8 @@ async function buildWideBanner() {
             fill="none" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1.5"/>
 
       <!-- Minimal Left Editorial Column -->
-      <circle cx="88" cy="186" r="5" fill="#34D399"/>
-      <text x="106" y="192" fill="#34D399"
+      <circle cx="88" cy="186" r="5" fill="#D4A853"/>
+      <text x="106" y="192" fill="#D4A853"
             font-family="DejaVu Sans, Liberation Sans, sans-serif"
             font-size="16" font-weight="700" letter-spacing="3">MBBS</text>
 
@@ -140,7 +140,7 @@ async function buildWideBanner() {
 
       <!-- Portrait Frame Border -->
       <rect x="${PX - 2}" y="${PY - 2}" width="${PW + 4}" height="${PH + 4}" rx="${PR + 2}"
-            fill="#0E1726" stroke="#34D399" stroke-opacity="0.34" stroke-width="2"/>
+            fill="#0E1726" stroke="#D4A853" stroke-opacity="0.34" stroke-width="2"/>
     </svg>
   `);
 

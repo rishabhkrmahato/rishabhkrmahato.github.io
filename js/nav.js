@@ -150,10 +150,12 @@ window.RKM.initNav = function () {
   window.addEventListener('scroll', handleBottomScrollSpy, { passive: true });
   handleBottomScrollSpy();
 
-  /* 4. Mobile Back-to-Top floating button (auto-fades after 2.2s scroll idle) */
+  /* 4. Mobile Back-to-Top floating button (upward-scroll reveal, 1.2s idle fade) */
   var backToTopBtn = document.getElementById('back-to-top');
   if (backToTopBtn) {
     var backToTopTimer = 0;
+    var lastScrollY = Math.max(0, window.scrollY);
+    var upDelta = 0;
 
     function showBackToTop() {
       backToTopBtn.classList.add('is-visible');
@@ -164,6 +166,7 @@ window.RKM.initNav = function () {
     function hideBackToTop() {
       clearTimeout(backToTopTimer);
       backToTopTimer = 0;
+      upDelta = 0;
       backToTopBtn.classList.remove('is-visible');
       backToTopBtn.setAttribute('aria-hidden', 'true');
       backToTopBtn.setAttribute('tabindex', '-1');
@@ -171,19 +174,31 @@ window.RKM.initNav = function () {
 
     function scheduleBackToTopHide() {
       clearTimeout(backToTopTimer);
-      backToTopTimer = setTimeout(hideBackToTop, 2200);
+      backToTopTimer = setTimeout(hideBackToTop, 1200);
     }
 
     function handleBackToTopScroll() {
-      if (window.scrollY > 300) {
-        showBackToTop();
-        scheduleBackToTopHide();
-      } else {
+      var y = Math.max(0, window.scrollY);
+      var delta = y - lastScrollY;
+      lastScrollY = y;
+
+      if (y <= 300) {
         hideBackToTop();
+        return;
+      }
+
+      if (delta > 0) {
+        hideBackToTop();
+      } else if (delta < 0) {
+        upDelta += -delta;
+        if (upDelta >= 10 || backToTopBtn.classList.contains('is-visible')) {
+          showBackToTop();
+          scheduleBackToTopHide();
+        }
       }
     }
 
-    handleBackToTopScroll();
+    hideBackToTop();
     window.addEventListener('scroll', handleBackToTopScroll, { passive: true });
     backToTopBtn.addEventListener('mouseenter', function () {
       clearTimeout(backToTopTimer);
@@ -192,12 +207,12 @@ window.RKM.initNav = function () {
       clearTimeout(backToTopTimer);
     });
     backToTopBtn.addEventListener('mouseleave', function () {
-      if (window.scrollY > 300) {
+      if (window.scrollY > 300 && backToTopBtn.classList.contains('is-visible')) {
         scheduleBackToTopHide();
       }
     });
     backToTopBtn.addEventListener('focusout', function () {
-      if (window.scrollY > 300) {
+      if (window.scrollY > 300 && backToTopBtn.classList.contains('is-visible')) {
         scheduleBackToTopHide();
       }
     });

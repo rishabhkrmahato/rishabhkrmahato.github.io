@@ -50,12 +50,13 @@
     <div class="notfound-card">
       <span class="notfound-code">04 · Error 404</span>
       <h1 class="notfound-title">Page Not Found</h1>
+      <p class="notfound-path mono" id="notfound-path" hidden></p>
       <p class="notfound-desc">
-        This page has been discharged, or may have been moved. Return to the main profile below.
+        This route wasn't found on the medical profile or hosted tools here. Return to the portfolio or open the main link hub.
       </p>
       <div class="notfound-actions">
-        <a href="/" class="btn btn-primary">Return to Home</a>
-        <a href="/#connect" class="btn btn-secondary">Contact Details</a>
+        <a href="/" class="btn btn-primary">Return to Portfolio</a>
+        <a href="https://drrkm.pages.dev" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Main Link Hub &#8599;</a>
       </div>
     </div>
   </main>
@@ -66,7 +67,11 @@
         <p class="footer-copy">
           &copy; <span id="current-year">2026</span> <strong>Dr. Rishabh Kumar Mahato</strong>
         </p>
-        <a class="footer-link" href="/">Return to main site</a>
+        <span class="notfound-footer-links">
+          <a class="footer-link" href="/#connect">Contact</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a class="footer-link" href="/">Return to main site</a>
+        </span>
       </div>
     </div>
   </footer>

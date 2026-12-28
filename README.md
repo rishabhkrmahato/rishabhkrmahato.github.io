@@ -87,16 +87,16 @@ rishabhkrmahato.github.io/
 
   Tag any commit (`v1.5.4`, `v1.6`, etc.) and push tags to update the live version badge automatically.
 
-- **Theme auto-match & colors:** Light/dark theme auto-matches the visitor's OS/browser `prefers-color-scheme` on first visit until toggled manually (`rkm-theme`); edit colors or tokens in `css/tokens.css` only.
+- **Theme auto-match, palette & transitions:** Light/dark theme auto-matches the visitor's OS/browser `prefers-color-scheme` on first visit until toggled manually (`rkm-theme`) with a hardened radial View Transition theme switch; edit colors or tokens in `css/tokens.css` only (unified single-accent **Brass** via `--accent` and `color-mix()`, with green reserved for the 6px `Active` dot).
 
-- **Edit wording, timeline, or credentials:** Edit `index.html` only.
+- **Edit wording, timeline, or credentials:** Edit `index.html` only (including the hero's deferred-load `#college-card` PDUGMC Google Maps institution card).
 
 - **Add new features later:**<br>
   Add a matching CSS file in `css/`, JS module in `js/`, data file in `data/`, or standalone page in `pages/` without bloating `index.html`.
 
 - **Local preview:**<br>
   Double-click `index.html` or `upi.html` directly in Chrome or Edge — all scripts (including the self-hosted `js/qr.js` renderer) use standard `defer` tags so both pages work completely offline (`file://`) and live on GitHub Pages without a build step<br>
-  *(`404.html` uses root-relative `/...` paths for live GitHub Pages)*.
+  *(dual-exit `404.html` displays missing paths and links back to `/` or `drrkm.pages.dev`, using root-relative `/...` paths for live GitHub Pages)*.
 
 - **Edit UPI details or styling:**<br>
   Update `UPI_ID`, `PAYEE_NAME`, or `DEFAULT_NOTE` in `js/upi.js` and page styles in `css/upi.css` *(supports `?am=&tn=` URL parameters, e.g., `/upi?am=500&tn=Note`)*.

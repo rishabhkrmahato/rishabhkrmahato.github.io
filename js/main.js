@@ -11,4 +11,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+  var notFoundPathEl = document.getElementById('notfound-path');
+  if (notFoundPathEl) {
+    var reqPath = window.location.pathname || '';
+    if (reqPath && reqPath !== '/' && reqPath !== '/404' && reqPath !== '/404.html') {
+      notFoundPathEl.textContent = reqPath;
+      notFoundPathEl.hidden = false;
+    }
+  }
 });

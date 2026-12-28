@@ -308,6 +308,7 @@ window.RKM.initInteractions = function () {
 
     function applyTilt() {
       rafId = 0;
+      if (document.documentElement.classList.contains('vt-running')) return;
       var rect = plate.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
@@ -339,6 +340,7 @@ window.RKM.initInteractions = function () {
     }
 
     plate.addEventListener('pointermove', function (e) {
+      if (document.documentElement.classList.contains('vt-running')) return;
       lastX = e.clientX;
       lastY = e.clientY;
       if (!rafId) {
@@ -351,4 +353,251 @@ window.RKM.initInteractions = function () {
   }
 
   initPortraitParallax();
+
+  /* 6. Lazy-loaded PDUGMC Institution Card */
+  function initCollegeCard() {
+    var trigger = document.getElementById('college-card-trigger');
+    var card = document.getElementById('college-card');
+    var backdrop = document.getElementById('college-backdrop');
+    var closeBtn = document.getElementById('college-card-close');
+    var iframe = card ? card.querySelector('.college-map-iframe') : null;
+    if (!trigger || !card) return;
+
+    var isOpen = false;
+    var isPinned = false;
+    var iframeLoaded = false;
+    var openTimer = 0;
+    var closeTimer = 0;
+    var hideTimer = 0;
+
+    function isDesktopHoverMode() {
+      return Boolean(
+        window.matchMedia &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        window.innerWidth > 640
+      );
+    }
+
+    function prefersReducedMotion() {
+      return Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    }
+
+    function ensureIframeLoaded() {
+      if (!iframeLoaded && iframe && iframe.dataset && iframe.dataset.src) {
+        iframe.src = iframe.dataset.src;
+        iframeLoaded = true;
+      }
+    }
+
+    function positionCard() {
+      if (!isDesktopHoverMode()) {
+        card.style.left = '';
+        card.style.top = '';
+        return;
+      }
+      var tr = trigger.getBoundingClientRect();
+      var margin = 12;
+      var gap = 8;
+      var cw = card.offsetWidth || Math.min(360, window.innerWidth - margin * 2);
+      var ch = card.offsetHeight || 300;
+      var left = Math.min(
+        Math.max(margin, tr.left),
+        Math.max(margin, window.innerWidth - cw - margin)
+      );
+      var top = tr.bottom + gap;
+      if (top + ch > window.innerHeight - margin && tr.top - gap - ch >= margin) {
+        top = tr.top - ch - gap;
+      } else if (top + ch > window.innerHeight - margin && tr.top > window.innerHeight - tr.bottom) {
+        top = tr.top - ch - gap;
+      }
+      top = Math.min(Math.max(margin, top), Math.max(margin, window.innerHeight - ch - margin));
+      card.style.left = Math.round(left) + 'px';
+      card.style.top = Math.round(top) + 'px';
+    }
+
+    function openCard(pin) {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      clearTimeout(hideTimer);
+
+      var desktop = isDesktopHoverMode();
+      isPinned = desktop ? Boolean(pin) : true;
+      trigger.setAttribute('aria-expanded', 'true');
+
+      if (!desktop) {
+        card.setAttribute('aria-modal', 'true');
+        card.style.left = '';
+        card.style.top = '';
+        if (backdrop) backdrop.hidden = false;
+      } else {
+        card.removeAttribute('aria-modal');
+        if (backdrop) {
+          backdrop.classList.remove('is-open');
+          backdrop.hidden = true;
+        }
+      }
+
+      card.hidden = false;
+      if (desktop) positionCard();
+
+      if (!isOpen) {
+        isOpen = true;
+        void card.offsetWidth;
+        card.classList.add('is-open');
+        if (!desktop && backdrop) backdrop.classList.add('is-open');
+      }
+
+      if (!iframeLoaded) {
+        window.requestAnimationFrame(function () {
+          if (isOpen) ensureIframeLoaded();
+        });
+      }
+    }
+
+    function closeCard(restoreFocus) {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      clearTimeout(hideTimer);
+      if (!isOpen && card.hidden) return;
+
+      isOpen = false;
+      isPinned = false;
+      trigger.setAttribute('aria-expanded', 'false');
+      card.removeAttribute('aria-modal');
+      card.classList.remove('is-open');
+      if (backdrop) backdrop.classList.remove('is-open');
+
+      if (prefersReducedMotion()) {
+        card.hidden = true;
+        if (backdrop) backdrop.hidden = true;
+      } else {
+        hideTimer = setTimeout(function () {
+          if (!isOpen) {
+            card.hidden = true;
+            if (backdrop) backdrop.hidden = true;
+          }
+        }, 190);
+      }
+
+      if (restoreFocus) trigger.focus();
+    }
+
+    trigger.addEventListener('click', function () {
+      if (isOpen && isPinned) {
+        closeCard(false);
+      } else if (isOpen && isDesktopHoverMode()) {
+        clearTimeout(closeTimer);
+        isPinned = true;
+      } else {
+        openCard(true);
+      }
+    });
+
+    trigger.addEventListener('mouseenter', function () {
+      if (!isDesktopHoverMode()) return;
+      clearTimeout(closeTimer);
+      if (isOpen) return;
+      clearTimeout(openTimer);
+      openTimer = setTimeout(function () {
+        openCard(false);
+      }, 160);
+    });
+
+    trigger.addEventListener('mouseleave', function () {
+      if (!isDesktopHoverMode()) return;
+      clearTimeout(openTimer);
+      if (!isOpen || isPinned) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        if (!isPinned) closeCard(false);
+      }, 220);
+    });
+
+    card.addEventListener('mouseenter', function () {
+      if (!isDesktopHoverMode()) return;
+      clearTimeout(closeTimer);
+    });
+
+    card.addEventListener('mouseleave', function () {
+      if (!isDesktopHoverMode()) return;
+      if (!isOpen || isPinned) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        if (!isPinned) closeCard(false);
+      }, 220);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        closeCard(true);
+      });
+    }
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        closeCard(false);
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (isOpen && !card.contains(e.target) && !trigger.contains(e.target)) {
+        closeCard(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (isOpen && e.key === 'Escape') {
+        e.preventDefault();
+        closeCard(true);
+      }
+    });
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!isOpen) return;
+        if (!isPinned) {
+          closeCard(false);
+        } else if (isDesktopHoverMode()) {
+          var tr = trigger.getBoundingClientRect();
+          var header = document.getElementById('site-header');
+          var minTop = header ? header.offsetHeight : 74;
+          if (tr.bottom < minTop || tr.top > window.innerHeight) {
+            closeCard(false);
+          } else {
+            positionCard();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'resize',
+      function () {
+        if (!isOpen) return;
+        if (isDesktopHoverMode()) {
+          if (backdrop) {
+            backdrop.classList.remove('is-open');
+            backdrop.hidden = true;
+          }
+          card.removeAttribute('aria-modal');
+          positionCard();
+        } else {
+          card.style.left = '';
+          card.style.top = '';
+          card.setAttribute('aria-modal', 'true');
+          if (backdrop) {
+            backdrop.hidden = false;
+            backdrop.classList.add('is-open');
+          }
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  initCollegeCard();
 };

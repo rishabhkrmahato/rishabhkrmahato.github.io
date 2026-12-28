@@ -395,7 +395,7 @@ window.RKM.QR = (function () {
     var cfg = opts || {};
     var pxSize = cfg.size || 640;
     var navy = cfg.darkColor || '#122036';
-    var emerald = cfg.accentColor || '#0B6B63';
+    var accent = cfg.accentColor || '#87611C';
     var bg = cfg.lightColor || '#FFFFFF';
     var badgeText = cfg.badge !== undefined ? cfg.badge : 'RKM';
     var quiet = 4;
@@ -446,7 +446,7 @@ window.RKM.QR = (function () {
       }
     }
 
-    /* 2. Softly rounded navy + emerald finder eyes (scan-safe 1.05x radius) */
+    /* 2. Softly rounded navy + accent finder eyes (scan-safe 1.05x radius) */
     var eyes = [[0, 0], [0, n - 7], [n - 7, 0]];
     for (var e = 0; e < eyes.length; e++) {
       var fx = (eyes[e][1] + quiet) * cell;
@@ -460,7 +460,7 @@ window.RKM.QR = (function () {
       roundedRectPath(ctx, fx + cell, fy + cell, 5 * cell, 5 * cell, cell * 0.72);
       ctx.fill();
 
-      ctx.fillStyle = emerald;
+      ctx.fillStyle = accent;
       roundedRectPath(ctx, fx + 2 * cell, fy + 2 * cell, 3 * cell, 3 * cell, cell * 0.5);
       ctx.fill();
     }
@@ -471,7 +471,7 @@ window.RKM.QR = (function () {
       roundedRectPath(ctx, bx0, by0, bw, bh, bh * 0.36);
       ctx.fill();
 
-      ctx.strokeStyle = emerald;
+      ctx.strokeStyle = accent;
       ctx.lineWidth = Math.max(1.5, pxSize * 0.0042);
       ctx.stroke();
 

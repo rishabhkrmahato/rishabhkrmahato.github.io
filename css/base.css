@@ -200,6 +200,34 @@ input,
   transition-delay: 165ms;
 }
 
+/* View Transition — Hardened Radial Wave Theme Switch */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.vt-running *,
+html.vt-running *::before,
+html.vt-running *::after {
+  transition: none !important;
+}
+
+html.vt-running .map-pin-pulse,
+html.vt-running .atlas-arc,
+html.vt-running .verified-status-dot {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -250,7 +278,9 @@ input,
   .customize-wrap,
   .upi-actions,
   .upi-toast,
-  .back-to-top {
+  .back-to-top,
+  .college-backdrop,
+  .college-card {
     display: none !important;
   }
 
