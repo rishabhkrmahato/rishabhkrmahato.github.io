@@ -56,12 +56,22 @@ window.RKM.initInteractions = function () {
         input.value = email;
         input.setAttribute('readonly', '');
         input.style.position = 'fixed';
+        input.style.top = '0';
+        input.style.left = '0';
+        input.style.fontSize = '16px';
         input.style.opacity = '0';
         document.body.appendChild(input);
-        input.select();
         try {
-          document.execCommand('copy');
-          markCopied();
+          input.focus({ preventScroll: true });
+        } catch (err) {
+          input.focus();
+        }
+        input.select();
+        input.setSelectionRange(0, input.value.length);
+        try {
+          if (document.execCommand('copy') === true) {
+            markCopied();
+          }
         } catch (err) {
           /* Ignore if clipboard blocked */
         }
@@ -189,7 +199,7 @@ window.RKM.initInteractions = function () {
       });
     });
 
-    document.addEventListener('click', function (e) {
+    document.addEventListener('pointerdown', function (e) {
       if (lockedStop && !atlasGrid.contains(e.target)) {
         clearLock();
       }
@@ -385,6 +395,7 @@ window.RKM.initInteractions = function () {
     }
 
     function ensureIframeLoaded() {
+      if (navigator.onLine === false) return;
       if (!iframeLoaded && iframe && iframe.dataset && iframe.dataset.src) {
         iframe.src = iframe.dataset.src;
         iframeLoaded = true;
@@ -423,8 +434,10 @@ window.RKM.initInteractions = function () {
       clearTimeout(hideTimer);
 
       var desktop = isDesktopHoverMode();
+      var wasOpen = isOpen;
       isPinned = desktop ? Boolean(pin) : true;
       trigger.setAttribute('aria-expanded', 'true');
+      card.classList.toggle('is-modal', !desktop);
 
       if (!desktop) {
         card.setAttribute('aria-modal', 'true');
@@ -447,6 +460,14 @@ window.RKM.initInteractions = function () {
         void card.offsetWidth;
         card.classList.add('is-open');
         if (!desktop && backdrop) backdrop.classList.add('is-open');
+      }
+
+      if (!wasOpen && pin && closeBtn) {
+        try {
+          closeBtn.focus({ preventScroll: true });
+        } catch (err) {
+          closeBtn.focus();
+        }
       }
 
       if (!iframeLoaded) {
@@ -541,7 +562,7 @@ window.RKM.initInteractions = function () {
       });
     }
 
-    document.addEventListener('click', function (e) {
+    document.addEventListener('pointerdown', function (e) {
       if (isOpen && !card.contains(e.target) && !trigger.contains(e.target)) {
         closeCard(false);
       }
@@ -578,7 +599,9 @@ window.RKM.initInteractions = function () {
       'resize',
       function () {
         if (!isOpen) return;
-        if (isDesktopHoverMode()) {
+        var desktop = isDesktopHoverMode();
+        card.classList.toggle('is-modal', !desktop);
+        if (desktop) {
           if (backdrop) {
             backdrop.classList.remove('is-open');
             backdrop.hidden = true;

@@ -57,14 +57,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  /* 2. Device Detection (hide dead upi:// button on Desktop) */
-  var isMobile =
-    /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-    (navigator.maxTouchPoints > 2 && /MacIntel/.test(navigator.platform)) ||
-    Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-  if (!isMobile) {
+  /* 2. Device Detection (show upi:// intent button on Android only) */
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  if (!isAndroid) {
     document.body.classList.add('is-desktop');
-    subtitleEl.textContent = 'Scan QR with any UPI app on your phone';
+    subtitleEl.textContent = 'Scan QR or copy UPI ID to pay';
   } else {
     subtitleEl.textContent = 'Scan QR or tap below to pay via UPI';
   }
@@ -103,12 +100,24 @@ document.addEventListener('DOMContentLoaded', function () {
       ta.value = UPI_ID;
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.fontSize = '16px';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
-      ta.select();
       try {
-        document.execCommand('copy');
-        onSuccess();
+        ta.focus({ preventScroll: true });
+      } catch (err) {
+        ta.focus();
+      }
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      try {
+        if (document.execCommand('copy') === true) {
+          onSuccess();
+        } else {
+          showToast('UPI ID: ' + UPI_ID);
+        }
       } catch (e) {
         showToast('UPI ID: ' + UPI_ID);
       }
@@ -122,6 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 5. Optional Amount / Note Drawer */
   customToggleBtn.addEventListener('click', function () {
     var open = customDrawer.classList.toggle('is-open');
+    customDrawer.inert = !open;
     customToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     customToggleLabel.textContent = open ? 'Hide amount / note' : 'Add amount or note (optional)';
     if (open) {
@@ -493,6 +503,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var blob = await new Promise(function (resolve) {
         canvas.toBlob(resolve, 'image/png');
       });
+      if (!blob) {
+        throw new Error('Canvas toBlob returned null');
+      }
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -500,16 +513,25 @@ document.addEventListener('DOMContentLoaded', function () {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1500);
 
       showToast('QR card saved as PNG');
     } catch (err) {
       /* Fallback: export the raw QR canvas directly */
-      var dataUrl = qrCanvas.toDataURL('image/png');
-      var fallbackLink = document.createElement('a');
-      fallbackLink.href = dataUrl;
-      fallbackLink.download = 'Dr-Rishabh-UPI-QR.png';
-      fallbackLink.click();
+      try {
+        var dataUrl = qrCanvas.toDataURL('image/png');
+        var fallbackLink = document.createElement('a');
+        fallbackLink.href = dataUrl;
+        fallbackLink.download = 'Dr-Rishabh-UPI-QR.png';
+        document.body.appendChild(fallbackLink);
+        fallbackLink.click();
+        document.body.removeChild(fallbackLink);
+        showToast('QR image saved as PNG');
+      } catch (fallbackErr) {
+        showToast('Unable to save QR image');
+      }
     }
   }
 

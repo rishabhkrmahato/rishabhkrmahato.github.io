@@ -6,6 +6,7 @@
 
 .upi-main {
   min-height: calc(100vh - var(--header-height) - 96px);
+  min-height: calc(100dvh - var(--header-height) - 96px);
   display: grid;
   place-items: center;
   padding-block: clamp(1.25rem, 3vw, 2rem);
@@ -232,7 +233,7 @@
 .field-prefix {
   position: absolute;
   left: 0.75rem;
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-muted);
   pointer-events: none;
@@ -247,12 +248,12 @@
   background: var(--bg-page);
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 1rem;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .upi-field--amount {
-  padding-left: 1.65rem;
+  padding-left: 1.75rem;
 }
 
 .upi-field::placeholder {
@@ -377,15 +378,6 @@ body.is-desktop .btn-copy:hover {
   color: var(--text-secondary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bhim-tip-note,
-  .upi-id-btn,
-  .upi-app-tag--tip,
-  .back-link {
-    transition: none;
-  }
-}
-
 /* Subtle Toast Notification */
 .upi-toast {
   position: fixed;
@@ -449,5 +441,17 @@ body.is-desktop .btn-copy:hover {
 
   .back-link-text {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customize-drawer,
+  .customize-toggle svg line:first-child,
+  .upi-toast,
+  .bhim-tip-note,
+  .upi-id-btn,
+  .upi-app-tag--tip,
+  .back-link {
+    transition: none;
   }
 }

@@ -68,7 +68,7 @@ window.RKM.initNav = function () {
       }
     });
 
-    document.addEventListener('click', function (e) {
+    document.addEventListener('pointerdown', function (e) {
       if (
         mobileNav.classList.contains('is-open') &&
         !mobileNav.contains(e.target) &&
@@ -178,7 +178,8 @@ window.RKM.initNav = function () {
     }
 
     function handleBackToTopScroll() {
-      var y = Math.max(0, window.scrollY);
+      var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var y = Math.min(maxScroll, Math.max(0, window.scrollY));
       var delta = y - lastScrollY;
       lastScrollY = y;
 

@@ -210,6 +210,13 @@ window.RKM = window.RKM || {};
       applyTheme(synced, false);
     });
 
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      vtToken += 1;
+      root.classList.remove('vt-running');
+      applyTheme(getStoredTheme() || getSystemTheme(), false);
+    });
+
     if (toggleBtn) {
       toggleBtn.addEventListener('click', toggleThemeWithTransition);
     }

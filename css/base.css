@@ -27,6 +27,7 @@ body {
   background-color: var(--bg-page);
   transition: background-color var(--transition-base), color var(--transition-base);
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
