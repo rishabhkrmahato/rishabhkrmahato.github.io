@@ -1,6 +1,7 @@
 {
   "name": "Dr. Rishabh Kumar Mahato · MBBS",
   "short_name": "Dr. RKM",
+  "id": "/",
   "description": "Medical profile of Dr. Rishabh Kumar Mahato (MBBS · GMC Reg. G-107873).",
   "start_url": "./",
   "scope": "./",
