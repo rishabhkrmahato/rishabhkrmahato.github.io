@@ -13,7 +13,7 @@ and deployed to <kbd>GitHub Pages</kbd> via <kbd>GitHub Actions</kbd> (<kbd>Node
 
 ---
 
-## Repository Skeleton [![Version](https://img.shields.io/github/v/tag/rishabhkrmahato/rishabhkrmahato.github.io?label=&color=0F766E&style=flat-square)](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io/tags)
+## Repository Skeleton [![Version](https://img.shields.io/github/v/tag/rishabhkrmahato/rishabhkrmahato.github.io?label=&color=8C6314&style=flat-square)](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io/tags)
 
 <!-- TREE:START -->
 <details>

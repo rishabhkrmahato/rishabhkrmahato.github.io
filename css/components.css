@@ -594,8 +594,8 @@
 }
 
 [data-theme="dark"] .india-map-shape {
-  fill: #121821;
-  stroke: rgba(239, 236, 228, 0.28);
+  fill: #141418;
+  stroke: rgba(255, 255, 255, 0.26);
 }
 
 .atlas-arc {
@@ -1341,7 +1341,7 @@
   position: fixed;
   inset: 0;
   z-index: 210;
-  background: rgba(6, 8, 11, 0.56);
+  background: rgba(7, 7, 8, 0.58);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;

@@ -29,7 +29,7 @@ window.RKM = window.RKM || {};
 
     function syncMetaAndButton(theme) {
       if (metaTheme) {
-        metaTheme.setAttribute('content', theme === 'dark' ? '#06080B' : '#F6F2EA');
+        metaTheme.setAttribute('content', theme === 'dark' ? '#070708' : '#FFFFFF');
       }
       if (toggleBtn) {
         var nextLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';

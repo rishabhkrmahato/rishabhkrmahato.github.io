@@ -394,8 +394,8 @@ window.RKM.QR = (function () {
   function renderToCanvas(canvas, text, opts) {
     var cfg = opts || {};
     var pxSize = cfg.size || 640;
-    var navy = cfg.darkColor || '#122036';
-    var accent = cfg.accentColor || '#87611C';
+    var navy = cfg.darkColor || '#0A0A0C';
+    var accent = cfg.accentColor || '#8C6314';
     var bg = cfg.lightColor || '#FFFFFF';
     var badgeText = cfg.badge !== undefined ? cfg.badge : 'RKM';
     var quiet = 4;

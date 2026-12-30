@@ -58,20 +58,20 @@
   --step-3: clamp(1.95rem, 1.6rem + 1.6vw, 2.75rem);
   --step-4: clamp(2.5rem, 1.9rem + 2.5vw, 3.8rem);
 
-  /* Light Theme — Warm Paper, Deep Ink Navy & Muted Antique Brass */
-  --bg-page: #F6F2EA;
-  --bg-surface: #FFFDF9;
-  --bg-surface-alt: #EDE7DC;
-  --bg-header: rgba(246, 242, 234, 0.88);
-  --bg-pill: #EFECE4;
-  --bg-pill-hover: #E5E0D5;
+  /* Light Theme — Crisp White, Neutral Ink & Brass */
+  --bg-page: #FFFFFF;
+  --bg-surface: #FAFAFB;
+  --bg-surface-alt: #F3F3F5;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-pill: #F1F1F4;
+  --bg-pill-hover: #E7E7EC;
 
-  --text-primary: #122036;
-  --text-secondary: #3E4D63;
-  --text-muted: #596678;
+  --text-primary: #0A0A0C;
+  --text-secondary: #3F3F46;
+  --text-muted: #63636B;
 
-  --accent: #87611C;
-  --accent-strong: #6B4B13;
+  --accent: #8C6314;
+  --accent-strong: #6E4D0E;
   --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 32%, transparent);
 
@@ -79,24 +79,24 @@
   --brass-soft: var(--accent-soft);
   --brass-border: var(--accent-border);
 
-  --navy-solid: #122036;
-  --navy-solid-hover: #1D3354;
-  --navy-solid-text: #F6F2EA;
+  --navy-solid: #0A0A0C;
+  --navy-solid-hover: #232329;
+  --navy-solid-text: #FFFFFF;
 
-  --border-subtle: rgba(18, 32, 54, 0.10);
-  --border-strong: rgba(18, 32, 54, 0.20);
+  --border-subtle: rgba(10, 10, 12, 0.10);
+  --border-strong: rgba(10, 10, 12, 0.20);
 
-  --shadow-xs: 0 1px 2px rgba(18, 32, 54, 0.04);
-  --shadow-sm: 0 4px 14px rgba(18, 32, 54, 0.05);
-  --shadow-md: 0 12px 32px rgba(18, 32, 54, 0.08);
+  --shadow-xs: 0 1px 2px rgba(10, 10, 12, 0.04);
+  --shadow-sm: 0 4px 14px rgba(10, 10, 12, 0.06);
+  --shadow-md: 0 12px 32px rgba(10, 10, 12, 0.10);
 
   --notice-bg: color-mix(in srgb, var(--accent) 7%, transparent);
   --notice-border: color-mix(in srgb, var(--accent) 28%, transparent);
-  --notice-text: #4B350F;
+  --notice-text: #4E370B;
   --status-active: #15803D;
 
-  --portrait-bg: linear-gradient(155deg, #132642 0%, #0B1628 100%);
-  --portrait-ink: #F6F2EA;
+  --portrait-bg: linear-gradient(155deg, #151519 0%, #0A0A0C 100%);
+  --portrait-ink: #FFFFFF;
 
   /* Layout & Geometry */
   --container-max: 1120px;
@@ -115,20 +115,20 @@
 }
 
 [data-theme="dark"] {
-  /* Dark Theme — Warm AMOLED #06080B Canvas, Warm Bone Ink & Muted Brass Hairlines */
-  --bg-page: #06080B;
-  --bg-surface: #0D1117;
-  --bg-surface-alt: #0A0E14;
-  --bg-header: rgba(6, 8, 11, 0.86);
-  --bg-pill: #131922;
-  --bg-pill-hover: #1B2431;
+  /* Dark Theme — Monochrome Obsidian #070708 Canvas, White Ink & Brass Hairlines */
+  --bg-page: #070708;
+  --bg-surface: #101013;
+  --bg-surface-alt: #0B0B0D;
+  --bg-header: rgba(7, 7, 8, 0.86);
+  --bg-pill: #16161A;
+  --bg-pill-hover: #1F1F24;
 
-  --text-primary: #EFECE4;
-  --text-secondary: #B4B0A6;
-  --text-muted: #888780;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B8B8C0;
+  --text-muted: #8A8A94;
 
-  --accent: #D4A853;
-  --accent-strong: #E6C177;
+  --accent: #D5A848;
+  --accent-strong: #E6BE67;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 32%, transparent);
 
@@ -136,12 +136,12 @@
   --brass-soft: var(--accent-soft);
   --brass-border: var(--accent-border);
 
-  --navy-solid: #EFECE4;
-  --navy-solid-hover: #FFFFFF;
-  --navy-solid-text: #06080B;
+  --navy-solid: #FFFFFF;
+  --navy-solid-hover: #E6E6EA;
+  --navy-solid-text: #070708;
 
-  --border-subtle: rgba(239, 236, 228, 0.10);
-  --border-strong: rgba(239, 236, 228, 0.20);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.42);
@@ -149,11 +149,11 @@
 
   --notice-bg: color-mix(in srgb, var(--accent) 9%, transparent);
   --notice-border: color-mix(in srgb, var(--accent) 28%, transparent);
-  --notice-text: #F2E3C2;
+  --notice-text: #F0DFB8;
   --status-active: #34D399;
 
-  --portrait-bg: linear-gradient(155deg, #0E1726 0%, #070B12 100%);
-  --portrait-ink: #EFECE4;
+  --portrait-bg: linear-gradient(155deg, #131317 0%, #070708 100%);
+  --portrait-ink: #FFFFFF;
 
   color-scheme: dark;
 }

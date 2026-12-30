@@ -28,8 +28,8 @@ async function buildSquarePreview() {
     <svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="scrim" x1="0%" y1="74%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#08111F" stop-opacity="0"/>
-          <stop offset="100%" stop-color="#08111F" stop-opacity="0.72"/>
+          <stop offset="0%" stop-color="#070708" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#070708" stop-opacity="0.74"/>
         </linearGradient>
       </defs>
 
@@ -42,10 +42,10 @@ async function buildSquarePreview() {
 
       <!-- Understated bottom-right signature pill -->
       <rect x="596" y="720" width="164" height="40" rx="20"
-            fill="#0A1424" fill-opacity="0.78"
-            stroke="#D4A853" stroke-opacity="0.52" stroke-width="1.5"/>
-      <circle cx="620" cy="740" r="4" fill="#D4A853"/>
-      <text x="688" y="746" text-anchor="middle" fill="#F1F5F9"
+            fill="#070708" fill-opacity="0.82"
+            stroke="#D5A848" stroke-opacity="0.52" stroke-width="1.5"/>
+      <circle cx="620" cy="740" r="4" fill="#D5A848"/>
+      <text x="688" y="746" text-anchor="middle" fill="#FFFFFF"
             font-family="DejaVu Sans, Liberation Sans, sans-serif"
             font-size="16" font-weight="700" letter-spacing="1.6">RKM · MBBS</text>
     </svg>
@@ -53,16 +53,10 @@ async function buildSquarePreview() {
 
   const fallbackSquareSvg = Buffer.from(`
     <svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#132642"/>
-          <stop offset="100%" stop-color="#070D17"/>
-        </linearGradient>
-      </defs>
-      <rect width="${S}" height="${S}" fill="url(#fbg)"/>
+      <rect width="${S}" height="${S}" fill="#070708"/>
       <circle cx="400" cy="400" r="145" fill="#FFFFFF" fill-opacity="0.03"
-              stroke="#D4A853" stroke-opacity="0.4" stroke-width="2"/>
-      <text x="400" y="422" text-anchor="middle" fill="#F8FAFC"
+              stroke="#D5A848" stroke-opacity="0.4" stroke-width="2"/>
+      <text x="400" y="422" text-anchor="middle" fill="#FFFFFF"
             font-family="DejaVu Serif, Georgia, serif" font-size="88" font-weight="700" letter-spacing="4">RKM</text>
     </svg>
   `);
@@ -99,48 +93,43 @@ async function buildWideBanner() {
   const bannerSvg = Buffer.from(`
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#09111E"/>
-          <stop offset="55%" stop-color="#0F1E36"/>
-          <stop offset="100%" stop-color="#060B14"/>
-        </linearGradient>
         <radialGradient id="glow" cx="80%" cy="20%" r="55%">
-          <stop offset="0%" stop-color="#D4A853" stop-opacity="0.2"/>
-          <stop offset="100%" stop-color="#D4A853" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#D5A848" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#D5A848" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#D4A853"/>
-          <stop offset="100%" stop-color="#D4A853" stop-opacity="0.2"/>
+          <stop offset="0%" stop-color="#D5A848"/>
+          <stop offset="100%" stop-color="#D5A848" stop-opacity="0.2"/>
         </linearGradient>
       </defs>
 
-      <rect width="${W}" height="${H}" fill="url(#bg)"/>
+      <rect width="${W}" height="${H}" fill="#070708"/>
       <rect width="${W}" height="${H}" fill="url(#glow)"/>
       <rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="24"
-            fill="none" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1.5"/>
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
 
       <!-- Minimal Left Editorial Column -->
-      <circle cx="88" cy="186" r="5" fill="#D4A853"/>
-      <text x="106" y="192" fill="#D4A853"
+      <circle cx="88" cy="186" r="5" fill="#D5A848"/>
+      <text x="106" y="192" fill="#D5A848"
             font-family="DejaVu Sans, Liberation Sans, sans-serif"
             font-size="16" font-weight="700" letter-spacing="3">MBBS</text>
 
-      <text x="82" y="282" fill="#F8FAFC"
+      <text x="82" y="282" fill="#FFFFFF"
             font-family="DejaVu Serif, Liberation Serif, Georgia, serif"
             font-size="62" font-weight="700">Dr. Rishabh</text>
-      <text x="82" y="352" fill="#F8FAFC"
+      <text x="82" y="352" fill="#FFFFFF"
             font-family="DejaVu Serif, Liberation Serif, Georgia, serif"
             font-size="62" font-weight="700">Kumar Mahato</text>
 
       <rect x="82" y="390" width="60" height="3.5" rx="2" fill="url(#rule)"/>
 
-      <text x="82" y="454" fill="#94A3B8"
+      <text x="82" y="454" fill="#8A8A94"
             font-family="DejaVu Sans Mono, Liberation Mono, monospace"
             font-size="18">rishabhkrmahato.github.io</text>
 
       <!-- Portrait Frame Border -->
       <rect x="${PX - 2}" y="${PY - 2}" width="${PW + 4}" height="${PH + 4}" rx="${PR + 2}"
-            fill="#0E1726" stroke="#D4A853" stroke-opacity="0.34" stroke-width="2"/>
+            fill="#101013" stroke="#D5A848" stroke-opacity="0.34" stroke-width="2"/>
     </svg>
   `);
 
@@ -152,10 +141,10 @@ async function buildWideBanner() {
 
   const fallbackPortraitSvg = Buffer.from(`
     <svg width="${PW}" height="${PH}" xmlns="http://www.w3.org/2000/svg">
-      <rect width="${PW}" height="${PH}" rx="${PR}" fill="#0E1726"/>
+      <rect width="${PW}" height="${PH}" rx="${PR}" fill="#101013"/>
       <circle cx="${PW / 2}" cy="${PH / 2}" r="76" fill="none"
               stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
-      <text x="${PW / 2}" y="${PH / 2 + 16}" text-anchor="middle" fill="#F8FAFC"
+      <text x="${PW / 2}" y="${PH / 2 + 16}" text-anchor="middle" fill="#FFFFFF"
             font-family="DejaVu Serif, Georgia, serif" font-size="48" font-weight="700">RKM</text>
     </svg>
   `);
@@ -215,7 +204,7 @@ async function buildPwaIcons() {
       width: 512,
       height: 512,
       channels: 4,
-      background: { r: 15, g: 30, b: 54, alpha: 1 } // #0F1E36
+      background: { r: 7, g: 7, b: 8, alpha: 1 } // #070708
     }
   })
     .composite([{ input: maskInnerBuf, gravity: 'center' }])
@@ -229,7 +218,7 @@ async function buildPwaIcons() {
   `);
   const tabRingSvg = Buffer.from(`
     <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="32" cy="32" r="31" fill="none" stroke="rgba(212,168,83,0.45)" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="31" fill="none" stroke="rgba(213,168,72,0.45)" stroke-width="1.5"/>
     </svg>
   `);
   const tabMaskedBuf = await sharp(FAVICON_SRC)

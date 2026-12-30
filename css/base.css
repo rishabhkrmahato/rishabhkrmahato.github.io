@@ -253,13 +253,17 @@ html.vt-running .verified-status-dot {
   [data-theme="dark"] {
     --bg-page: #FFFFFF;
     --bg-surface: #FFFFFF;
-    --bg-surface-alt: #F8FAFC;
-    --bg-pill: #F1F5F9;
-    --text-primary: #122036;
-    --text-secondary: #334155;
-    --text-muted: #475569;
-    --border-subtle: rgba(18, 32, 54, 0.14);
-    --border-strong: rgba(18, 32, 54, 0.24);
+    --bg-surface-alt: #F3F3F5;
+    --bg-pill: #F1F1F4;
+    --text-primary: #0A0A0C;
+    --text-secondary: #3F3F46;
+    --text-muted: #63636B;
+    --accent: #8C6314;
+    --accent-strong: #6E4D0E;
+    --notice-text: #4E370B;
+    --status-active: #15803D;
+    --border-subtle: rgba(10, 10, 12, 0.14);
+    --border-strong: rgba(10, 10, 12, 0.24);
     --shadow-xs: none;
     --shadow-sm: none;
     --shadow-md: none;
@@ -268,7 +272,7 @@ html.vt-running .verified-status-dot {
 
   body {
     background: #FFFFFF !important;
-    color: #122036 !important;
+    color: #0A0A0C !important;
   }
 
   .site-header,

@@ -18,6 +18,6 @@
   document.documentElement.classList.add('js-reveal');
   var metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', resolved === 'dark' ? '#06080B' : '#F6F2EA');
+    metaTheme.setAttribute('content', resolved === 'dark' ? '#070708' : '#FFFFFF');
   }
 })();

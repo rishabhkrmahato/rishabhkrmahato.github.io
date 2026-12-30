@@ -175,8 +175,8 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       window.RKM.QR.renderToCanvas(qrCanvas, uri, {
         size: 640,
-        darkColor: '#122036',
-        accentColor: '#87611C',
+        darkColor: '#0A0A0C',
+        accentColor: '#8C6314',
         lightColor: '#FFFFFF',
         badge: 'RKM'
       });
@@ -320,34 +320,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var palette = isDark
         ? {
-            pageBg: '#06080B',
-            cardBg: '#0D1117',
-            border: 'rgba(239, 236, 228, 0.20)',
-            textPrimary: '#EFECE4',
-            textSecondary: '#B4B0A6',
-            textMuted: '#888780',
-            accent: '#D4A853',
-            accentSoft: 'rgba(212, 168, 83, 0.12)',
-            accentBorder: 'rgba(212, 168, 83, 0.32)',
-            pillBg: '#131922',
-            crestTop: '#0E1726',
-            crestBot: '#070B12',
-            crestText: '#EFECE4'
+            pageBg: '#070708',
+            cardBg: '#101013',
+            border: 'rgba(255, 255, 255, 0.20)',
+            textPrimary: '#FFFFFF',
+            textSecondary: '#B8B8C0',
+            textMuted: '#8A8A94',
+            accent: '#D5A848',
+            accentSoft: 'rgba(213, 168, 72, 0.12)',
+            accentBorder: 'rgba(213, 168, 72, 0.32)',
+            pillBg: '#16161A',
+            crestTop: '#131317',
+            crestBot: '#070708',
+            crestText: '#FFFFFF'
           }
         : {
-            pageBg: '#F6F2EA',
-            cardBg: '#FFFDF9',
-            border: 'rgba(18, 32, 54, 0.16)',
-            textPrimary: '#122036',
-            textSecondary: '#3E4D63',
-            textMuted: '#596678',
-            accent: '#87611C',
-            accentSoft: 'rgba(135, 97, 28, 0.10)',
-            accentBorder: 'rgba(135, 97, 28, 0.32)',
-            pillBg: '#EFECE4',
-            crestTop: '#132642',
-            crestBot: '#0B1628',
-            crestText: '#F6F2EA'
+            pageBg: '#FFFFFF',
+            cardBg: '#FAFAFB',
+            border: 'rgba(10, 10, 12, 0.16)',
+            textPrimary: '#0A0A0C',
+            textSecondary: '#3F3F46',
+            textMuted: '#63636B',
+            accent: '#8C6314',
+            accentSoft: 'rgba(140, 99, 20, 0.10)',
+            accentBorder: 'rgba(140, 99, 20, 0.32)',
+            pillBg: '#F1F1F4',
+            crestTop: '#151519',
+            crestBot: '#0A0A0C',
+            crestText: '#FFFFFF'
           };
 
       var W = 900;
